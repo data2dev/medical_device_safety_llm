@@ -1,0 +1,23 @@
+# Manually re-run the Phase 0 device scoping against the live openFDA API.
+# Add OPENFDA_API_KEY as a repo secret (free key from open.fda.gov) for higher rate limits.
+name: scope-devices
+
+on:
+  workflow_dispatch:
+
+jobs:
+  scope:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - run: python scripts/scope_devices.py --out scope_report.md
+        env:
+          OPENFDA_API_KEY: ${{ secrets.OPENFDA_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scope-report
+          path: scope_report.md
