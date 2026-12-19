@@ -1,4 +1,4 @@
-# maude_signal
+# medical_device_safety_llm
 
 Sorting FDA medical-device adverse-event reports (openFDA / MAUDE) into failure-mode
 categories, comparing keyword rules, classical models, zero-shot LLMs and RAG LLMs on a
