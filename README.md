@@ -14,13 +14,13 @@ hand-labeled test set, then using the labels for similar-event search and trend 
 (public domain, CC0). Code is MIT licensed. The project uses only free tools: GitHub
 Actions, Hugging Face, Kaggle, and free LLM tiers (Groq, Gemini free tier, Ollama).
 
-## Scope (Phase 0) — draft, devices to be confirmed
+## Scope (Phase 0)
 
 We need device types that each have a **Class I recall** (the most serious FDA recall class)
 and thousands of adverse-event reports both before and after it, so a trend monitor can be
 checked against a real recall date.
 
-How the candidates were found (`scripts/scope_devices.py`, full ranked list in
+Chosen devices (confirmed 2026-12-19). How the candidates were found (`scripts/scope_devices.py`, full ranked list in
 [`docs/scope_report.md`](docs/scope_report.md)):
 
 1. All Class I device recalls initiated 2014–2023 from `device/enforcement` (558 recall events).
