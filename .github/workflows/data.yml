@@ -1,0 +1,53 @@
+# Rebuild the Phase 1 dataset on GitHub Actions (free). Run it from the Actions tab.
+# - Raw monthly files persist in the Actions cache, so re-runs only download what changed
+#   (GitHub evicts a cache unused for 7 days; then the run downloads everything again).
+# - Outputs (reports.parquet, maude.duckdb, quality_report.json) are a run artifact.
+# - Optional: set secret HF_TOKEN and variable HF_DATASET_REPO (e.g. you/maude-signal-data)
+#   to also upload them to a private Hugging Face dataset.
+# - Optional: secret OPENFDA_API_KEY (free from open.fda.gov) raises openFDA's rate limit.
+name: build-data
+
+on:
+  workflow_dispatch:
+    inputs:
+      recheck:
+        description: "Compare every month's openFDA total (slower)"
+        type: boolean
+        default: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[hub]"
+      - name: Restore raw openFDA downloads
+        uses: actions/cache@v4
+        with:
+          path: data/raw
+          key: openfda-raw-${{ github.run_id }}
+          restore-keys: openfda-raw-
+      - name: Build dataset (make data)
+        run: make ${{ inputs.recheck && 'recheck' || 'data' }}
+        env:
+          OPENFDA_API_KEY: ${{ secrets.OPENFDA_API_KEY }}
+      - name: Upload outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: maude-data
+          path: |
+            data/processed/
+            data/maude.duckdb
+            data/raw/manifest.json
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Push to Hugging Face
+        if: success() && env.HF_TOKEN != '' && vars.HF_DATASET_REPO != ''
+        run: python scripts/push_to_hub.py --repo "${{ vars.HF_DATASET_REPO }}"
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
