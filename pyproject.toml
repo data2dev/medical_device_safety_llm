@@ -14,12 +14,14 @@ dependencies = [
     "pandas>=2.1",
     "pyarrow>=15",
     "duckdb>=1.0",
+    "tabulate>=0.9",
 ]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.6", "pre-commit>=3.7"]
 notebook = ["matplotlib>=3.8", "nbclient>=0.10", "nbformat>=5.10", "ipykernel>=6.29"]
 hub = ["huggingface_hub>=0.24"]
+label = ["streamlit>=1.35"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

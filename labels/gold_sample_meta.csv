@@ -1,0 +1,301 @@
+item,mdr_report_key,group,stratum,stratum_size,n_drawn,weight,relabel,second_annotator,weak_labels,product_problems
+1,21634223,abbott_scs,none,2,2,1.0,False,False,,
+2,22329237,abbott_scs,patient_event,943,13,72.53846153846153,False,True,patient_event,Adverse Event Without Identified Device or Use Problem
+3,16533660,bsc_pacemaker,battery_power,662,16,41.375,True,False,battery_power,Premature Discharge of Battery
+4,12539343,minimed600,patient_event,4619,8,577.375,False,False,patient_event,Adverse Event Without Identified Device or Use Problem
+5,21496940,abbott_scs,patient_event,943,13,72.53846153846153,False,True,patient_event,Adverse Event Without Identified Device or Use Problem
+6,16491703,bsc_pacemaker,battery_power,662,16,41.375,False,True,battery_power,Premature Discharge of Battery
+7,12524994,minimed600,therapy_delivery,1915,6,319.1666666666667,True,False,therapy_delivery,Obstruction of Flow
+8,21308717,abbott_scs,wireless_comm,723,11,65.72727272727273,False,True,wireless_comm,Wireless Communication Problem
+9,12092620,minimed600,battery_power,4308,8,538.5,False,False,battery_power,Power Problem
+10,12738299,minimed600,wireless_comm,294,5,58.8,False,False,wireless_comm,Wireless Communication Problem
+11,12038783,minimed600,patient_event,4619,8,577.375,False,True,patient_event,Adverse Event Without Identified Device or Use Problem
+12,12711153,minimed600,electrical_lead,344,5,68.8,False,False,electrical_lead,Circuit Failure
+13,21399003,abbott_scs,ambiguous,162,6,27.0,False,True,battery_power|wireless_comm,Battery Problem|Wireless Communication Problem
+14,16098964,bsc_pacemaker,therapy_delivery,152,7,21.714285714285715,False,False,therapy_delivery,Failure to Capture|High Capture Threshold
+15,12038807,minimed600,physical_damage,19408,21,924.1904761904761,False,True,physical_damage,Unintended Movement
+16,12336121,minimed600,physical_damage,19408,21,924.1904761904761,False,False,physical_damage,Break
+17,16721818,bsc_pacemaker,physical_damage,24,5,4.8,False,False,physical_damage,Material Integrity Problem
+18,22171999,abbott_scs,use_error,211,6,35.166666666666664,False,False,use_error,Improper or Incorrect Procedure or Method
+19,22090888,abbott_scs,migration_position,854,12,71.16666666666667,False,False,migration_position,Migration
+20,22176626,abbott_scs,electrical_lead,1078,14,77.0,False,False,electrical_lead,High impedance
+21,16781522,bsc_pacemaker,none,23,5,4.6,False,False,,No Apparent Adverse Event
+22,12461025,minimed600,physical_damage,19408,21,924.1904761904761,False,False,physical_damage,Break|Mechanical Problem|Material Integrity Problem|Moisture or Humidity Problem
+23,21999240,abbott_scs,wireless_comm,723,11,65.72727272727273,False,False,wireless_comm,Wireless Communication Problem
+24,11982201,minimed600,ambiguous,9662,13,743.2307692307693,True,False,physical_damage|software_interface,Break|No Display/Image|Moisture or Humidity Problem
+25,16250867,bsc_pacemaker,ambiguous,706,17,41.529411764705884,False,False,therapy_delivery|sensing_readings,"Pacing Problem|Incorrect, Inadequate or Imprecise Result or Readings"
+26,12172759,minimed600,battery_power,4308,8,538.5,False,False,battery_power,Battery Problem
+27,11974110,minimed600,use_error,10,5,2.0,False,False,use_error,Use of Device Problem
+28,22081850,abbott_scs,electrical_lead,1078,14,77.0,False,False,electrical_lead,High impedance
+29,12330803,minimed600,patient_event,4619,8,577.375,False,False,patient_event,Adverse Event Without Identified Device or Use Problem
+30,16433390,bsc_pacemaker,battery_power,662,16,41.375,False,False,battery_power,Premature Discharge of Battery|Battery Problem
+31,12140974,minimed600,electrical_lead,344,5,68.8,False,False,electrical_lead,Electrical /Electronic Property Problem
+32,16772045,bsc_pacemaker,battery_power,662,16,41.375,False,True,battery_power,Premature Discharge of Battery|Battery Problem
+33,16440549,bsc_pacemaker,ambiguous,706,17,41.529411764705884,True,False,use_error|patient_event,Off-Label Use|Adverse Event Without Identified Device or Use Problem
+34,16565257,bsc_pacemaker,use_error,1,1,1.0,False,True,use_error,Nonstandard Device
+35,16833084,bsc_pacemaker,none,23,5,4.6,False,False,,No Apparent Adverse Event
+36,12015826,minimed600,ambiguous,9662,13,743.2307692307693,False,False,battery_power|therapy_delivery,Obstruction of Flow|Intermittent Loss of Power
+37,12725898,minimed600,alarm,537,5,107.4,False,False,alarm,Device Alarm System
+38,12486125,minimed600,software_interface,4204,8,525.5,False,True,software_interface,Computer Software Problem
+39,21896770,abbott_scs,electrical_lead,1078,14,77.0,False,False,electrical_lead,High impedance
+40,16372985,bsc_pacemaker,patient_event,448,8,56.0,False,True,patient_event,Adverse Event Without Identified Device or Use Problem
+41,22327388,abbott_scs,physical_damage,223,6,37.166666666666664,False,True,physical_damage,Fracture
+42,21865624,abbott_scs,migration_position,854,12,71.16666666666667,False,False,migration_position,Migration
+43,12141238,minimed600,ambiguous,9662,13,743.2307692307693,False,True,battery_power|physical_damage,Mechanical Problem|Power Problem
+44,12142025,minimed600,ambiguous,9662,13,743.2307692307693,False,True,battery_power|software_interface,Device Difficult to Program or Calibrate|Battery Problem
+45,22003590,abbott_scs,wireless_comm,723,11,65.72727272727273,False,True,wireless_comm,Wireless Communication Problem
+46,22310372,abbott_scs,alarm,4,4,1.0,False,False,alarm,Delayed Alarm
+47,21328503,abbott_scs,therapy_delivery,490,8,61.25,False,True,therapy_delivery,Therapeutic or Diagnostic Output Failure
+48,16142677,bsc_pacemaker,electrical_lead,161,7,23.0,False,True,electrical_lead,High impedance
+49,21579126,abbott_scs,electrical_lead,1078,14,77.0,False,False,electrical_lead,High impedance
+50,12347079,minimed600,sensing_readings,98,5,19.6,False,False,sensing_readings,"Incorrect, Inadequate or Imprecise Result or Readings"
+51,21646231,abbott_scs,physical_damage,223,6,37.166666666666664,True,False,physical_damage,Fracture
+52,16240395,bsc_pacemaker,other_unclear,143,6,23.833333333333332,False,False,other_unclear,Defective Device
+53,12551349,minimed600,battery_power,4308,8,538.5,False,False,battery_power,Power Problem
+54,16883088,bsc_pacemaker,sensing_readings,486,13,37.38461538461539,False,True,sensing_readings,"Incorrect, Inadequate or Imprecise Result or Readings"
+55,21972111,abbott_scs,migration_position,854,12,71.16666666666667,False,True,migration_position,Migration
+56,16270256,bsc_pacemaker,physical_damage,24,5,4.8,False,True,physical_damage,Material Integrity Problem
+57,21649733,abbott_scs,patient_event,943,13,72.53846153846153,False,False,patient_event,Adverse Event Without Identified Device or Use Problem
+58,12300934,minimed600,wireless_comm,294,5,58.8,False,False,wireless_comm,Wireless Communication Problem
+59,21690894,abbott_scs,wireless_comm,723,11,65.72727272727273,False,False,wireless_comm,Wireless Communication Problem
+60,12243690,minimed600,electrical_lead,344,5,68.8,False,False,electrical_lead,Circuit Failure
+61,21375961,abbott_scs,battery_power,968,11,88.0,False,True,battery_power,Battery Problem
+62,21318369,abbott_scs,electrical_lead,1078,14,77.0,False,False,electrical_lead,High impedance
+63,21532379,abbott_scs,therapy_delivery,490,8,61.25,False,True,therapy_delivery,Therapeutic or Diagnostic Output Failure
+64,21869986,abbott_scs,electrical_lead,1078,14,77.0,False,True,electrical_lead,High impedance
+65,22117146,abbott_scs,migration_position,854,12,71.16666666666667,True,False,migration_position,Migration
+66,16668713,bsc_pacemaker,sensing_readings,486,13,37.38461538461539,False,False,sensing_readings,Signal Artifact/Noise|Over-Sensing
+67,21389146,abbott_scs,wireless_comm,723,11,65.72727272727273,False,False,wireless_comm,Wireless Communication Problem
+68,16360842,bsc_pacemaker,migration_position,43,5,8.6,False,True,migration_position,Difficult to Insert|No Apparent Adverse Event
+69,16704352,bsc_pacemaker,physical_damage,24,5,4.8,False,False,physical_damage,Material Integrity Problem
+70,16992949,bsc_pacemaker,other_unclear,143,6,23.833333333333332,False,True,other_unclear,Defective Device
+71,21381352,abbott_scs,electrical_lead,1078,14,77.0,False,False,electrical_lead,High impedance
+72,17017374,bsc_pacemaker,sensing_readings,486,13,37.38461538461539,False,True,sensing_readings,Over-Sensing
+73,16668871,bsc_pacemaker,therapy_delivery,152,7,21.714285714285715,False,False,therapy_delivery,Inappropriate/Inadequate Shock/Stimulation
+74,17004433,bsc_pacemaker,ambiguous,706,17,41.529411764705884,False,True,therapy_delivery|sensing_readings,Failure to Capture|Over-Sensing
+75,22040347,abbott_scs,wireless_comm,723,11,65.72727272727273,False,False,wireless_comm,Wireless Communication Problem
+76,16914690,bsc_pacemaker,other_unclear,143,6,23.833333333333332,False,True,other_unclear,Defective Device
+77,12622333,minimed600,software_interface,4204,8,525.5,False,False,software_interface,Device Difficult to Program or Calibrate
+78,17052293,bsc_pacemaker,battery_power,662,16,41.375,False,True,battery_power,Premature Discharge of Battery
+79,16764137,bsc_pacemaker,electrical_lead,161,7,23.0,False,True,electrical_lead,Low impedance
+80,21780881,abbott_scs,patient_event,943,13,72.53846153846153,False,True,patient_event,Adverse Event Without Identified Device or Use Problem
+81,16153807,bsc_pacemaker,battery_power,662,16,41.375,False,True,battery_power,Premature Discharge of Battery
+82,12354470,minimed600,alarm,537,5,107.4,False,False,alarm,Visual Prompts will not Clear
+83,16702238,bsc_pacemaker,electrical_lead,161,7,23.0,True,False,electrical_lead,High impedance
+84,21782728,abbott_scs,use_error,211,6,35.166666666666664,False,False,use_error,Improper or Incorrect Procedure or Method
+85,21921363,abbott_scs,alarm,4,4,1.0,False,True,alarm,Delayed Alarm
+86,11927521,minimed600,use_error,10,5,2.0,False,True,use_error,Use of Device Problem
+87,16815498,bsc_pacemaker,migration_position,43,5,8.6,False,False,migration_position,Migration
+88,12038847,minimed600,physical_damage,19408,21,924.1904761904761,False,False,physical_damage,Break|Adverse Event Without Identified Device or Use Problem
+89,16315138,bsc_pacemaker,battery_power,662,16,41.375,False,False,battery_power,Premature Discharge of Battery|Battery Problem
+90,21566651,abbott_scs,ambiguous,162,6,27.0,False,False,electrical_lead|migration_position,High impedance|Migration
+91,21906221,abbott_scs,therapy_delivery,490,8,61.25,False,False,therapy_delivery,Inappropriate/Inadequate Shock/Stimulation
+92,17037669,bsc_pacemaker,battery_power,662,16,41.375,False,False,battery_power,Premature Discharge of Battery
+93,16792128,bsc_pacemaker,battery_power,662,16,41.375,False,False,battery_power,Premature Discharge of Battery|Battery Problem
+94,21358798,abbott_scs,migration_position,854,12,71.16666666666667,False,True,migration_position,Migration
+95,22117618,abbott_scs,ambiguous,162,6,27.0,True,False,battery_power|wireless_comm,Premature Discharge of Battery|Wireless Communication Problem
+96,16628997,bsc_pacemaker,none,23,5,4.6,False,False,,No Apparent Adverse Event
+97,12709517,minimed600,sensing_readings,98,5,19.6,True,False,sensing_readings,"Incorrect, Inadequate or Imprecise Result or Readings|Unexpected Therapeutic Results|Calibration Problem"
+98,12413385,minimed600,battery_power,4308,8,538.5,False,False,battery_power,Power Problem
+99,21822455,abbott_scs,patient_event,943,13,72.53846153846153,False,False,patient_event,Adverse Event Without Identified Device or Use Problem
+100,12300338,minimed600,ambiguous,9662,13,743.2307692307693,False,True,electrical_lead|software_interface,No Display/Image|Electrical /Electronic Property Problem
+101,12589924,minimed600,alarm,537,5,107.4,False,True,alarm,Device Alarm System|No Apparent Adverse Event
+102,12419517,minimed600,software_interface,4204,8,525.5,False,True,software_interface,Device Difficult to Program or Calibrate
+103,12279007,minimed600,patient_event,4619,8,577.375,False,True,patient_event,Adverse Event Without Identified Device or Use Problem|No Apparent Adverse Event
+104,21529324,abbott_scs,migration_position,854,12,71.16666666666667,True,False,migration_position,Migration
+105,21317707,abbott_scs,patient_event,943,13,72.53846153846153,False,True,patient_event,Adverse Event Without Identified Device or Use Problem
+106,22379506,abbott_scs,battery_power,968,11,88.0,False,True,battery_power,Battery Problem
+107,17043499,bsc_pacemaker,therapy_delivery,152,7,21.714285714285715,True,False,therapy_delivery,Failure to Capture
+108,21309504,abbott_scs,use_error,211,6,35.166666666666664,False,True,use_error,Use of Device Problem
+109,16156634,bsc_pacemaker,patient_event,448,8,56.0,False,False,patient_event,Adverse Event Without Identified Device or Use Problem
+110,16658946,bsc_pacemaker,sensing_readings,486,13,37.38461538461539,False,False,sensing_readings,Over-Sensing
+111,11957211,minimed600,sensing_readings,98,5,19.6,False,False,sensing_readings,"Incorrect, Inadequate or Imprecise Result or Readings|Unexpected Therapeutic Results"
+112,22294228,abbott_scs,ambiguous,162,6,27.0,False,False,electrical_lead|migration_position,Low impedance|Migration
+113,16791816,bsc_pacemaker,other_unclear,143,6,23.833333333333332,False,False,other_unclear,Defective Device
+114,16915689,bsc_pacemaker,physical_damage,24,5,4.8,True,False,physical_damage,Connection Problem
+115,16989330,bsc_pacemaker,sensing_readings,486,13,37.38461538461539,False,False,sensing_readings,Over-Sensing
+116,22170208,abbott_scs,alarm,4,4,1.0,False,False,alarm,Delayed Alarm
+117,22188219,abbott_scs,therapy_delivery,490,8,61.25,False,False,therapy_delivery,Therapeutic or Diagnostic Output Failure
+118,22062751,abbott_scs,use_error,211,6,35.166666666666664,False,False,use_error,Improper or Incorrect Procedure or Method
+119,11918198,minimed600,none,62,5,12.4,True,True,,No Apparent Adverse Event
+120,22122976,abbott_scs,electrical_lead,1078,14,77.0,False,True,electrical_lead,High impedance
+121,21947129,abbott_scs,patient_event,943,13,72.53846153846153,True,True,patient_event,Adverse Event Without Identified Device or Use Problem
+122,21447378,abbott_scs,battery_power,968,11,88.0,False,True,battery_power,Battery Problem
+123,11976738,minimed600,wireless_comm,294,5,58.8,True,False,wireless_comm,Loss of Data
+124,22181257,abbott_scs,other_unclear,122,5,24.4,False,False,other_unclear,Insufficient Device Problem Information
+125,21944718,abbott_scs,other_unclear,122,5,24.4,False,True,other_unclear,Insufficient Device Problem Information
+126,11974508,minimed600,electrical_lead,344,5,68.8,False,True,electrical_lead,Electrical /Electronic Property Problem|Appropriate Device Problem Term/Code Not Available
+127,12785660,minimed600,none,62,5,12.4,False,False,,No Apparent Adverse Event
+128,12505639,minimed600,software_interface,4204,8,525.5,False,False,software_interface,Device Difficult to Program or Calibrate
+129,11930154,minimed600,migration_position,1,1,1.0,True,False,migration_position,Difficult to Remove
+130,11989493,minimed600,none,62,5,12.4,False,False,,No Apparent Adverse Event
+131,16762073,bsc_pacemaker,ambiguous,706,17,41.529411764705884,False,True,sensing_readings|electrical_lead,"Incorrect, Inadequate or Imprecise Result or Readings|Impedance Problem"
+132,12312336,minimed600,ambiguous,9662,13,743.2307692307693,True,True,battery_power|physical_damage,Moisture or Humidity Problem|Power Problem
+133,16333907,bsc_pacemaker,wireless_comm,25,5,5.0,True,False,wireless_comm,Interrogation Problem
+134,11968427,minimed600,battery_power,4308,8,538.5,False,False,battery_power,Power Problem
+135,12734945,minimed600,ambiguous,9662,13,743.2307692307693,False,True,electrical_lead|wireless_comm,Circuit Failure|Electrical /Electronic Property Problem|Loss of Data
+136,12587311,minimed600,ambiguous,9662,13,743.2307692307693,False,True,patient_event|other_unclear,Adverse Event Without Identified Device or Use Problem|Appropriate Device Problem Term/Code Not Available
+137,12073638,minimed600,physical_damage,19408,21,924.1904761904761,False,False,physical_damage,Break|Connection Problem
+138,12218273,minimed600,ambiguous,9662,13,743.2307692307693,False,True,battery_power|physical_damage|software_interface,Break|Display or Visual Feedback Problem|Battery Problem
+139,16462256,bsc_pacemaker,patient_event,448,8,56.0,False,True,patient_event,Adverse Event Without Identified Device or Use Problem
+140,12082313,minimed600,therapy_delivery,1915,6,319.1666666666667,False,False,therapy_delivery,Insufficient Flow or Under Infusion
+141,12126455,minimed600,patient_event,4619,8,577.375,False,False,patient_event,Adverse Event Without Identified Device or Use Problem
+142,16869570,bsc_pacemaker,software_interface,4,4,1.0,True,False,software_interface,Inappropriate or Unexpected Reset
+143,12826049,minimed600,physical_damage,19408,21,924.1904761904761,True,False,physical_damage,Break
+144,16766048,bsc_pacemaker,therapy_delivery,152,7,21.714285714285715,False,False,therapy_delivery,Pacing Problem|Inappropriate/Inadequate Shock/Stimulation
+145,16240219,bsc_pacemaker,battery_power,662,16,41.375,True,True,battery_power,Premature Discharge of Battery|Battery Problem
+146,16292516,bsc_pacemaker,ambiguous,706,17,41.529411764705884,False,False,physical_damage|migration_position,Device Dislodged or Dislocated|Material Integrity Problem
+147,16993534,bsc_pacemaker,ambiguous,706,17,41.529411764705884,False,True,battery_power|sensing_readings|wireless_comm,"Incorrect, Inadequate or Imprecise Result or Readings|Battery Problem|Interrogation Problem"
+148,16194296,bsc_pacemaker,battery_power,662,16,41.375,True,False,battery_power,Premature Discharge of Battery|Battery Problem
+149,22503773,abbott_scs,therapy_delivery,490,8,61.25,True,False,therapy_delivery,Therapeutic or Diagnostic Output Failure
+150,21382307,abbott_scs,migration_position,854,12,71.16666666666667,False,False,migration_position,Migration
+151,16857236,bsc_pacemaker,patient_event,448,8,56.0,True,False,patient_event,Adverse Event Without Identified Device or Use Problem
+152,16244736,bsc_pacemaker,ambiguous,706,17,41.529411764705884,True,False,therapy_delivery|sensing_readings|migration_position,Failure to Capture|Failure to Read Input Signal|Device Dislodged or Dislocated|High Capture Threshold
+153,16820355,bsc_pacemaker,ambiguous,706,17,41.529411764705884,False,False,therapy_delivery|sensing_readings|electrical_lead,Signal Artifact/Noise|Failure to Capture|High impedance|High Capture Threshold
+154,16649511,bsc_pacemaker,electrical_lead,161,7,23.0,False,False,electrical_lead,High impedance
+155,22235533,abbott_scs,electrical_lead,1078,14,77.0,False,False,electrical_lead,High impedance
+156,16636897,bsc_pacemaker,software_interface,4,4,1.0,False,False,software_interface,Inappropriate or Unexpected Reset
+157,21645885,abbott_scs,migration_position,854,12,71.16666666666667,False,False,migration_position,Migration
+158,12793181,minimed600,physical_damage,19408,21,924.1904761904761,False,False,physical_damage,Break|Connection Problem
+159,16174603,bsc_pacemaker,sensing_readings,486,13,37.38461538461539,False,False,sensing_readings,"Incorrect, Inadequate or Imprecise Result or Readings"
+160,21300614,abbott_scs,software_interface,2,2,1.0,True,False,software_interface,Program or Algorithm Execution Failure
+161,11911907,minimed600,sensing_readings,98,5,19.6,False,True,sensing_readings,"Incorrect, Inadequate or Imprecise Result or Readings|Unexpected Therapeutic Results"
+162,22184224,abbott_scs,wireless_comm,723,11,65.72727272727273,False,True,wireless_comm,Wireless Communication Problem
+163,16176462,bsc_pacemaker,sensing_readings,486,13,37.38461538461539,False,False,sensing_readings,"Incorrect, Inadequate or Imprecise Result or Readings"
+164,12120015,minimed600,use_error,10,5,2.0,False,False,use_error,Use of Device Problem
+165,21775609,abbott_scs,other_unclear,122,5,24.4,False,True,other_unclear,No Apparent Adverse Event|Insufficient Device Problem Information
+166,22389299,abbott_scs,battery_power,968,11,88.0,False,False,battery_power,Premature Discharge of Battery
+167,16608717,bsc_pacemaker,electrical_lead,161,7,23.0,False,False,electrical_lead,High impedance|Low impedance
+168,16583579,bsc_pacemaker,migration_position,43,5,8.6,True,False,migration_position,Device Dislodged or Dislocated
+169,22304861,abbott_scs,battery_power,968,11,88.0,True,True,battery_power,Battery Problem
+170,21382218,abbott_scs,battery_power,968,11,88.0,False,False,battery_power,Battery Problem
+171,12643881,minimed600,none,62,5,12.4,False,False,,No Apparent Adverse Event
+172,22184286,abbott_scs,patient_event,943,13,72.53846153846153,False,True,patient_event,Adverse Event Without Identified Device or Use Problem
+173,12596527,minimed600,physical_damage,19408,21,924.1904761904761,False,True,physical_damage,Break
+174,22138620,abbott_scs,migration_position,854,12,71.16666666666667,True,False,migration_position,Migration
+175,16631885,bsc_pacemaker,migration_position,43,5,8.6,False,False,migration_position,Device Dislodged or Dislocated
+176,22301453,abbott_scs,alarm,4,4,1.0,False,True,alarm,Delayed Alarm
+177,16907244,bsc_pacemaker,ambiguous,706,17,41.529411764705884,False,False,physical_damage|therapy_delivery|sensing_readings|electrical_lead,Signal Artifact/Noise|Failure to Capture|High impedance|Loose or Intermittent Connection|Over-Sensing|Pacing Problem|High Capture Threshold
+178,12341049,minimed600,therapy_delivery,1915,6,319.1666666666667,False,True,therapy_delivery,Excess Flow or Over-Infusion
+179,12419376,minimed600,battery_power,4308,8,538.5,False,False,battery_power,Power Problem
+180,22476014,abbott_scs,migration_position,854,12,71.16666666666667,False,True,migration_position,Migration
+181,12647807,minimed600,other_unclear,159,5,31.8,False,False,other_unclear,Appropriate Device Problem Term/Code Not Available
+182,12734290,minimed600,physical_damage,19408,21,924.1904761904761,False,True,physical_damage,Break
+183,16902383,bsc_pacemaker,ambiguous,706,17,41.529411764705884,True,False,therapy_delivery|sensing_readings,Over-Sensing|Pacing Problem|Inaccurate Synchronization
+184,21612852,abbott_scs,battery_power,968,11,88.0,False,True,battery_power,Battery Problem
+185,16974374,bsc_pacemaker,software_interface,4,4,1.0,False,True,software_interface,Inappropriate or Unexpected Reset
+186,16712954,bsc_pacemaker,sensing_readings,486,13,37.38461538461539,False,True,sensing_readings,"Incorrect, Inadequate or Imprecise Result or Readings"
+187,21662983,abbott_scs,battery_power,968,11,88.0,False,True,battery_power,Battery Problem
+188,16280745,bsc_pacemaker,electrical_lead,161,7,23.0,False,True,electrical_lead,High impedance
+189,21687391,abbott_scs,electrical_lead,1078,14,77.0,True,True,electrical_lead,High impedance
+190,12329853,minimed600,software_interface,4204,8,525.5,False,False,software_interface,Display or Visual Feedback Problem
+191,16102953,bsc_pacemaker,battery_power,662,16,41.375,False,False,battery_power,Premature Discharge of Battery
+192,12211784,minimed600,patient_event,4619,8,577.375,False,True,patient_event,Adverse Event Without Identified Device or Use Problem|No Apparent Adverse Event
+193,16549735,bsc_pacemaker,patient_event,448,8,56.0,False,True,patient_event,Adverse Event Without Identified Device or Use Problem
+194,12090917,minimed600,other_unclear,159,5,31.8,True,False,other_unclear,Appropriate Device Problem Term/Code Not Available
+195,22328120,abbott_scs,wireless_comm,723,11,65.72727272727273,False,False,wireless_comm,Wireless Communication Problem
+196,21851529,abbott_scs,electrical_lead,1078,14,77.0,False,False,electrical_lead,High impedance
+197,16564897,bsc_pacemaker,patient_event,448,8,56.0,False,False,patient_event,Adverse Event Without Identified Device or Use Problem
+198,22302069,abbott_scs,other_unclear,122,5,24.4,False,False,other_unclear,Insufficient Device Problem Information
+199,21569220,abbott_scs,therapy_delivery,490,8,61.25,True,False,therapy_delivery,Therapeutic or Diagnostic Output Failure
+200,16748243,bsc_pacemaker,wireless_comm,25,5,5.0,True,True,wireless_comm,Interrogation Problem
+201,21392213,abbott_scs,wireless_comm,723,11,65.72727272727273,False,False,wireless_comm,Wireless Communication Problem
+202,21370681,abbott_scs,physical_damage,223,6,37.166666666666664,False,False,physical_damage,Fracture
+203,21686816,abbott_scs,none,2,2,1.0,False,False,,
+204,12623931,minimed600,therapy_delivery,1915,6,319.1666666666667,True,True,therapy_delivery,Obstruction of Flow
+205,21865640,abbott_scs,use_error,211,6,35.166666666666664,True,True,use_error,Improper or Incorrect Procedure or Method
+206,12427345,minimed600,software_interface,4204,8,525.5,False,True,software_interface,Device Difficult to Program or Calibrate|Key or Button Unresponsive/not Working
+207,17019634,bsc_pacemaker,sensing_readings,486,13,37.38461538461539,False,False,sensing_readings,"Incorrect, Inadequate or Imprecise Result or Readings"
+208,11928933,minimed600,sensing_readings,98,5,19.6,False,False,sensing_readings,"Incorrect, Inadequate or Imprecise Result or Readings|Unexpected Therapeutic Results"
+209,16919474,bsc_pacemaker,other_unclear,143,6,23.833333333333332,False,False,other_unclear,Defective Device
+210,16710583,bsc_pacemaker,sensing_readings,486,13,37.38461538461539,False,False,sensing_readings,"Incorrect, Inadequate or Imprecise Result or Readings"
+211,21852068,abbott_scs,use_error,211,6,35.166666666666664,False,False,use_error,Improper or Incorrect Procedure or Method
+212,16373523,bsc_pacemaker,patient_event,448,8,56.0,True,False,patient_event,Adverse Event Without Identified Device or Use Problem
+213,12141297,minimed600,physical_damage,19408,21,924.1904761904761,False,False,physical_damage,Break|Connection Problem
+214,21586280,abbott_scs,patient_event,943,13,72.53846153846153,False,False,patient_event,Adverse Event Without Identified Device or Use Problem
+215,12590239,minimed600,use_error,10,5,2.0,False,True,use_error,Nonstandard Device
+216,12292470,minimed600,physical_damage,19408,21,924.1904761904761,False,True,physical_damage,Break
+217,16583334,bsc_pacemaker,battery_power,662,16,41.375,False,False,battery_power,Premature Discharge of Battery
+218,16701709,bsc_pacemaker,wireless_comm,25,5,5.0,False,True,wireless_comm,Data Problem
+219,12119722,minimed600,physical_damage,19408,21,924.1904761904761,False,False,physical_damage,Break
+220,16264050,bsc_pacemaker,migration_position,43,5,8.6,False,True,migration_position,Device Dislodged or Dislocated
+221,21998930,abbott_scs,electrical_lead,1078,14,77.0,False,False,electrical_lead,High impedance
+222,12371890,minimed600,other_unclear,159,5,31.8,False,False,other_unclear,Insufficient Device Problem Information
+223,16088253,bsc_pacemaker,sensing_readings,486,13,37.38461538461539,False,False,sensing_readings,"Incorrect, Inadequate or Imprecise Result or Readings"
+224,16792392,bsc_pacemaker,ambiguous,706,17,41.529411764705884,False,False,battery_power|therapy_delivery,Premature Discharge of Battery|Failure to Capture|Battery Problem
+225,12503112,minimed600,software_interface,4204,8,525.5,False,False,software_interface,Device Difficult to Program or Calibrate
+226,21923516,abbott_scs,battery_power,968,11,88.0,False,False,battery_power,Battery Problem|No Apparent Adverse Event
+227,12334727,minimed600,patient_event,4619,8,577.375,True,False,patient_event,Adverse Event Without Identified Device or Use Problem
+228,16310325,bsc_pacemaker,ambiguous,706,17,41.529411764705884,False,False,therapy_delivery|migration_position,Positioning Problem|No Apparent Adverse Event|High Capture Threshold
+229,16704641,bsc_pacemaker,sensing_readings,486,13,37.38461538461539,False,False,sensing_readings,Signal Artifact/Noise|Over-Sensing
+230,11980364,minimed600,physical_damage,19408,21,924.1904761904761,False,False,physical_damage,Break
+231,12091164,minimed600,therapy_delivery,1915,6,319.1666666666667,False,False,therapy_delivery,Obstruction of Flow
+232,22503810,abbott_scs,battery_power,968,11,88.0,False,False,battery_power,Battery Problem
+233,16678577,bsc_pacemaker,patient_event,448,8,56.0,False,True,patient_event,Adverse Event Without Identified Device or Use Problem
+234,12127307,minimed600,ambiguous,9662,13,743.2307692307693,False,False,physical_damage|therapy_delivery,Break|Obstruction of Flow
+235,16883688,bsc_pacemaker,none,23,5,4.6,False,False,,No Apparent Adverse Event
+236,12048084,minimed600,ambiguous,9662,13,743.2307692307693,False,False,battery_power|physical_damage,Break|Power Problem
+237,12486870,minimed600,none,62,5,12.4,False,True,,No Apparent Adverse Event
+238,22128257,abbott_scs,ambiguous,162,6,27.0,False,False,physical_damage|electrical_lead,Fracture|High impedance
+239,12376532,minimed600,therapy_delivery,1915,6,319.1666666666667,False,False,therapy_delivery,Obstruction of Flow
+240,16158442,bsc_pacemaker,electrical_lead,161,7,23.0,False,False,electrical_lead,High impedance
+241,21911022,abbott_scs,software_interface,2,2,1.0,False,False,software_interface,Application Program Problem
+242,16409076,bsc_pacemaker,ambiguous,706,17,41.529411764705884,False,True,therapy_delivery|sensing_readings|electrical_lead,High impedance|Over-Sensing|High Capture Threshold
+243,16947392,bsc_pacemaker,none,23,5,4.6,False,False,,No Apparent Adverse Event
+244,21896614,abbott_scs,wireless_comm,723,11,65.72727272727273,False,False,wireless_comm,Wireless Communication Problem
+245,16762841,bsc_pacemaker,ambiguous,706,17,41.529411764705884,False,True,therapy_delivery|sensing_readings|electrical_lead|wireless_comm,Signal Artifact/Noise|Extracardiac stimulation|Telemetry Discrepancy|Low impedance
+246,12842406,minimed600,use_error,10,5,2.0,True,False,use_error,Use of Device Problem
+247,12803672,minimed600,physical_damage,19408,21,924.1904761904761,False,False,physical_damage,Break
+248,21563327,abbott_scs,wireless_comm,723,11,65.72727272727273,True,False,wireless_comm,Wireless Communication Problem
+249,12478896,minimed600,physical_damage,19408,21,924.1904761904761,False,False,physical_damage,Break|Connection Problem
+250,16435943,bsc_pacemaker,wireless_comm,25,5,5.0,False,False,wireless_comm,Interrogation Problem
+251,21767684,abbott_scs,therapy_delivery,490,8,61.25,False,False,therapy_delivery,Therapeutic or Diagnostic Output Failure
+252,16666111,bsc_pacemaker,sensing_readings,486,13,37.38461538461539,False,True,sensing_readings,Signal Artifact/Noise
+253,22138360,abbott_scs,battery_power,968,11,88.0,False,False,battery_power,Battery Problem
+254,16237572,bsc_pacemaker,battery_power,662,16,41.375,False,False,battery_power,Premature Discharge of Battery
+255,12597447,minimed600,physical_damage,19408,21,924.1904761904761,False,False,physical_damage,Break|Material Integrity Problem
+256,21649350,abbott_scs,ambiguous,162,6,27.0,False,False,physical_damage|electrical_lead,Fracture|High impedance
+257,21576787,abbott_scs,physical_damage,223,6,37.166666666666664,False,False,physical_damage,Material Fragmentation
+258,22086702,abbott_scs,therapy_delivery,490,8,61.25,False,False,therapy_delivery,Therapeutic or Diagnostic Output Failure
+259,21806768,abbott_scs,other_unclear,122,5,24.4,True,False,other_unclear,Insufficient Device Problem Information
+260,22477991,abbott_scs,electrical_lead,1078,14,77.0,True,False,electrical_lead,High impedance|Impedance Problem
+261,16857688,bsc_pacemaker,ambiguous,706,17,41.529411764705884,False,False,therapy_delivery|sensing_readings|electrical_lead,Failure to Capture|High impedance|Device Sensing Problem
+262,12187480,minimed600,battery_power,4308,8,538.5,False,False,battery_power,Power Problem
+263,12216240,minimed600,other_unclear,159,5,31.8,False,True,other_unclear,Appropriate Device Problem Term/Code Not Available
+264,12195238,minimed600,physical_damage,19408,21,924.1904761904761,True,False,physical_damage,Mechanical Problem
+265,21472825,abbott_scs,physical_damage,223,6,37.166666666666664,True,False,physical_damage,Fracture
+266,17011040,bsc_pacemaker,battery_power,662,16,41.375,False,False,battery_power,Premature Discharge of Battery
+267,12431658,minimed600,patient_event,4619,8,577.375,False,True,patient_event,Adverse Event Without Identified Device or Use Problem
+268,21649455,abbott_scs,patient_event,943,13,72.53846153846153,False,False,patient_event,Adverse Event Without Identified Device or Use Problem
+269,12793232,minimed600,physical_damage,19408,21,924.1904761904761,False,False,physical_damage,Break|Material Integrity Problem
+270,21370821,abbott_scs,migration_position,854,12,71.16666666666667,False,False,migration_position,Migration
+271,21954217,abbott_scs,physical_damage,223,6,37.166666666666664,False,True,physical_damage,Fracture
+272,12511353,minimed600,battery_power,4308,8,538.5,False,False,battery_power,Power Problem
+273,16776853,bsc_pacemaker,battery_power,662,16,41.375,False,False,battery_power,Premature Discharge of Battery
+274,16674232,bsc_pacemaker,other_unclear,143,6,23.833333333333332,False,False,other_unclear,Defective Device
+275,12299158,minimed600,physical_damage,19408,21,924.1904761904761,True,True,physical_damage,Break
+276,16537557,bsc_pacemaker,physical_damage,24,5,4.8,True,False,physical_damage,Material Integrity Problem
+277,12503452,minimed600,electrical_lead,344,5,68.8,True,True,electrical_lead,Circuit Failure
+278,12030729,minimed600,other_unclear,159,5,31.8,False,False,other_unclear,Appropriate Device Problem Term/Code Not Available
+279,16551055,bsc_pacemaker,ambiguous,706,17,41.529411764705884,False,True,therapy_delivery|sensing_readings,Pacing Problem|Inaccurate Synchronization|Under-Sensing
+280,12239211,minimed600,wireless_comm,294,5,58.8,False,False,wireless_comm,Loss of Data
+281,16617045,bsc_pacemaker,ambiguous,706,17,41.529411764705884,False,False,therapy_delivery|sensing_readings,Failure to Capture|Over-Sensing|Pacing Problem
+282,21969875,abbott_scs,migration_position,854,12,71.16666666666667,True,True,migration_position,Migration
+283,16382896,bsc_pacemaker,software_interface,4,4,1.0,False,False,software_interface,Inappropriate or Unexpected Reset
+284,12322504,minimed600,alarm,537,5,107.4,True,True,alarm,Device Alarm System
+285,21452938,abbott_scs,electrical_lead,1078,14,77.0,False,False,electrical_lead,High impedance
+286,12834066,minimed600,physical_damage,19408,21,924.1904761904761,False,True,physical_damage,Break|Material Integrity Problem
+287,16826495,bsc_pacemaker,alarm,1,1,1.0,False,False,alarm,Device Alarm System
+288,12358786,minimed600,ambiguous,9662,13,743.2307692307693,False,True,battery_power|physical_damage,Break|Connection Problem|Power Problem
+289,21396068,abbott_scs,patient_event,943,13,72.53846153846153,False,True,patient_event,Adverse Event Without Identified Device or Use Problem
+290,16086737,bsc_pacemaker,therapy_delivery,152,7,21.714285714285715,False,False,therapy_delivery,Pacing Problem|Inappropriate/Inadequate Shock/Stimulation
+291,12458734,minimed600,ambiguous,9662,13,743.2307692307693,False,False,battery_power|physical_damage,Moisture or Humidity Problem|Power Problem
+292,21605957,abbott_scs,patient_event,943,13,72.53846153846153,False,False,patient_event,Adverse Event Without Identified Device or Use Problem
+293,16769280,bsc_pacemaker,therapy_delivery,152,7,21.714285714285715,False,True,therapy_delivery,Pacing Problem
+294,22172335,abbott_scs,patient_event,943,13,72.53846153846153,False,False,patient_event,Adverse Event Without Identified Device or Use Problem
+295,16087951,bsc_pacemaker,wireless_comm,25,5,5.0,False,False,wireless_comm,Telemetry Discrepancy
+296,12258539,minimed600,alarm,537,5,107.4,False,False,alarm,Device Alarm System
+297,12517828,minimed600,wireless_comm,294,5,58.8,False,False,wireless_comm,Loss of Data
+298,11967103,minimed600,physical_damage,19408,21,924.1904761904761,False,False,physical_damage,Break|Connection Problem
+299,12305684,minimed600,software_interface,4204,8,525.5,False,False,software_interface,No Display/Image
+300,16309211,bsc_pacemaker,therapy_delivery,152,7,21.714285714285715,True,True,therapy_delivery,Failure to Capture

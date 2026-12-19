@@ -2,7 +2,7 @@
 PY ?= python
 NB := notebooks/01_counts_per_month.ipynb
 
-.PHONY: data data-offline recheck notebook test lint
+.PHONY: data data-offline recheck notebook test lint split split-check gold-sample label gold agreement weak-coverage
 
 ## Download new or changed months from openFDA, clean, check, rebuild Parquet + DuckDB
 data:
@@ -25,3 +25,35 @@ test:
 
 lint:
 	ruff check . && ruff format --check .
+
+# ---- Phase 2: labels -------------------------------------------------------------------
+ANNOTATOR ?= amit
+
+## Freeze the time-based train/buffer/test split to labels/split.json (once)
+split:
+	$(PY) -m maude_signal.labeling.split freeze
+
+## Check the current data still matches the frozen split
+split-check:
+	$(PY) -m maude_signal.labeling.split check
+
+## Draw the ~300-report gold sample from the test split (once)
+gold-sample:
+	$(PY) -m maude_signal.labeling.sample
+
+## Weak-label coverage and any reporter codes missing from labels/problem_code_map.csv
+weak-coverage:
+	$(PY) scripts/weak_label_coverage.py
+
+## Open the labeling app (pip install -e ".[label]")
+label:
+	streamlit run apps/label_app.py
+
+## Build labels/gold.csv from labels/annotations/$(ANNOTATOR)_gold.csv
+gold:
+	$(PY) -m maude_signal.labeling.gold --annotator $(ANNOTATOR)
+
+## Self-consistency: first labels vs the relabel a week later
+agreement:
+	$(PY) -m maude_signal.labeling.agreement labels/annotations/$(ANNOTATOR)_gold.csv \
+		labels/annotations/$(ANNOTATOR)_relabel.csv --out labels/agreement_relabel.md

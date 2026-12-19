@@ -1,0 +1,58 @@
+{
+ "rule": {
+  "by": "date_received",
+  "test_months": 6,
+  "buffer_months": 1,
+  "description": "per group: test = last test_months calendar months of the window; buffer = the buffer_months before (unused); train = everything earlier"
+ },
+ "groups": {
+  "abbott_scs": {
+   "window_start": "2021-07-18",
+   "buffer_start": "2025-01-01",
+   "test_start": "2025-02-01",
+   "window_end": "2025-07-17",
+   "counts": {
+    "train": 42094,
+    "buffer": 872,
+    "test": 5782
+   },
+   "sha256": {
+    "train": "79537672bbfac6bf5085e486df2ec419de04eee5d7eb156bcfa086af51222886",
+    "buffer": "d4c2accb879fb4a3753dadf0337ba02d36352efb7873938845b39d1456468c1e",
+    "test": "933e8299dd0cdebecd78da75153df32e5f44d019f09baf22cd6191e9229eb623"
+   }
+  },
+  "bsc_pacemaker": {
+   "window_start": "2019-06-03",
+   "buffer_start": "2022-12-01",
+   "test_start": "2023-01-01",
+   "window_end": "2023-06-02",
+   "counts": {
+    "train": 25997,
+    "buffer": 545,
+    "test": 2879
+   },
+   "sha256": {
+    "train": "3aa113396ed06ed9a7caf2127eed4fb1be15966c501ed5def0b25e87e2e5bfcd",
+    "buffer": "e89a416c83208905bf18cfb89e329789fccdb33c7bbf616601eb1d207c8ac1af",
+    "test": "b334ecdcab6f5d1c884bc1de62b9f12a6adff81495712bf3d9c849dabf7b38fe"
+   }
+  },
+  "minimed600": {
+   "window_start": "2017-11-21",
+   "buffer_start": "2021-05-01",
+   "test_start": "2021-06-01",
+   "window_end": "2021-11-20",
+   "counts": {
+    "train": 301853,
+    "buffer": 6618,
+    "test": 45621
+   },
+   "sha256": {
+    "train": "86cfe4226973ceeeb7c3387fe37fc921f97e9507f365dcc4be9ca6546e18b462",
+    "buffer": "25c5e341f3afb80bfa1f2203073624102f654c32398028d27d89793640ee95be",
+    "test": "db4ae427b17c6386c075d338703a2ac442466b6bd5e41e8dfeec4c01796f73d9"
+   }
+  }
+ }
+}
