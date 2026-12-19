@@ -1,0 +1,321 @@
+problem_code,label
+Aborted Charge,battery_power
+Activation Problem,software_interface
+"Activation, Positioning or Separation Problem",migration_position
+Adverse Event Without Identified Device or Use Problem,patient_event
+Air Leak,physical_damage
+Alarm Not Visible,alarm
+Ambient Noise Problem,electrical_lead
+Ambient Temperature Problem,physical_damage
+Application Interface Becomes Non-Functional Or Program Exits Abnormally,software_interface
+Application Program Freezes or Fails to Launch,software_interface
+Application Program Problem,software_interface
+Application Program Problem: Dose Calculation Error,software_interface
+Application Program Problem: Medication Error,software_interface
+Application Program Problem: Power Calculation Error,software_interface
+Application Program Version or Upgrade Problem,software_interface
+Appropriate Device Problem Term/Code Not Available,other_unclear
+Aspiration Issue,therapy_delivery
+Audible Prompt/Feedback Problem,software_interface
+Battery Problem,battery_power
+Battery Problem: High Impedance,battery_power
+Battery Problem: Low Impedance,battery_power
+Bent,physical_damage
+Biocompatibility,patient_event
+Blocked Connection,therapy_delivery
+Break,physical_damage
+Burst Container or Vessel,physical_damage
+Calibration Error,sensing_readings
+Calibration Problem,sensing_readings
+Charging Problem,battery_power
+Chemical Problem,other_unclear
+Circuit Failure,electrical_lead
+Collapse,physical_damage
+Communication or Transmission Problem,wireless_comm
+Compatibility Problem,other_unclear
+Complete Blockage,therapy_delivery
+Component Falling,physical_damage
+Component Incompatible,other_unclear
+Component Misassembled,physical_damage
+Component Missing,physical_damage
+Computer Operating System Problem,software_interface
+Computer Software Problem,software_interface
+Computer System Security Problem,software_interface
+Connection Problem,physical_damage
+Contamination,other_unclear
+Contamination /Decontamination Problem,other_unclear
+Contamination of Device Ingredient or Reagent,other_unclear
+Corroded,physical_damage
+Crack,physical_damage
+Cut In Material,physical_damage
+Data Back-Up Problem,software_interface
+Data Problem,wireless_comm
+Date/Time-Related Software Problem,software_interface
+Defective Alarm,alarm
+Defective Component,physical_damage
+Defective Device,other_unclear
+Defibrillation/Stimulation Problem,therapy_delivery
+Deformation Due to Compressive Stress,physical_damage
+Delayed Alarm,alarm
+Delayed Charge Time,battery_power
+Delivered as Unsterile Product,other_unclear
+Dent in Material,physical_damage
+Detachment Of Device Component,physical_damage
+Detachment of Device or Device Component,physical_damage
+Device Alarm System,alarm
+Device Appears to Trigger Rejection,patient_event
+Device Contaminated at the User Facility,other_unclear
+Device Contaminated During Manufacture or Shipping,other_unclear
+Device Contamination with Body Fluid,other_unclear
+Device Contamination with Chemical or Other Material,other_unclear
+Device Damaged by Another Device,physical_damage
+Device Difficult to Program or Calibrate,software_interface
+Device Dislodged or Dislocated,migration_position
+Device Displays Incorrect Message,software_interface
+Device Emits Odor,physical_damage
+Device Expiration Issue,use_error
+Device Fell,physical_damage
+Device Handling Problem,use_error
+Device Inoperable,other_unclear
+Device Markings/Labelling Problem,use_error
+Device Operates Differently Than Expected,software_interface
+Device Operational Issue,other_unclear
+Device Or Device Fragments Location Unknown,migration_position
+Device Remains Activated,therapy_delivery
+Device Sensing Problem,sensing_readings
+Device Slipped,migration_position
+Device Stops Intermittently,therapy_delivery
+Device Unsafe to Use in Environment,physical_damage
+Device-Device Incompatibility,other_unclear
+Difficult or Delayed Activation,software_interface
+Difficult or Delayed Positioning,migration_position
+Difficult to Advance,migration_position
+Difficult to Insert,migration_position
+Difficult to Open or Close,physical_damage
+Difficult To Position,migration_position
+Difficult to Remove,migration_position
+Disassembly,physical_damage
+Disconnection,physical_damage
+Display Difficult to Read,software_interface
+Display or Visual Feedback Problem,software_interface
+Electrical /Electronic Property Problem,electrical_lead
+Electrical Shorting,electrical_lead
+Electromagnetic Compatibility Problem,electrical_lead
+Electromagnetic Interference,electrical_lead
+Electronic Property Issue,electrical_lead
+Energy Output Problem,therapy_delivery
+Entrapment of Device,migration_position
+Environmental Compatibility Problem,physical_damage
+Erratic or Intermittent Display,software_interface
+Excess Flow or Over-Infusion,therapy_delivery
+Excessive Heating,electrical_lead
+Expiration Date Error,use_error
+Expulsion,migration_position
+Extracardiac stimulation,therapy_delivery
+Failure of Device to Self-Test,software_interface
+Failure To Adhere Or Bond,physical_damage
+Failure to Advance,migration_position
+Failure to Analyze Signal,sensing_readings
+Failure to Auto Stop,therapy_delivery
+Failure to Calibrate,sensing_readings
+Failure to Capture,therapy_delivery
+Failure to Charge,battery_power
+Failure to Convert Rhythm,therapy_delivery
+Failure to Cycle,therapy_delivery
+Failure to Deliver,therapy_delivery
+Failure to Deliver Energy,therapy_delivery
+Failure to Deliver Shock/Stimulation,therapy_delivery
+Failure to Disconnect,physical_damage
+Failure to Infuse,therapy_delivery
+Failure to Interrogate,wireless_comm
+Failure to Power Up,battery_power
+Failure to Prime,therapy_delivery
+Failure to Pump,therapy_delivery
+Failure to Read Input Signal,sensing_readings
+Failure to Recalibrate,sensing_readings
+Failure to Reset,software_interface
+Failure to Select Signal,sensing_readings
+Failure to Sense,sensing_readings
+Failure to Shut Off,therapy_delivery
+Failure to Transmit Record,wireless_comm
+Failure to Zero,sensing_readings
+False Alarm,alarm
+False Positive Result,sensing_readings
+False Reading From Device Non-Compliance,sensing_readings
+Filling Problem,therapy_delivery
+Fitting Problem,migration_position
+Flare or Flash,physical_damage
+Fluid/Blood Leak,physical_damage
+Fogging,physical_damage
+Fracture,physical_damage
+Gas/Air Leak,physical_damage
+High Capture Threshold,therapy_delivery
+High impedance,electrical_lead
+High Readings,sensing_readings
+High Test Results,sensing_readings
+Hole In Material,physical_damage
+Human Factors Issue,use_error
+Human-Device Interface Problem,software_interface
+Image Display Error/Artifact,software_interface
+Image Resolution Poor,software_interface
+Impedance Problem,electrical_lead
+Improper Device Output,therapy_delivery
+Improper Flow or Infusion,therapy_delivery
+Improper or Incorrect Procedure or Method,use_error
+Inability to Auto-Fill,therapy_delivery
+Inaccurate Delivery,therapy_delivery
+Inaccurate Synchronization,therapy_delivery
+Inadequacy of Device Shape and/or Size,migration_position
+Inadequate Instructions for Non-Healthcare Professional,use_error
+Inadequate User Interface,software_interface
+Inappropriate Audible Prompt/Feedback,software_interface
+Inappropriate or Unexpected Reset,software_interface
+Inappropriate/Inadequate Shock/Stimulation,therapy_delivery
+Inaudible or Unclear Audible Prompt/Feedback,software_interface
+Incomplete or Inadequate Connection,physical_damage
+Incomplete or Missing Packaging,physical_damage
+Incorrect Measurement,sensing_readings
+Incorrect Or Inadequate Test Results,sensing_readings
+Incorrect Software Programming Calculations,software_interface
+"Incorrect, Inadequate or Imprecise Result or Readings",sensing_readings
+Infusion or Flow Problem,therapy_delivery
+Insufficient Device Problem Information,other_unclear
+Insufficient Flow or Under Infusion,therapy_delivery
+Insufficient Heating,therapy_delivery
+Intermittent Communication Failure,wireless_comm
+Intermittent Energy Output,therapy_delivery
+Intermittent Loss of Power,battery_power
+Intermittent Shock/Stimulation,therapy_delivery
+Interrogation Problem,wireless_comm
+Invalid Sensing,sensing_readings
+Key or Button Unresponsive/not Working,software_interface
+Kinked,physical_damage
+"Labelling, Instructions for Use or Training Problem",use_error
+Leak/Splash,physical_damage
+Looping,software_interface
+Loose or Intermittent Connection,physical_damage
+Loss of Data,wireless_comm
+Loss of or Failure to Bond,physical_damage
+Loss of Power,battery_power
+Loss of Threshold,therapy_delivery
+Low Audible Alarm,alarm
+Low Battery,battery_power
+Low impedance,electrical_lead
+Low Readings,sensing_readings
+Low Sensing Threshold,sensing_readings
+Low Test Results,sensing_readings
+Malposition of Device,migration_position
+"Manufacturing, Packaging or Shipping Problem",physical_damage
+Material Deformation,physical_damage
+Material Discolored,physical_damage
+Material Disintegration,physical_damage
+Material Erosion,physical_damage
+Material Fragmentation,physical_damage
+Material Frayed,physical_damage
+Material Integrity Problem,physical_damage
+Material Opacification,physical_damage
+Material Protrusion/Extrusion,physical_damage
+Material Separation,physical_damage
+"Material Split, Cut or Torn",physical_damage
+Material Too Rigid or Stiff,physical_damage
+Material Twisted/Bent,physical_damage
+Measurement System Incompatibility,sensing_readings
+Mechanical Jam,physical_damage
+Mechanical Problem,physical_damage
+Mechanics Altered,physical_damage
+Melted,physical_damage
+Microbial Contamination of Device,other_unclear
+Migration,migration_position
+Migration or Expulsion of Device,migration_position
+Misconnection,physical_damage
+Moisture Damage,physical_damage
+Moisture or Humidity Problem,physical_damage
+Naturally Worn,physical_damage
+No Apparent Adverse Event,
+No Audible Alarm,alarm
+No Audible Prompt/Feedback,software_interface
+No Device Output,therapy_delivery
+No Display/Image,software_interface
+No Flow,therapy_delivery
+No Pacing,therapy_delivery
+No Pressure,therapy_delivery
+No Visual Prompts/Feedback,software_interface
+"Noise, Audible",other_unclear
+Nonstandard Device,use_error
+Obstruction of Flow,therapy_delivery
+Occlusion Within Device,therapy_delivery
+Off-Label Use,use_error
+Operating System Becomes Nonfunctional,software_interface
+Optical Discoloration,software_interface
+Optical Problem,software_interface
+Out-Of-Box Failure,physical_damage
+Output below Specifications,therapy_delivery
+Output Problem,therapy_delivery
+Over-Sensing,sensing_readings
+Overcorrection,therapy_delivery
+Overheating of Device,electrical_lead
+Pacemaker Found in Back-Up Mode,software_interface
+Pacing Intermittently,therapy_delivery
+Pacing Problem,therapy_delivery
+Packaging Problem,physical_damage
+Partial Blockage,therapy_delivery
+Patient Device Interaction Problem,patient_event
+Patient-Device Incompatibility,patient_event
+Peeled/Delaminated,physical_damage
+Physical Property Issue,physical_damage
+Physical Resistance,physical_damage
+Physical Resistance/Sticking,physical_damage
+Poor Quality Image,software_interface
+Positioning Failure,migration_position
+Positioning Problem,migration_position
+Power Problem,battery_power
+Premature Discharge of Battery,battery_power
+Premature Elective Replacement Indicator,battery_power
+Premature End-of-Life Indicator,battery_power
+Pressure Problem,therapy_delivery
+Priming Problem,therapy_delivery
+Product Quality Problem,other_unclear
+Program or Algorithm Execution Failure,software_interface
+Program or Algorithm Execution Problem,software_interface
+Programming Issue,software_interface
+Protective Measures Problem,alarm
+Pumping Problem,therapy_delivery
+Pumping Stopped,therapy_delivery
+Radiation Overexposure,therapy_delivery
+Radiofrequency Interference (RFI),electrical_lead
+Reset Problem,software_interface
+Restricted Flow rate,therapy_delivery
+Retraction Problem,physical_damage
+Scratched Material,physical_damage
+Self-Activation or Keying,software_interface
+Sensing Intermittently,sensing_readings
+Separation Failure,physical_damage
+Shelf Life Exceeded,use_error
+Short Fill,therapy_delivery
+Signal Artifact/Noise,sensing_readings
+Smoking,physical_damage
+Split,physical_damage
+Sticking,physical_damage
+Structural Problem,physical_damage
+Telemetry Discrepancy,wireless_comm
+Temperature Problem,electrical_lead
+Therapeutic or Diagnostic Output Failure,therapy_delivery
+Therapy Delivered to Incorrect Body Area,therapy_delivery
+Thermal Decomposition of Device,physical_damage
+Torn Material,physical_damage
+Unable to Obtain Readings,sensing_readings
+Unauthorized Access to Computer System,software_interface
+Under-Sensing,sensing_readings
+Unexpected Shutdown,battery_power
+Unexpected Therapeutic Results,patient_event
+Unintended Collision,physical_damage
+Unintended Electrical Shock,electrical_lead
+Unintended Movement,physical_damage
+Unintended Power Up,battery_power
+Unstable Capture Threshold,therapy_delivery
+Use of Device Problem,use_error
+Use of Incorrect Control/Treatment Settings,use_error
+Vibration,physical_damage
+Visual Prompts will not Clear,alarm
+Volume Accuracy Problem,therapy_delivery
+Wireless Communication Problem,wireless_comm

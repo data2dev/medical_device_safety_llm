@@ -35,6 +35,11 @@ jobs:
         run: make ${{ inputs.recheck && 'recheck' || 'data' }}
         env:
           OPENFDA_API_KEY: ${{ secrets.OPENFDA_API_KEY }}
+      - name: Weak labels (Phase 2)
+        run: python scripts/weak_label_coverage.py
+      - name: Compare with the frozen split
+        continue-on-error: true
+        run: make split-check
       - name: Upload outputs
         if: always()
         uses: actions/upload-artifact@v4

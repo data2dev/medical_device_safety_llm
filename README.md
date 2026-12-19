@@ -8,7 +8,7 @@ hand-labeled test set, then using the labels for similar-event search and trend 
 > regulatory or safety decisions. openFDA data is unvalidated and MAUDE reports alone
 > cannot establish that a device caused an event.
 
-**Status:** Phase 1 (data pipeline). Prototype, nothing deployed yet.
+**Status:** Phase 2 (label scheme and gold set; hand-labeling in progress). Prototype, nothing deployed yet.
 
 **Data and license:** all data comes from the public [openFDA](https://open.fda.gov) API
 (public domain, CC0). Code is MIT licensed. The project uses only free tools: GitHub
@@ -119,10 +119,71 @@ a run artifact. To also publish it to a free Hugging Face dataset, add a repo se
 `HF_TOKEN` and a repo variable `HF_DATASET_REPO` (e.g. `yourname/maude-signal-data`); the
 dataset is created private.
 
+## Label scheme and gold set (Phase 2)
+
+**Classes.** Twelve failure-mode classes, simplified from the IMDRF device-problem codes
+(Annex A) and trimmed to what our three device groups report: `battery_power`,
+`physical_damage`, `therapy_delivery`, `sensing_readings`, `electrical_lead`,
+`wireless_comm`, `software_interface`, `alarm`, `migration_position`, `use_error`,
+`patient_event` (harm with no device fault) and `other_unclear`. Each report gets one
+primary label, the first device failure in the chain, plus an optional secondary.
+Rules, hard cases and an example per class are in
+[`labels/LABELING_GUIDE.md`](labels/LABELING_GUIDE.md); the ids live in
+`src/maude_signal/labeling/scheme.py`.
+
+**Weak labels.** Every reporter-assigned problem code (320 of them) is mapped to a class in
+[`labels/problem_code_map.csv`](labels/problem_code_map.csv). A device fault beats
+"patient event" or "unclear"; a report whose codes point to two device faults has no
+single weak label. 84.0% of the 432,261 reports get a single weak label
+([coverage](labels/weak_label_coverage.md)). They are noisy (some "safety mode" reports
+are coded as sensing problems, some damaged retainer rings as patient events), so they
+are for training and retrieval only. Every method is scored against hand labels.
+
+**Time split** (frozen in [`labels/split.json`](labels/split.json), by `date_received`).
+Per device group, the last 6 calendar months of the window (the last one partial) are **test**, the month
+before is an unused **buffer** (so follow-ups of one event rarely land on both sides),
+and everything earlier is **train**:
+
+| Device group | Train | Buffer | Test from |  Test |
+|---|---:|---:|---|---:|
+| `minimed600` | 301,853 | 6,618 | 2021-06-01 | 45,621 |
+| `bsc_pacemaker` | 25,997 | 545 | 2023-01-01 | 2,879 |
+| `abbott_scs` | 42,094 | 872 | 2025-02-01 | 5,782 |
+
+**Gold sample.** 300 test reports, 100 per device group, stratified by weak label (at
+least 5 per stratum where available, the rest proportional), no repeated narrative, with
+sampling weights to re-weight metrics to the test population. 50 are flagged for a relabel
+a week later and 100 for an optional second annotator. The labeler sees only the
+narrative and device details, never the problem codes.
+Files: [`labels/gold_sample.csv`](labels/gold_sample.csv) (what you label) and
+`labels/gold_sample_meta.csv` (strata, weights, codes).
+
+**Labeling.** Runs locally and needs no dataset download:
+
+```bash
+pip install -e ".[label]"
+make label            # opens the labeling app in the browser
+```
+
+Pick your name and a task (`gold`, `relabel`, `second`). Each save writes
+`labels/annotations/<name>_<task>.csv`, so you can stop at any point. A spreadsheet works
+too: fill the `label` column of a copy of `gold_sample.csv` and save it as
+`labels/annotations/amit_gold.csv`.
+
+When done: `make gold` builds `labels/gold.csv`; after the relabel, `make agreement`
+writes `labels/agreement_relabel.md` (raw agreement, Cohen's kappa with a bootstrap
+interval, per-class agreement, confusion table). For a second annotator:
+`python -m maude_signal.labeling.agreement labels/annotations/amit_gold.csv labels/annotations/<name>_second.csv`.
+
+Agreement numbers: pending the hand labels.
+
 ## Repo layout
 
 ```
-src/maude_signal/   package code (openFDA client, scoping, Phase 1 pipeline, SQL views)
+src/maude_signal/   package code (openFDA client, scoping, Phase 1 pipeline, SQL views,
+                    labeling/: label scheme, weak labels, split, gold sample, agreement)
+apps/               the local labeling app (Streamlit)
+labels/             labeling guide, code map, frozen split, gold sample, annotations
 scripts/            command-line entry points
 tests/              pytest unit tests (run in GitHub Actions)
 notebooks/          exploration notebooks
@@ -151,8 +212,8 @@ the **scope-devices** workflow from the Actions tab.
 ## Roadmap
 
 0. Setup and scoping (done)
-1. Data pipeline: openFDA → Parquet + DuckDB, de-duplication, data-quality checks (this phase)
-2. Label scheme and hand-labeled gold test set
+1. Data pipeline: openFDA → Parquet + DuckDB, de-duplication, data-quality checks (done)
+2. Label scheme and hand-labeled gold test set (this phase)
 3. Classical baselines (rules, TF-IDF + logistic regression, small transformer)
 4. LLM methods (zero-shot, few-shot, RAG) with cost and latency
 5. Similar-event search and trend dashboard
