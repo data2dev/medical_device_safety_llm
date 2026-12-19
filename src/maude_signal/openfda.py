@@ -83,22 +83,55 @@ class OpenFDA:
             cache.write_text(json.dumps(data))
         return data
 
-    def _fetch(self, endpoint: str, params: dict) -> dict:
-        if self.api_key:
-            params["api_key"] = self.api_key
-        url = f"{BASE_URL}/{endpoint}.json"
+    def _request(self, url: str, params: dict | None) -> requests.Response | None:
+        """GET with retries. Returns None for openFDA's 404 'no matches'."""
         for attempt in range(self.retries + 1):
-            resp = self.session.get(url, params=params, timeout=60)
+            try:
+                resp = self.session.get(url, params=params, timeout=120)
+            except (requests.ConnectionError, requests.Timeout):
+                if attempt < self.retries:
+                    time.sleep(2**attempt)
+                    continue
+                raise
             if resp.status_code == 404:  # openFDA uses 404 for "no matches found"
-                return {}
-            if resp.status_code in (429, 500, 502, 503) and attempt < self.retries:
+                return None
+            if resp.status_code in (429, 500, 502, 503, 504) and attempt < self.retries:
                 time.sleep(2**attempt)
                 continue
             if resp.status_code >= 400:
-                raise RuntimeError(f"openFDA {resp.status_code} for {resp.url}: {resp.text[:300]}")
+                where = url.split("?")[0]  # never echo the api_key
+                raise RuntimeError(f"openFDA {resp.status_code} for {where}: {resp.text[:300]}")
             time.sleep(self.pause)
-            return resp.json()
+            return resp
         raise RuntimeError("unreachable")
+
+    def _fetch(self, endpoint: str, params: dict) -> dict:
+        if self.api_key:
+            params["api_key"] = self.api_key
+        resp = self._request(f"{BASE_URL}/{endpoint}.json", params)
+        return {} if resp is None else resp.json()
+
+    def iter_pages(self, endpoint: str, search: str, limit: int | None = None):
+        """Yield (results, total) pages for a search, following openFDA's `Link: next`
+        header (search_after paging), so there is no 25,000-record skip cap. Not cached.
+        openFDA allows limit=1000 only with an API key; without one the most is 999."""
+        limit = limit or (1000 if self.api_key else 999)
+        params: dict[str, Any] = {"search": search, "limit": limit}
+        if self.api_key:
+            params["api_key"] = self.api_key
+        url: str | None = f"{BASE_URL}/{endpoint}.json"
+        while url:
+            resp = self._request(url, params)
+            if resp is None:
+                return
+            data = resp.json()
+            rows = data.get("results", [])
+            total = int(data.get("meta", {}).get("results", {}).get("total", 0))
+            if not rows:
+                return
+            yield rows, total
+            url = resp.links.get("next", {}).get("url")
+            params = None  # the next URL already carries every parameter
 
     def total(self, endpoint: str, search: str) -> int:
         """Number of records matching a search."""
