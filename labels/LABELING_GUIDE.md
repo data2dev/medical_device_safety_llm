@@ -87,6 +87,16 @@ Excerpts are shortened; report keys let you look up the full text.
 
 ## Process
 
+- **The gold set is LLM-assisted, human-reviewed.** An LLM (Claude Opus 5.5) read all 300
+  reports with this guide and wrote a suggested primary label, an optional secondary, a
+  confidence (`sure` / `unsure`) and a one-line reason to
+  `labels/prelabels/claude_v1.csv`. The app shows the suggestion beside each report in the
+  `gold` task and can pre-select it, but the annotator reads every report and chooses and
+  saves every final label. Suggestions are never written to `labels/annotations/`, and each
+  saved row records the suggestion it was shown (`suggested`), so we can report how often
+  the final label changed it. Review the reports flagged `unsure` first (sidebar filter).
+- Suggestions are hidden in the `relabel` and `second` tasks, so self-consistency and
+  inter-annotator agreement are measured without them.
 - First pass: all 300 reports (`gold` task in the app). Keep sessions short; quality
   drops after about an hour.
 - **Do not look at reporter problem codes or weak labels** while labeling; the app hides

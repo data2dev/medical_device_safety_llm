@@ -2,7 +2,7 @@
 PY ?= python
 NB := notebooks/01_counts_per_month.ipynb
 
-.PHONY: data data-offline recheck notebook test lint split split-check gold-sample label gold agreement weak-coverage
+.PHONY: data data-offline recheck notebook test lint split split-check gold-sample label gold agreement prelabel-agreement weak-coverage
 
 ## Download new or changed months from openFDA, clean, check, rebuild Parquet + DuckDB
 data:
@@ -57,3 +57,8 @@ gold:
 agreement:
 	$(PY) -m maude_signal.labeling.agreement labels/annotations/$(ANNOTATOR)_gold.csv \
 		labels/annotations/$(ANNOTATOR)_relabel.csv --out labels/agreement_relabel.md
+
+## How often the final gold labels kept the LLM pre-label
+prelabel-agreement:
+	$(PY) -m maude_signal.labeling.agreement labels/prelabels/claude_v1.csv \
+		labels/annotations/$(ANNOTATOR)_gold.csv --out labels/agreement_prelabel.md

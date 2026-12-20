@@ -165,6 +165,16 @@ pip install -e ".[label]"
 make label            # opens the labeling app in the browser
 ```
 
+**The gold set is LLM-assisted, human-reviewed.** An LLM pre-labeled all 300 reports
+(suggested class, `sure` / `unsure`, one-line reason; 90 flagged unsure) in
+[`labels/prelabels/claude_v1.csv`](labels/prelabels/claude_v1.csv). The app shows the
+suggestion beside each report in the `gold` task; the human annotator reads every report
+and makes and saves every final label. Suggestions are hidden during the `relabel` and
+`second` passes. `make prelabel-agreement` reports how often the final labels kept the
+suggestion. Because the suggestions came from an LLM, LLM classifiers scored on this set
+may look somewhat better than on fully independent labels; we report that caveat with the
+results.
+
 Pick your name and a task (`gold`, `relabel`, `second`). Each save writes
 `labels/annotations/<name>_<task>.csv`, so you can stop at any point. A spreadsheet works
 too: fill the `label` column of a copy of `gold_sample.csv` and save it as
