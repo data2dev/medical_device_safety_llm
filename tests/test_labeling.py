@@ -5,7 +5,7 @@ import pandas as pd
 import pytest
 
 from maude_signal.devices import DeviceGroup
-from maude_signal.labeling import agreement, annotations, gold, sample, split, weak
+from maude_signal.labeling import agreement, annotations, gold, prelabels, sample, split, weak
 from maude_signal.labeling.scheme import CLASS_IDS, CLASSES, validate
 
 G = DeviceGroup(
@@ -272,3 +272,42 @@ def test_build_gold(tmp_path):
     annotations.save_one(p, "zzz", "alarm")
     with pytest.raises(ValueError, match="not in the gold sample"):
         gold.build_gold(annotations.load(p), meta, "amit")
+
+
+# ---- LLM pre-labels --------------------------------------------------------------------
+
+
+def test_prelabel_file_covers_gold_sample_and_is_valid():
+    pl = prelabels.load_prelabels()
+    meta = pd.read_csv(sample.LABELS_DIR / "gold_sample_meta.csv", dtype={"mdr_report_key": str})
+    assert set(pl.index) == set(meta["mdr_report_key"])
+    assert pl["label"].isin(CLASS_IDS).all()
+    assert pl["secondary_label"].isin(("",) + CLASS_IDS).all()
+    assert pl["confidence"].isin(prelabels.CONFIDENCE).all()
+    assert (pl["reason"].str.len() > 0).all()
+
+
+def test_prelabels_live_outside_annotations_and_only_show_in_gold():
+    assert prelabels.PRELABELS_PATH.parent != annotations.ANNOTATIONS_DIR
+    assert prelabels.shows_suggestions("gold")
+    assert not prelabels.shows_suggestions("relabel")
+    assert not prelabels.shows_suggestions("second")
+
+
+def test_load_prelabels_falls_back_to_unsure_flag(tmp_path):
+    p = tmp_path / "pl.csv"
+    pd.DataFrame(
+        {"mdr_report_key": ["a", "b"], "label": ["alarm", "use_error"], "unsure": [True, False]}
+    ).to_csv(p, index=False)
+    pl = prelabels.load_prelabels(p)
+    assert pl["confidence"].to_dict() == {"a": "unsure", "b": "sure"}
+    assert prelabels.load_prelabels(tmp_path / "missing.csv").empty
+
+
+def test_save_records_suggestion_and_reads_old_files(tmp_path):
+    p = tmp_path / "amit_gold.csv"
+    pd.DataFrame({"mdr_report_key": ["old"], "label": ["alarm"]}).to_csv(p, index=False)
+    annotations.save_one(p, "new", "use_error", suggested="alarm")
+    df = annotations.load(p).set_index("mdr_report_key")
+    assert df.loc["old", "suggested"] == "" and df.loc["new", "suggested"] == "alarm"
+    assert df.loc["old", "label"] == "alarm"  # an earlier label is kept untouched

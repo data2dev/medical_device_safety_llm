@@ -2,7 +2,11 @@
 
 One CSV per annotator and task, `labels/annotations/<annotator>_<task>.csv`:
 
-    mdr_report_key, label, secondary_label, unsure, note, labeled_at
+    mdr_report_key, label, secondary_label, unsure, note, labeled_at, suggested
+
+`suggested` is the LLM pre-label shown while labeling (blank when none was shown), so we
+can later measure how often the final label kept the suggestion. Files written before the
+column existed still load.
 
 Tasks:
 
@@ -27,7 +31,15 @@ from .sample import LABELS_DIR
 from .scheme import validate
 
 ANNOTATIONS_DIR = LABELS_DIR / "annotations"
-COLUMNS = ["mdr_report_key", "label", "secondary_label", "unsure", "note", "labeled_at"]
+COLUMNS = [
+    "mdr_report_key",
+    "label",
+    "secondary_label",
+    "unsure",
+    "note",
+    "labeled_at",
+    "suggested",
+]
 TASKS = {
     "gold": None,  # every sampled report
     "relabel": "relabel",
@@ -94,6 +106,7 @@ def save_one(
     unsure: bool = False,
     note: str = "",
     now: datetime | None = None,
+    suggested: str = "",
 ) -> None:
     """Insert or replace one report's label, writing the file atomically."""
     label = validate(label)
@@ -107,6 +120,7 @@ def save_one(
         "unsure": unsure,
         "note": note.strip(),
         "labeled_at": (now or datetime.now(timezone.utc)).isoformat(timespec="seconds"),
+        "suggested": suggested,
     }
     df = pd.concat([df, pd.DataFrame([row])], ignore_index=True)
     path.parent.mkdir(parents=True, exist_ok=True)

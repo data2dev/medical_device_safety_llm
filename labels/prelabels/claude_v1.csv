@@ -1,0 +1,301 @@
+mdr_report_key,item,label,secondary_label,confidence,unsure,note,labeled_at,source,scheme_version
+21634223,1,patient_event,,sure,False,Lead explanted for infection and wound dehiscence; no device problem named.,,claude-opus-5-5,v1
+22329237,2,patient_event,,sure,False,Pain and suspected infection at IPG site; manufacturer found no device problem.,,claude-opus-5-5,v1
+16533660,3,battery_power,,unsure,True,"Premature battery depletion; root cause is hydrogen-damaged capacitors (high current drain), which could arguably be electrical_lead.",,claude-opus-5-5,v1
+12539343,4,patient_event,,sure,False,Low blood glucose only; no device problem described.,,claude-opus-5-5,v1
+21496940,5,patient_event,,sure,False,"Pain at IPG site, IPG repositioned; no device problem identified.",,claude-opus-5-5,v1
+16491703,6,battery_power,,unsure,True,Premature battery depletion from hydrogen-compromised capacitors; capacitor root cause could arguably be electrical_lead.,,claude-opus-5-5,v1
+12524994,7,therapy_delivery,,sure,False,"Repeated insulin flow blocked alarms with high glucose; occlusion is the failure, alarm was correct.",,claude-opus-5-5,v1
+21308717,8,wireless_comm,,unsure,True,IPG cannot communicate after surgery done without surgery mode; could be use_error but text does not attribute it.,,claude-opus-5-5,v1
+12092620,9,physical_damage,,sure,False,"Critical pump error traced to moisture damage on force sensor, motor and boards (liquid inside).",,claude-opus-5-5,v1
+12738299,10,wireless_comm,,unsure,True,Low glucose with lost pump-transmitter communication; unclear whether comm loss or just sensor expiry.,,claude-opus-5-5,v1
+12038783,11,patient_event,,sure,False,Low blood glucose in auto mode; no device problem described.,,claude-opus-5-5,v1
+12711153,12,electrical_lead,physical_damage,unsure,True,Hardware failure alarm confirmed from a broken keypad circuit trace (circuit vs. physical break); cracked keypad overlay separately.,,claude-opus-5-5,v1
+21399003,13,software_interface,,sure,False,Comm loss confirmed caused by IPG entering service application state with no known cause (stuck in a mode).,,claude-opus-5-5,v1
+16098964,14,therapy_delivery,,sure,False,High LV threshold with consistent loss of capture.,,claude-opus-5-5,v1
+12038807,15,other_unclear,physical_damage,unsure,True,Pump error alarm not reproduced; only cosmetic cracks found.,,claude-opus-5-5,v1
+12336121,16,physical_damage,,sure,False,Cracked screen/keypad confirmed (missing retainer ring reported but not confirmed).,,claude-opus-5-5,v1
+16721818,17,migration_position,,sure,False,RV lead would not fully insert into the header (difficult placement).,,claude-opus-5-5,v1
+22171999,18,use_error,,sure,False,IPG not charged as recommended; manufacturer attributes to user error.,,claude-opus-5-5,v1
+22090888,19,migration_position,,sure,False,Leads migrated and were replaced.,,claude-opus-5-5,v1
+22176626,20,electrical_lead,patient_event,sure,False,High lead impedances blocked MRI mode; separate pain at IPG site.,,claude-opus-5-5,v1
+16781522,21,other_unclear,,unsure,True,"Fluctuating heart rate, a lead turned off; no cause given.",,claude-opus-5-5,v1
+12461025,22,physical_damage,,sure,False,Cracked pump after swimming with broken force sensor error.,,claude-opus-5-5,v1
+21999240,23,wireless_comm,,sure,False,IPG unable to communicate with external devices; no further cause.,,claude-opus-5-5,v1
+11982201,24,physical_damage,,sure,False,Pump stopped with blank display after moisture exposure and a cracked battery compartment.,,claude-opus-5-5,v1
+16250867,25,battery_power,,sure,False,Safety mode from system resets caused by high battery internal impedance.,,claude-opus-5-5,v1
+12172759,26,battery_power,physical_damage,unsure,True,"Short battery life confirmed, caused by high sleep current on a circuit board (could be electrical_lead); cosmetic keypad damage.",,claude-opus-5-5,v1
+11974110,27,software_interface,,sure,False,Pump restarted unexpectedly with reprogram alarm and could not rewind (unexpected reset).,,claude-opus-5-5,v1
+22081850,28,electrical_lead,,sure,False,High impedance on one lead blocked MRI mode; no fracture confirmed.,,claude-opus-5-5,v1
+12330803,29,patient_event,,sure,False,High blood glucose only; no device problem described.,,claude-opus-5-5,v1
+16433390,30,battery_power,,sure,False,Premature battery depletion with ERI; power consumption higher than expected.,,claude-opus-5-5,v1
+12140974,31,electrical_lead,physical_damage,unsure,True,Motor current error confirmed on the bench with no damage found (hardware fault); cracked case separately.,,claude-opus-5-5,v1
+16772045,32,battery_power,,sure,False,Battery longevity dropped from 11 to 3 years in 6 months; premature depletion confirmed.,,claude-opus-5-5,v1
+16440549,33,patient_event,,sure,False,System revision for infection; no device problem.,,claude-opus-5-5,v1
+16565257,34,therapy_delivery,,unsure,True,"Patient report that pacemaker and lead failed and pacing stopped; vague, could be other_unclear.",,claude-opus-5-5,v1
+16833084,35,therapy_delivery,,sure,False,Phrenic nerve stimulation from LV lead (unwanted extracardiac stimulation).,,claude-opus-5-5,v1
+12015826,36,physical_damage,,sure,False,Motor power alarm confirmed caused by moisture damage on motor flex connector (liquid inside).,,claude-opus-5-5,v1
+12725898,37,alarm,,sure,False,"Pump did not beep in audio test, only vibrated.",,claude-opus-5-5,v1
+12486125,38,patient_event,,sure,False,"Low glucose in auto mode; pump error cleared normally, no device fault described.",,claude-opus-5-5,v1
+21896770,39,electrical_lead,,sure,False,Multiple high lead impedances causing ineffective therapy; no fracture found.,,claude-opus-5-5,v1
+16372985,40,patient_event,,sure,False,System revision for infection and erosion.,,claude-opus-5-5,v1
+22327388,41,physical_damage,,sure,False,"Both leads fractured, confirmed visually at surgery.",,claude-opus-5-5,v1
+21865624,42,migration_position,,sure,False,Both leads migrated causing ineffective therapy.,,claude-opus-5-5,v1
+12141238,43,physical_damage,,sure,False,"Critical pump error from moisture damage on electronics, motor and battery tube.",,claude-opus-5-5,v1
+12142025,44,software_interface,battery_power,sure,False,Buttons hard to press and short battery life reported (not confirmed); two independent reported problems.,,claude-opus-5-5,v1
+22003590,45,migration_position,other_unclear,unsure,True,"Lead implanted at suboptimal level (malposition, could be use_error) and IPG inoperable with no cause.",,claude-opus-5-5,v1
+22310372,46,battery_power,,sure,False,IPG reached end of service sooner than expected.,,claude-opus-5-5,v1
+21328503,47,patient_event,,sure,False,"Pain returned weeks after implant, lead added; no device problem described.",,claude-opus-5-5,v1
+16142677,48,electrical_lead,,sure,False,"High out-of-range LV pacing impedance, no fracture reported.",,claude-opus-5-5,v1
+21579126,49,electrical_lead,,sure,False,"High impedances causing ineffective therapy, lead replaced; no fracture confirmed.",,claude-opus-5-5,v1
+12347079,50,sensing_readings,,unsure,True,Sensor stuck on 'updating' (no readings); pump tested fine; thin report.,,claude-opus-5-5,v1
+21646231,51,physical_damage,,sure,False,"Lead fracture after a fall, broken wires confirmed by inspection.",,claude-opus-5-5,v1
+16240395,52,battery_power,,unsure,True,ICD battery depleting early; root cause is a compromised low-voltage capacitor drawing high current (could be electrical_lead).,,claude-opus-5-5,v1
+12551349,53,physical_damage,,sure,False,"Critical pump error confirmed from moisture damage on PCBA, power connector, motor and force sensor.",,claude-opus-5-5,v1
+16883088,54,battery_power,,sure,False,Safety mode from resets; final analysis attributes them to high battery internal impedance (an earlier analysis found no root cause).,,claude-opus-5-5,v1
+21972111,55,patient_event,,sure,False,"Pain at IPG site after weight loss, IPG repositioned; no device problem.",,claude-opus-5-5,v1
+16270256,56,physical_damage,,sure,False,Guidewire punctured the LV lead body during preparation; insulation damage confirmed.,,claude-opus-5-5,v1
+21649733,57,patient_event,,sure,False,"Pain at IPG site, IPG repositioned; no device problem.",,claude-opus-5-5,v1
+12300934,58,patient_event,,sure,False,Low blood glucose only; no device problem described.,,claude-opus-5-5,v1
+21690894,59,wireless_comm,,unsure,True,IPG cannot communicate after surgery done without surgery mode; could be use_error but text does not attribute it.,,claude-opus-5-5,v1
+12243690,60,electrical_lead,,unsure,True,Hardware failure alarm (pump error 63) confirmed from a broken keypad circuit trace (circuit vs. physical break).,,claude-opus-5-5,v1
+21375961,61,migration_position,battery_power,sure,False,Both leads migrated causing ineffective therapy; a low battery warning was also reported.,,claude-opus-5-5,v1
+21318369,62,electrical_lead,,sure,False,High impedances on both leads after a fall; no fracture confirmed.,,claude-opus-5-5,v1
+21532379,63,patient_event,,unsure,True,Ineffective therapy not confirmed; normal impedance in logs and lead damage came from explant.,,claude-opus-5-5,v1
+21869986,64,electrical_lead,,sure,False,High impedance on all lead contacts after a fall; no fracture confirmed.,,claude-opus-5-5,v1
+22117146,65,migration_position,,sure,False,Lead migrated.,,claude-opus-5-5,v1
+16668713,66,sensing_readings,,sure,False,Oversensing of noise on RA and RV channels.,,claude-opus-5-5,v1
+21389146,67,other_unclear,,unsure,True,Knee replacement possibly without surgery mode; the resulting issue is never named.,,claude-opus-5-5,v1
+16360842,68,use_error,,unsure,True,Difficult LV lead advancement; manufacturer concluded unintended use error (body fluid blockage). migration_position also fits.,,claude-opus-5-5,v1
+16704352,69,physical_damage,,sure,False,Guidewire punctured the lead; insulation tear confirmed.,,claude-opus-5-5,v1
+16992949,70,battery_power,,unsure,True,Premature depletion from hydrogen-compromised capacitors; capacitor root cause could arguably be electrical_lead.,,claude-opus-5-5,v1
+21381352,71,electrical_lead,,sure,False,High impedance on one lead with ineffective therapy; no fracture confirmed.,,claude-opus-5-5,v1
+17017374,72,sensing_readings,,sure,False,Far-field R-wave oversensing on the ICD.,,claude-opus-5-5,v1
+16668871,73,therapy_delivery,,sure,False,Inappropriate shocks due to atrial fibrillation.,,claude-opus-5-5,v1
+17004433,74,therapy_delivery,sensing_readings,unsure,True,"LV loss of capture and oversensing; dislodgement suspected but not confirmed, lab found lead normal.",,claude-opus-5-5,v1
+22040347,75,use_error,,sure,False,IPG not charged as recommended and then could not communicate.,,claude-opus-5-5,v1
+16914690,76,battery_power,,unsure,True,ICD did not meet longevity; compromised low-voltage capacitor drew high current (could be electrical_lead).,,claude-opus-5-5,v1
+12622333,77,software_interface,,sure,False,Keypad buttons respond only intermittently.,,claude-opus-5-5,v1
+17052293,78,use_error,,unsure,True,Low-voltage alert from storage below recommended temperature; battery recovered. Could be battery_power.,,claude-opus-5-5,v1
+16764137,79,electrical_lead,,sure,False,Low out-of-range impedance on the RV lead after implant.,,claude-opus-5-5,v1
+21780881,80,patient_event,,sure,False,Headache from a wet tap after trial procedure; no device problem.,,claude-opus-5-5,v1
+16153807,81,battery_power,,unsure,True,Premature depletion from hydrogen-compromised capacitors; capacitor root cause could arguably be electrical_lead.,,claude-opus-5-5,v1
+12354470,82,software_interface,alarm,unsure,True,Frozen display and dead buttons after swimming (moisture not confirmed); battery alarm did not appear.,,claude-opus-5-5,v1
+16702238,83,electrical_lead,,unsure,True,"High shock impedance for a year; manufacturer suggests a test-signal artifact, not a malfunction.",,claude-opus-5-5,v1
+21782728,84,use_error,,sure,False,IPG not recharged as recommended; manufacturer attributes to user error.,,claude-opus-5-5,v1
+21921363,85,battery_power,,sure,False,IPG reached end of service sooner than expected.,,claude-opus-5-5,v1
+11927521,86,software_interface,,unsure,True,'No reservoir detected' error with any reservoir; not reproduced on bench. Wrong message vs. other_unclear.,,claude-opus-5-5,v1
+16815498,87,migration_position,,sure,False,Pacemaker slid down off the muscle after battery change (device migration); lab did not confirm.,,claude-opus-5-5,v1
+12038847,88,physical_damage,,sure,False,"Missing retainer ring, broken reservoir tube lip and cracked case confirmed.",,claude-opus-5-5,v1
+16315138,89,battery_power,,sure,False,ICD went from 3.5 years to ERI in 11 months; premature depletion confirmed.,,claude-opus-5-5,v1
+21566651,90,electrical_lead,migration_position,unsure,True,"One lead had high impedance and the other migrated; two independent lead problems, order unclear.",,claude-opus-5-5,v1
+21906221,91,therapy_delivery,,sure,False,Ineffective therapy with unwanted shocking sensation in the rib cage.,,claude-opus-5-5,v1
+17037669,92,battery_power,,unsure,True,Premature depletion from hydrogen-compromised capacitors; capacitor root cause could arguably be electrical_lead.,,claude-opus-5-5,v1
+16792128,93,battery_power,,unsure,True,Premature depletion from hydrogen-compromised capacitors; capacitor root cause could arguably be electrical_lead.,,claude-opus-5-5,v1
+21358798,94,migration_position,,sure,False,Lead migration confirmed by X-ray.,,claude-opus-5-5,v1
+22117618,95,battery_power,,sure,False,"Increased recharge burden, then IPG could not be charged.",,claude-opus-5-5,v1
+16628997,96,therapy_delivery,,sure,False,Phrenic nerve stimulation on all LV vectors.,,claude-opus-5-5,v1
+12709517,97,sensing_readings,,sure,False,"Sensor glucose far below blood glucose, triggering a delivery suspension.",,claude-opus-5-5,v1
+12413385,98,physical_damage,,sure,False,Critical pump error from water ingress corroding the boards; cracked battery tube.,,claude-opus-5-5,v1
+21822455,99,migration_position,patient_event,sure,False,Lead migrated (with impedance issue); separately pain from IPG size.,,claude-opus-5-5,v1
+12300338,100,other_unclear,,unsure,True,"Pump turned off with a pump error, no detail; could be battery_power or software_interface.",,claude-opus-5-5,v1
+12589924,101,software_interface,,unsure,True,Affected software version; volume stayed at low regardless of setting. Could be alarm (alarm too quiet).,,claude-opus-5-5,v1
+12419517,102,software_interface,,sure,False,"Pump keys intermittently unresponsive, could not reach menu.",,claude-opus-5-5,v1
+12279007,103,patient_event,,unsure,True,"Hyperglycemia; customer had not linked meter to pump (possible use_error, not attributed).",,claude-opus-5-5,v1
+21529324,104,migration_position,,sure,False,Lead found migrated during IPG replacement and pulled back.,,claude-opus-5-5,v1
+21317707,105,patient_event,,sure,False,Fluid collection at IPG site drained; no device problem.,,claude-opus-5-5,v1
+22379506,106,battery_power,,unsure,True,"IPG reached ERI, but manufacturer found normal battery depletion (no fault); other_unclear also defensible.",,claude-opus-5-5,v1
+17043499,107,therapy_delivery,,sure,False,Suspected loss of capture on RV lead.,,claude-opus-5-5,v1
+21309504,108,migration_position,,sure,False,Left lead migrated; both leads repositioned.,,claude-opus-5-5,v1
+16156634,109,patient_event,,sure,False,System revision for infection; returned device passed all tests.,,claude-opus-5-5,v1
+16658946,110,sensing_readings,therapy_delivery,unsure,True,Far-field oversensing caused mode switches to BiV pacing and diaphragmatic stimulation; first failure vs. visible harm.,,claude-opus-5-5,v1
+11957211,111,sensing_readings,,sure,False,"Sensor glucose far below blood glucose, triggering a threshold suspend.",,claude-opus-5-5,v1
+22294228,112,electrical_lead,patient_event,sure,False,High lead impedance blocked MRI mode; separately pain at IPG site after weight loss.,,claude-opus-5-5,v1
+16791816,113,other_unclear,,sure,False,Pacemaker explanted for an unspecified component malfunction.,,claude-opus-5-5,v1
+16915689,114,migration_position,,sure,False,RV lead terminal pin very difficult to insert into header.,,claude-opus-5-5,v1
+16989330,115,sensing_readings,,sure,False,T-wave oversensing recorded as NSVT.,,claude-opus-5-5,v1
+22170208,116,battery_power,,sure,False,IPG reached end of service sooner than expected.,,claude-opus-5-5,v1
+22188219,117,patient_event,,unsure,True,Ineffective stimulation with IPG replaced; no device output problem stated (could be therapy_delivery).,,claude-opus-5-5,v1
+22062751,118,use_error,,sure,False,IPG not charged as recommended; manufacturer attributes to user error.,,claude-opus-5-5,v1
+11918198,119,other_unclear,,sure,False,Unspecified recurring issues reported via attorney.,,claude-opus-5-5,v1
+22122976,120,electrical_lead,,sure,False,High impedance on one electrode of each lead; no fracture.,,claude-opus-5-5,v1
+21947129,121,patient_event,,sure,False,Patient attributes falls to SCS; no device problem identified.,,claude-opus-5-5,v1
+21447378,122,battery_power,,unsure,True,IPG showed end of service; unknown whether premature.,,claude-opus-5-5,v1
+11976738,123,software_interface,,unsure,True,Critical block checksum error and failed self-test (internal software/memory check); could be other_unclear.,,claude-opus-5-5,v1
+22181257,124,other_unclear,,sure,False,"IPG explanted and replaced, reason unknown.",,claude-opus-5-5,v1
+21944718,125,other_unclear,,sure,False,"System explanted, reason unknown.",,claude-opus-5-5,v1
+11974508,126,battery_power,,unsure,True,Power loss alarm and could not rewind; no detail on whether the alarm was correct.,,claude-opus-5-5,v1
+12785660,127,patient_event,,sure,False,Low blood glucose; no device problem described (analysis blocked by litigation).,,claude-opus-5-5,v1
+12505639,128,physical_damage,,sure,False,Unresponsive buttons; teardown found blank display caused by moisture damage on boards.,,claude-opus-5-5,v1
+11930154,129,physical_damage,,sure,False,Sensor needle missing after removal from the body (missing part).,,claude-opus-5-5,v1
+11989493,130,therapy_delivery,,sure,False,Alleged no insulin delivery leading to hyperglycemia and DKA.,,claude-opus-5-5,v1
+16762073,131,battery_power,,sure,False,Safety mode from resets caused by high battery internal impedance.,,claude-opus-5-5,v1
+12312336,132,physical_damage,,sure,False,Critical pump error with moisture exposure and corrosion on the electronics confirmed.,,claude-opus-5-5,v1
+16333907,133,wireless_comm,,unsure,True,Pacemaker could not be interrogated with several programmers after syncope; could be a total device failure (other_unclear).,,claude-opus-5-5,v1
+11968427,134,other_unclear,,sure,False,"Critical pump error from a safety check, no further detail.",,claude-opus-5-5,v1
+12734945,135,physical_damage,,sure,False,Repeated pump errors from moisture damage on motor and force sensor.,,claude-opus-5-5,v1
+12587311,136,patient_event,,sure,False,High blood glucose only; no device problem described.,,claude-opus-5-5,v1
+12073638,137,physical_damage,,sure,False,"Cracked/missing retainer ring, reservoir would not lock.",,claude-opus-5-5,v1
+12218273,138,physical_damage,battery_power,sure,False,"Pump badly cracked and a screen piece fell off; separately, batteries do not last.",,claude-opus-5-5,v1
+16462256,139,patient_event,,sure,False,System revision for MSSA bacteremia with probable lead vegetation.,,claude-opus-5-5,v1
+12082313,140,therapy_delivery,,sure,False,Customer alleges the pump is under-delivering insulin.,,claude-opus-5-5,v1
+12126455,141,sensing_readings,,unsure,True,High glucose with sensors that will not calibrate and a vague pump failure; pump passed all tests.,,claude-opus-5-5,v1
+16869570,142,software_interface,,sure,False,Pacemaker reverted to safety mode with no cause given (guide rule).,,claude-opus-5-5,v1
+12826049,143,physical_damage,,sure,False,Retainer ring broken.,,claude-opus-5-5,v1
+16766048,144,therapy_delivery,,sure,False,Inappropriate ATP and shocks for an atrial-driven rhythm.,,claude-opus-5-5,v1
+16240219,145,battery_power,,unsure,True,Premature depletion from hydrogen-compromised capacitors; capacitor root cause could arguably be electrical_lead.,,claude-opus-5-5,v1
+16292516,146,physical_damage,,sure,False,Leak from an insulation cut in the LV lead spiral (cut by catheter edge).,,claude-opus-5-5,v1
+16993534,147,battery_power,,sure,False,Safety mode from an internal battery short (torn cathode insulating tube) raising power use.,,claude-opus-5-5,v1
+16194296,148,battery_power,,sure,False,"Battery depleting faster than expected, confirmed by data analysis.",,claude-opus-5-5,v1
+22503773,149,electrical_lead,,unsure,True,"Unexpected IPG shutdown and heating at IPG site; ineffective therapy not confirmed, lead break happened at explant.",,claude-opus-5-5,v1
+21382307,150,migration_position,patient_event,unsure,True,IPG moving in the pocket with pain after weight loss; could be patient_event only.,,claude-opus-5-5,v1
+16857236,151,patient_event,,sure,False,"Hospitalization ruled not device related; interrogation normal, no malfunction.",,claude-opus-5-5,v1
+16244736,152,migration_position,,sure,False,LV lead dislodged (X-ray confirmed) causing high thresholds and loss of capture.,,claude-opus-5-5,v1
+16820355,153,electrical_lead,,unsure,True,"High out-of-range pacing impedance with noise, high thresholds and loss of capture; unclear which came first.",,claude-opus-5-5,v1
+16649511,154,wireless_comm,electrical_lead,sure,False,Remote communicator data transmission problems; separately high out-of-range shock impedance.,,claude-opus-5-5,v1
+22235533,155,electrical_lead,,sure,False,High impedance blocked MRI mode and caused ineffective therapy; lead replaced.,,claude-opus-5-5,v1
+16636897,156,battery_power,,sure,False,Safety mode from resets caused by high battery internal impedance.,,claude-opus-5-5,v1
+21645885,157,migration_position,,sure,False,Leads migrated (X-ray confirmed).,,claude-opus-5-5,v1
+12793181,158,physical_damage,,sure,False,"Retainer ring damaged, reservoir would not lock.",,claude-opus-5-5,v1
+16174603,159,battery_power,,sure,False,Safety mode from resets caused by high battery internal impedance.,,claude-opus-5-5,v1
+21300614,160,software_interface,electrical_lead,sure,False,Burst programs inaccessible from IPG firmware corruption; separately high impedance on one lead.,,claude-opus-5-5,v1
+11911907,161,sensing_readings,,sure,False,"Sensor read 54 vs blood 140 mg/dL, triggering threshold suspend.",,claude-opus-5-5,v1
+22184224,162,wireless_comm,,unsure,True,IPG cannot communicate after surgery done without surgery mode; could be use_error but text does not attribute it.,,claude-opus-5-5,v1
+16176462,163,software_interface,,unsure,True,"Reverted to backup mode during telemetry, electrosurgical interference suspected; no confirmed cause.",,claude-opus-5-5,v1
+12120015,164,software_interface,,unsure,True,"Reprogram alarm only (pump reset), no other detail; could be other_unclear.",,claude-opus-5-5,v1
+21775609,165,other_unclear,,sure,False,Elective system explant with no allegation against the device.,,claude-opus-5-5,v1
+22389299,166,battery_power,,sure,False,Recharging burden with IPG replaced.,,claude-opus-5-5,v1
+16608717,167,electrical_lead,patient_event,sure,False,Out-of-range RV and RA impedance (intermittent spring-contact connection); syncope attributed to fever.,,claude-opus-5-5,v1
+16583579,168,migration_position,,sure,False,LV lead dislodged (X-ray confirmed).,,claude-opus-5-5,v1
+22304861,169,battery_power,,unsure,True,IPG reached end of life; unknown whether premature.,,claude-opus-5-5,v1
+21382218,170,battery_power,,unsure,True,"Low battery warning, unknown whether premature; IPG replaced.",,claude-opus-5-5,v1
+12643881,171,physical_damage,,sure,False,Cracked battery cap (retainer ring recall mentioned).,,claude-opus-5-5,v1
+22184286,172,patient_event,,sure,False,"Infection at IPG site, system explanted.",,claude-opus-5-5,v1
+12596527,173,physical_damage,,sure,False,"Missing retainer, broken reservoir tube lip and cracked case confirmed.",,claude-opus-5-5,v1
+22138620,174,migration_position,,sure,False,Both leads migrated (X-ray confirmed).,,claude-opus-5-5,v1
+16631885,175,migration_position,,sure,False,LV lead dislodged (X-ray) causing diaphragm stimulation.,,claude-opus-5-5,v1
+22301453,176,battery_power,,sure,False,IPG reached end of service sooner than expected.,,claude-opus-5-5,v1
+16907244,177,use_error,,unsure,True,"RV loss of capture, noise and high impedance traced to incomplete set-screw insertion of the RV lead (implant technique vs. electrical_lead).",,claude-opus-5-5,v1
+12341049,178,therapy_delivery,,sure,False,Alleged over-delivery with low glucose; not confirmed on bench but reported mode kept.,,claude-opus-5-5,v1
+12419376,179,physical_damage,,sure,False,Critical pump error from moisture damage on PCBA1; broken retainer ring also found.,,claude-opus-5-5,v1
+22476014,180,migration_position,,sure,False,Trial leads migrated.,,claude-opus-5-5,v1
+12647807,181,physical_damage,,sure,False,Retainer ring missing or broken (legal report).,,claude-opus-5-5,v1
+12734290,182,physical_damage,,sure,False,Cracked retainer ring.,,claude-opus-5-5,v1
+16902383,183,migration_position,,sure,False,"RA lead in an atypical position near the valve, pacing the ventricle (malposition).",,claude-opus-5-5,v1
+21612852,184,battery_power,,unsure,True,IPG reached end of life; no statement that it was premature.,,claude-opus-5-5,v1
+16974374,185,software_interface,,sure,False,Pacemaker in safety mode with no cause given (guide rule).,,claude-opus-5-5,v1
+16712954,186,software_interface,,sure,False,Pacemaker in safety mode with no cause given (guide rule).,,claude-opus-5-5,v1
+21662983,187,battery_power,,unsure,True,IPG reached end of life; unknown whether premature.,,claude-opus-5-5,v1
+16280745,188,electrical_lead,,sure,False,Gradual rise to high out-of-range LV impedance with lead safety switch.,,claude-opus-5-5,v1
+21687391,189,electrical_lead,,sure,False,High impedances causing ineffective therapy.,,claude-opus-5-5,v1
+12329853,190,software_interface,,sure,False,Frozen and partial display.,,claude-opus-5-5,v1
+16102953,191,battery_power,,sure,False,Pacemaker explanted for premature battery depletion.,,claude-opus-5-5,v1
+12211784,192,patient_event,,sure,False,DKA hospitalization; no device problem described.,,claude-opus-5-5,v1
+16549735,193,patient_event,,sure,False,System revision for infection.,,claude-opus-5-5,v1
+12090917,194,physical_damage,,sure,False,Hyperglycemia with a bent cannula (guide example).,,claude-opus-5-5,v1
+22328120,195,wireless_comm,,sure,False,IPG unable to communicate with external devices.,,claude-opus-5-5,v1
+21851529,196,electrical_lead,,sure,False,High impedances on both leads after falls; no fracture confirmed.,,claude-opus-5-5,v1
+16564897,197,patient_event,,sure,False,System revision for bacteremia; returned device passed tests.,,claude-opus-5-5,v1
+22302069,198,electrical_lead,,sure,False,High impedances on both leads.,,claude-opus-5-5,v1
+21569220,199,patient_event,,sure,False,System not providing effective coverage; no device problem named.,,claude-opus-5-5,v1
+16748243,200,wireless_comm,,sure,False,ICD could not be interrogated; traced to the programmer wand.,,claude-opus-5-5,v1
+21392213,201,software_interface,,unsure,True,Comm loss confirmed from IPG stuck in Service App state (CRC error) after surgery without surgery mode; could be use_error.,,claude-opus-5-5,v1
+21370681,202,physical_damage,,sure,False,Lead fracture found on diagnostic testing; lead replaced.,,claude-opus-5-5,v1
+21686816,203,other_unclear,,sure,False,Stimulator lead stopped working and was removed; no cause given.,,claude-opus-5-5,v1
+12623931,204,therapy_delivery,,unsure,True,Repeated no-delivery/flow blocked alarms that would not clear; pump passed all tests. Could be alarm.,,claude-opus-5-5,v1
+21865640,205,use_error,,sure,False,IPG not charged as recommended; manufacturer attributes to user error.,,claude-opus-5-5,v1
+12427345,206,software_interface,,sure,False,Stuck button alarm (button/control problem).,,claude-opus-5-5,v1
+17019634,207,battery_power,,sure,False,Safety mode from resets caused by high battery internal impedance.,,claude-opus-5-5,v1
+11928933,208,sensing_readings,,sure,False,"Sensor read 40 vs blood 86 mg/dL, triggering threshold suspend.",,claude-opus-5-5,v1
+16919474,209,battery_power,,unsure,True,Low-voltage alert from a compromised low-voltage capacitor draining the battery (could be electrical_lead).,,claude-opus-5-5,v1
+16710583,210,software_interface,,unsure,True,Safety mode with no cause; returned device tested normal (could be other_unclear).,,claude-opus-5-5,v1
+21852068,211,use_error,,sure,False,IPG not recharged as recommended and became inoperable; manufacturer cites user error.,,claude-opus-5-5,v1
+16373523,212,patient_event,,sure,False,System revision for pocket infection.,,claude-opus-5-5,v1
+12141297,213,physical_damage,,sure,False,"Missing retainer, broken reservoir tube lip and missing O-ring confirmed.",,claude-opus-5-5,v1
+21586280,214,patient_event,,sure,False,"Infection at IPG site, system explanted.",,claude-opus-5-5,v1
+12590239,215,other_unclear,,sure,False,Reporter only mentions the retainer ring recall notice; no failure described.,,claude-opus-5-5,v1
+12292470,216,physical_damage,,sure,False,Cracked battery compartment and missing retainer ring confirmed.,,claude-opus-5-5,v1
+16583334,217,battery_power,,unsure,True,"Low battery voltage code before implant, cause not stated (cold storage possible).",,claude-opus-5-5,v1
+16701709,218,battery_power,,sure,False,Data could not be read; analysis found safety mode from high battery internal impedance.,,claude-opus-5-5,v1
+12119722,219,physical_damage,,sure,False,Loose and then missing retainer ring with broken reservoir tube lip.,,claude-opus-5-5,v1
+16264050,220,use_error,,unsure,True,LV lead dislodged from Twiddler's syndrome; manufacturer cites failure to follow instructions. migration_position also fits.,,claude-opus-5-5,v1
+21998930,221,electrical_lead,,sure,False,High impedance on 3 poles blocked MRI mode.,,claude-opus-5-5,v1
+12371890,222,alarm,,unsure,True,Alarms could not be cleared; alarm type and cause not given.,,claude-opus-5-5,v1
+16088253,223,battery_power,,sure,False,Safety mode from resets caused by high battery internal impedance.,,claude-opus-5-5,v1
+16792392,224,battery_power,therapy_delivery,unsure,True,Hydrogen/capacitor premature depletion (capacitor vs battery); separately a single-beat loss of capture.,,claude-opus-5-5,v1
+12503112,225,physical_damage,software_interface,unsure,True,Keypad anomaly not reproduced; teardown found moisture damage on PCB1 (link to the symptom not stated).,,claude-opus-5-5,v1
+21923516,226,battery_power,,unsure,True,"IPG at end of service, but analysis found normal depletion from usage (no fault); other_unclear also defensible.",,claude-opus-5-5,v1
+12334727,227,patient_event,,sure,False,Low blood glucose only; no device problem described.,,claude-opus-5-5,v1
+16310325,228,migration_position,,sure,False,LV lead not implanted due to placement difficulty and high thresholds.,,claude-opus-5-5,v1
+16704641,229,sensing_readings,,sure,False,Noise oversensing on the RA channel triggered ATR episodes.,,claude-opus-5-5,v1
+11980364,230,physical_damage,,sure,False,Broken/missing retainer ring and cracked case confirmed.,,claude-opus-5-5,v1
+12091164,231,therapy_delivery,,sure,False,High glucose with insulin flow blocked alarm.,,claude-opus-5-5,v1
+22503810,232,battery_power,,unsure,True,IPG showed end of service; unknown whether premature.,,claude-opus-5-5,v1
+16678577,233,patient_event,,unsure,True,Patient alleges daily shocks and burning from a pacemaker that cannot shock; no device fault found.,,claude-opus-5-5,v1
+12127307,234,physical_damage,,sure,False,Broken retainer and reservoir tube lip found; flow blocked alarms followed.,,claude-opus-5-5,v1
+16883688,235,other_unclear,,sure,False,Attempted lead implant for an unnamed performance issue; lead tested normal.,,claude-opus-5-5,v1
+12048084,236,physical_damage,,sure,False,Critical pump error from moisture entering through a cracked case; missing retainer.,,claude-opus-5-5,v1
+12486870,237,physical_damage,,sure,False,Retainer ring missing or broken (legal report).,,claude-opus-5-5,v1
+22128257,238,physical_damage,,sure,False,High impedance confirmed caused by all internal lead wires broken (fracture).,,claude-opus-5-5,v1
+12376532,239,therapy_delivery,,sure,False,Week of recurring insulin flow blocked alarms; not reproduced but reported mode kept.,,claude-opus-5-5,v1
+16158442,240,electrical_lead,,sure,False,High out-of-range RV pacing impedance.,,claude-opus-5-5,v1
+21911022,241,wireless_comm,,sure,False,"IPG inoperable and unable to communicate, recovered by troubleshooting.",,claude-opus-5-5,v1
+16409076,242,electrical_lead,sensing_readings,sure,False,Lead safety switch from RV impedance >2000 ohms (spring contact); separately myopotential oversensing.,,claude-opus-5-5,v1
+16947392,243,migration_position,,sure,False,RV lead dislodged one day post implant (X-ray).,,claude-opus-5-5,v1
+21896614,244,wireless_comm,,unsure,True,"IPG cannot communicate after surgery, unknown if surgery mode was used; could be use_error.",,claude-opus-5-5,v1
+16762841,245,electrical_lead,,sure,False,"Low out-of-range RV impedance with lead safety switch, noise and pocket stimulation.",,claude-opus-5-5,v1
+12842406,246,software_interface,,unsure,True,"Reprogram alarm only (pump reset), no other detail; could be other_unclear.",,claude-opus-5-5,v1
+12803672,247,physical_damage,,sure,False,Cracked retainer ring confirmed.,,claude-opus-5-5,v1
+21563327,248,battery_power,,unsure,True,IPG inoperable from a depleted battery; recovered and passed tests (could be use_error if not charged).,,claude-opus-5-5,v1
+12478896,249,physical_damage,,sure,False,"Cracked retainer ring, reservoir would not lock.",,claude-opus-5-5,v1
+16435943,250,wireless_comm,,sure,False,Clinic programmer could not interrogate the device; home monitor worked.,,claude-opus-5-5,v1
+21767684,251,patient_event,,unsure,True,Ineffective therapy and system explanted; a lead is suspected but no device problem is named.,,claude-opus-5-5,v1
+16666111,252,sensing_readings,,sure,False,Noise on pacemaker/RV lead; returned device tested normal.,,claude-opus-5-5,v1
+22138360,253,battery_power,,unsure,True,IPG reaching end of life; no statement that it was premature.,,claude-opus-5-5,v1
+16237572,254,battery_power,,unsure,True,Premature depletion from hydrogen-compromised capacitors; capacitor root cause could arguably be electrical_lead.,,claude-opus-5-5,v1
+12597447,255,physical_damage,,sure,False,Cracked retainer ring.,,claude-opus-5-5,v1
+21649350,256,physical_damage,,sure,False,High impedance with lead fracture confirmed at surgery.,,claude-opus-5-5,v1
+21576787,257,physical_damage,,sure,False,"Lead fractured during IPG revision, a piece left implanted.",,claude-opus-5-5,v1
+22086702,258,other_unclear,,unsure,True,Fall caused ineffective therapy and leads were replaced; the lead problem (fracture or migration) is not stated.,,claude-opus-5-5,v1
+21806768,259,other_unclear,,sure,False,"IPG explanted and replaced, reason unknown.",,claude-opus-5-5,v1
+22477991,260,electrical_lead,,unsure,True,Lead impedance issue during IPG replacement; fixed by reprogramming and manufacturer says no malfunction.,,claude-opus-5-5,v1
+16857688,261,therapy_delivery,,unsure,True,RV loss of capture with rising impedance; dislodgement hypothesized but not confirmed.,,claude-opus-5-5,v1
+12187480,262,battery_power,,unsure,True,Power loss alarm and no rewind request; no further detail.,,claude-opus-5-5,v1
+12216240,263,therapy_delivery,,unsure,True,Micro boluses continued with glucose below 40; could stem from sensor readings.,,claude-opus-5-5,v1
+12195238,264,physical_damage,,sure,False,Rewind failure from a corroded motor home switch (moisture).,,claude-opus-5-5,v1
+21472825,265,physical_damage,,sure,False,"Leads fractured, found on diagnostic testing.",,claude-opus-5-5,v1
+17011040,266,battery_power,,unsure,True,"Low-voltage code and end of life, but analysis found normal battery depletion.",,claude-opus-5-5,v1
+12431658,267,patient_event,,sure,False,High blood glucose only; no device problem described.,,claude-opus-5-5,v1
+21649455,268,patient_event,,sure,False,"Pain at IPG site, IPG replaced; no device problem.",,claude-opus-5-5,v1
+12793232,269,physical_damage,,sure,False,Cracked retainer ring.,,claude-opus-5-5,v1
+21370821,270,migration_position,,sure,False,Both leads migrated after a fall.,,claude-opus-5-5,v1
+21954217,271,physical_damage,,sure,False,Both leads fractured after aggressive rowing machine use.,,claude-opus-5-5,v1
+12511353,272,battery_power,alarm,sure,False,Unexpected power loss without a prior low-battery alert (not confirmed on bench).,,claude-opus-5-5,v1
+16776853,273,battery_power,,unsure,True,Premature depletion from hydrogen-compromised capacitors; capacitor root cause could arguably be electrical_lead.,,claude-opus-5-5,v1
+16674232,274,other_unclear,,sure,False,Pacemaker explanted for unknown issues; returned device tested normal.,,claude-opus-5-5,v1
+12299158,275,physical_damage,,sure,False,Cracked retainer ring and reservoir tube lip.,,claude-opus-5-5,v1
+16537557,276,use_error,,unsure,True,"Guidewire punctured the lead during loading; manufacturer concluded unintended user error. physical_damage also fits (compare 56, 69).",,claude-opus-5-5,v1
+12503452,277,other_unclear,,sure,False,"Pump error and failed test, no detail (analysis blocked by litigation).",,claude-opus-5-5,v1
+12030729,278,patient_event,,sure,False,Alleged fatal hyperglycemia; no device problem described.,,claude-opus-5-5,v1
+16551055,279,sensing_readings,,unsure,True,PVC undersensed because it fell in a blanking period (likely expected behavior).,,claude-opus-5-5,v1
+12239211,280,software_interface,,sure,False,Pump error 15 confirmed as a software assert from corrupted data.,,claude-opus-5-5,v1
+16617045,281,sensing_readings,,unsure,True,Syncope with pacing inhibited for 1.5 s and intermittent oversensing; device tested normal. Could be therapy_delivery.,,claude-opus-5-5,v1
+21969875,282,migration_position,physical_damage,unsure,True,Both leads migrated; anchors found damaged and bent (anchor damage may have come first).,,claude-opus-5-5,v1
+16382896,283,software_interface,,unsure,True,"Safety mode near end of battery life, then asystole from unipolar sensing; battery link implied but not stated.",,claude-opus-5-5,v1
+12322504,284,alarm,,sure,False,Audio and vibrate problems on the pump.,,claude-opus-5-5,v1
+21452938,285,electrical_lead,,sure,False,High impedance on one lead blocked MRI mode.,,claude-opus-5-5,v1
+12834066,286,physical_damage,,sure,False,"Damaged, loose retainer ring.",,claude-opus-5-5,v1
+16826495,287,use_error,,unsure,True,"Call-doctor alert because the ICD was programmed to a non-standard VT mode; alert was correct, no device fault.",,claude-opus-5-5,v1
+12358786,288,physical_damage,,sure,False,"Twisted and cracked reservoir ring, reservoir would not lock.",,claude-opus-5-5,v1
+21396068,289,patient_event,,sure,False,"Infection at lead sites, system explanted.",,claude-opus-5-5,v1
+16086737,290,therapy_delivery,,sure,False,Inappropriate ATP and shocks for AF and SVT.,,claude-opus-5-5,v1
+12458734,291,physical_damage,,sure,False,Critical pump error from moisture damage after being on a boat; cracked case.,,claude-opus-5-5,v1
+21605957,292,patient_event,,sure,False,"Infection at IPG site, system explanted.",,claude-opus-5-5,v1
+16769280,293,other_unclear,,unsure,True,"RV pacing inhibition explained by the AV search feature (expected behavior), no fault.",,claude-opus-5-5,v1
+22172335,294,therapy_delivery,patient_event,unsure,True,Uncomfortable stimulation at one lead (repositioned) and pain at another lead site; duplicate report.,,claude-opus-5-5,v1
+16087951,295,wireless_comm,,unsure,True,No telemetry after 4 years without follow-up; likely depleted battery but not stated.,,claude-opus-5-5,v1
+12258539,296,physical_damage,alarm,unsure,True,Vibrate/audio anomaly not reproduced; teardown found moisture damage on boards and motor.,,claude-opus-5-5,v1
+12517828,297,software_interface,,unsure,True,Critical block checksum error (internal software check) with mild low glucose; could be other_unclear.,,claude-opus-5-5,v1
+11967103,298,physical_damage,,sure,False,Retainer ring popping out and missing on return.,,claude-opus-5-5,v1
+12305684,299,battery_power,,unsure,True,Blank display after correct replace-battery and power loss alarms; pump fine on bench (likely normal battery run-out).,,claude-opus-5-5,v1
+16309211,300,therapy_delivery,,unsure,True,Loss of capture and failed auto threshold test; explained by feature settings (could be use_error).,,claude-opus-5-5,v1

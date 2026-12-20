@@ -6,6 +6,11 @@
 Pick your name and a task in the sidebar, read the narrative, choose a class, save.
 Every save writes `labels/annotations/<name>_<task>.csv` straight away, so you can stop
 and come back at any time. Reporter problem codes and weak labels are never shown.
+
+In the `gold` task the app also shows the LLM pre-label (`labels/prelabels/claude_v1.csv`)
+beside each report: suggested class, confidence and a one-line reason. It is only a
+suggestion; you choose and save every label. Suggestions are never shown in the `relabel`
+or `second` tasks, so those agreement checks stay independent.
 """
 
 from __future__ import annotations
@@ -24,6 +29,7 @@ from maude_signal.labeling.annotations import (
     queue,
     save_one,
 )
+from maude_signal.labeling.prelabels import load_prelabels, shows_suggestions
 from maude_signal.labeling.sample import LABELS_DIR
 from maude_signal.labeling.scheme import BY_ID, CLASS_IDS, CLASSES
 
@@ -37,11 +43,17 @@ def read_sample() -> tuple[pd.DataFrame, pd.DataFrame]:
     return shown.set_index("mdr_report_key"), meta
 
 
+@st.cache_data
+def read_prelabels() -> pd.DataFrame:
+    return load_prelabels()
+
+
 def fmt(cid: str) -> str:
     return "(none)" if not cid else f"{BY_ID[cid].name}  [{cid}]"
 
 
 shown, meta = read_sample()
+prelabels = read_prelabels()
 
 with st.sidebar:
     st.header("Labeling")
@@ -64,14 +76,41 @@ with st.sidebar:
     )
     st.caption(f"Saving to `{path.relative_to(LABELS_DIR.parent)}`")
     only_open = st.checkbox("Skip reports I already labeled", value=True)
+    suggest = shows_suggestions(task) and not prelabels.empty
+    only_unsure = prefill = False
+    if suggest:
+        st.subheader("LLM suggestions")
+        n_unsure = int((prelabels["confidence"] == "unsure").sum())
+        show = st.checkbox("Show suggestions", value=True)
+        suggest = show
+        if show:
+            only_unsure = st.checkbox(f"Only reports the LLM flagged unsure ({n_unsure})")
+            prefill = st.checkbox(
+                "Pre-select the suggested class",
+                value=True,
+                help="Only for reports you have not labeled yet. Nothing is saved until you "
+                "press Save.",
+            )
+    elif shows_suggestions(task):
+        st.caption("No pre-label file found, so no suggestions.")
+    else:
+        st.caption("LLM suggestions are hidden in this task, so the check stays independent.")
     with st.expander("Class definitions", expanded=False):
         for c in CLASSES:
             st.markdown(f"**{c.name}** `{c.id}`: {c.definition}")
     st.caption("Full rules and examples: labels/LABELING_GUIDE.md")
 
 todo = [k for k in keys if k not in labeled] if only_open else keys
+if only_unsure:
+    flagged = set(prelabels.index[prelabels["confidence"] == "unsure"])
+    todo = [k for k in todo if k in flagged]
 if not todo:
-    st.success("Every report in this task is labeled. Untick 'Skip' to review or change labels.")
+    if only_unsure:
+        st.success("No open reports left among the ones the LLM flagged unsure.")
+    else:
+        st.success(
+            "Every report in this task is labeled. Untick 'Skip' to review or change labels."
+        )
     st.stop()
 
 pos = st.session_state.get(f"pos_{task}", 0) % len(todo)
@@ -111,6 +150,21 @@ prev = done[done["mdr_report_key"] == key]
 p_label = prev["label"].iloc[0] if len(prev) else None
 p_sec = prev["secondary_label"].iloc[0] if len(prev) else ""
 
+sug = prelabels.loc[key] if suggest and key in prelabels.index else None
+if sug is not None:
+    with right:
+        sec = f" + secondary {fmt(sug['secondary_label'])}" if sug["secondary_label"] else ""
+        text = f"**LLM suggestion:** {fmt(sug['label'])}{sec}\n\n{sug['reason']}"
+        if sug["confidence"] == "unsure":
+            st.warning("**Flagged unsure.** " + text, icon="⚠️")
+        else:
+            st.info(text, icon="💡")
+        if p_label and p_label != sug["label"]:
+            st.caption(f"Your saved label differs: {fmt(p_label)}")
+    if prefill and not p_label:
+        p_label = sug["label"]
+        p_sec = sug["secondary_label"]
+
 with right, st.form(f"form_{task}_{key}", clear_on_submit=True):
     label = st.radio(
         "Primary failure mode (the first device failure in the chain)",
@@ -130,7 +184,16 @@ with right, st.form(f"form_{task}_{key}", clear_on_submit=True):
         if not label:
             st.error("Pick a primary class first.")
         else:
-            save_one(path, key, label, secondary, unsure, note, now=datetime.now(timezone.utc))
+            save_one(
+                path,
+                key,
+                label,
+                secondary,
+                unsure,
+                note,
+                now=datetime.now(timezone.utc),
+                suggested=sug["label"] if sug is not None else "",
+            )
             if not only_open:
                 st.session_state[f"pos_{task}"] = pos + 1
             st.rerun()
