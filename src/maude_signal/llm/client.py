@@ -234,9 +234,9 @@ class ChatClient:
                     wait = backoff
                     backoff = min(backoff * 2, 300)
                 if (daily and wait > 120) or wait > self.max_wait or attempt == self.max_retries:
+                    detail = re.sub(r"org_[A-Za-z0-9]+", "org_…", (r.text or "")[:300])
                     raise QuotaExhausted(
-                        f"{self.cfg.name}: rate limited, server asks to wait {wait:.0f}s: "
-                        f"{(r.text or '')[:300]}"
+                        f"{self.cfg.name}: rate limited, server asks to wait {wait:.0f}s: {detail}"
                     )
                 self.log(f"  429 from {self.cfg.provider}; waiting {wait:.0f}s")
                 self.sleep(wait + 1)

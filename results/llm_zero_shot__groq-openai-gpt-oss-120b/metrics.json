@@ -1,0 +1,169 @@
+{
+ "n": 300,
+ "macro_f1": 0.732124456062505,
+ "macro_f1_ci95": [
+  0.6579349506552242,
+  0.8030962390976957
+ ],
+ "accuracy": 0.8066666666666666,
+ "accuracy_primary_or_secondary": 0.8233333333333334,
+ "macro_f1_weighted": 0.7114963674546869,
+ "accuracy_weighted": 0.8879837222778334,
+ "invalid_share": 0.0,
+ "per_class": [
+  {
+   "class": "battery_power",
+   "precision": 0.8846153846153846,
+   "recall": 0.9387755102040817,
+   "f1": 0.9108910891089108,
+   "support": 49,
+   "predicted": 52
+  },
+  {
+   "class": "physical_damage",
+   "precision": 0.8,
+   "recall": 0.9811320754716981,
+   "f1": 0.8813559322033898,
+   "support": 53,
+   "predicted": 65
+  },
+  {
+   "class": "therapy_delivery",
+   "precision": 0.6363636363636364,
+   "recall": 0.7,
+   "f1": 0.6666666666666666,
+   "support": 20,
+   "predicted": 22
+  },
+  {
+   "class": "sensing_readings",
+   "precision": 1.0,
+   "recall": 0.5,
+   "f1": 0.6666666666666666,
+   "support": 14,
+   "predicted": 7
+  },
+  {
+   "class": "electrical_lead",
+   "precision": 0.75,
+   "recall": 0.8,
+   "f1": 0.7741935483870969,
+   "support": 30,
+   "predicted": 32
+  },
+  {
+   "class": "wireless_comm",
+   "precision": 0.8461538461538461,
+   "recall": 0.9166666666666666,
+   "f1": 0.8799999999999999,
+   "support": 12,
+   "predicted": 13
+  },
+  {
+   "class": "software_interface",
+   "precision": 0.8823529411764706,
+   "recall": 0.6521739130434783,
+   "f1": 0.75,
+   "support": 23,
+   "predicted": 17
+  },
+  {
+   "class": "alarm",
+   "precision": 0.3333333333333333,
+   "recall": 0.3333333333333333,
+   "f1": 0.3333333333333333,
+   "support": 3,
+   "predicted": 3
+  },
+  {
+   "class": "migration_position",
+   "precision": 0.8260869565217391,
+   "recall": 0.7916666666666666,
+   "f1": 0.8085106382978724,
+   "support": 24,
+   "predicted": 23
+  },
+  {
+   "class": "use_error",
+   "precision": 0.6666666666666666,
+   "recall": 0.46153846153846156,
+   "f1": 0.5454545454545455,
+   "support": 13,
+   "predicted": 9
+  },
+  {
+   "class": "patient_event",
+   "precision": 0.868421052631579,
+   "recall": 0.868421052631579,
+   "f1": 0.868421052631579,
+   "support": 38,
+   "predicted": 38
+  },
+  {
+   "class": "other_unclear",
+   "precision": 0.7368421052631579,
+   "recall": 0.6666666666666666,
+   "f1": 0.7,
+   "support": 21,
+   "predicted": 19
+  }
+ ],
+ "by_group": {
+  "abbott_scs": {
+   "n": 100,
+   "macro_f1": 0.7495706674396877,
+   "accuracy": 0.84
+  },
+  "bsc_pacemaker": {
+   "n": 100,
+   "macro_f1": 0.6647416873085322,
+   "accuracy": 0.74
+  },
+  "minimed600": {
+   "n": 100,
+   "macro_f1": 0.7274284652545522,
+   "accuracy": 0.84
+  }
+ },
+ "method": "llm_zero_shot__groq-openai-gpt-oss-120b",
+ "description": "Zero-shot: labeling-guide rules and class definitions in the prompt. Model groq/openai/gpt-oss-120b (openai/gpt-oss-120b), temperature 0, prompt v1, about 8.8 reports per request.",
+ "trained_on": "none (prompted)",
+ "cost_usd": 0.0,
+ "seconds": 48.034,
+ "seconds_per_1000": 160.11333333333334,
+ "cost_per_1000_usd": 0.0,
+ "hardware": "groq API, free tier",
+ "scheme_version": "v1",
+ "scored_at": "2026-12-21T04:51:18+00:00",
+ "llm": {
+  "model": "groq/openai/gpt-oss-120b",
+  "method": "zero_shot",
+  "prompt_version": "v1",
+  "params": {
+   "reasoning_effort": "low"
+  },
+  "batching": {
+   "budget_chars": 20000,
+   "max_reports": 10
+  },
+  "requests": 34,
+  "cache_hits": 27,
+  "prompt_tokens": 157591,
+  "completion_tokens": 26043,
+  "api_seconds": 48.034,
+  "mean_request_latency_s": 1.412764705882353,
+  "model_versions": [
+   "openai/gpt-oss-120b"
+  ],
+  "reports_per_request": 8.823529411764707,
+  "evidence_found_share": 0.85,
+  "list_price_per_m": [
+   0.33,
+   0.71
+  ],
+  "list_price_source": "console.groq.com/docs/models, checked 2026-12-21",
+  "list_price_usd": 0.07049556
+ },
+ "list_price_per_1000_usd": 0.23498519999999998,
+ "invalid_reasons": {}
+}
