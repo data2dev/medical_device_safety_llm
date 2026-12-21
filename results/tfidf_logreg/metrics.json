@@ -1,0 +1,147 @@
+{
+ "n": 300,
+ "macro_f1": 0.6041216830439532,
+ "macro_f1_ci95": [
+  0.5435150249910471,
+  0.655966085015656
+ ],
+ "accuracy": 0.65,
+ "accuracy_primary_or_secondary": 0.6733333333333333,
+ "macro_f1_weighted": 0.5797368917268478,
+ "accuracy_weighted": 0.6447486993508098,
+ "invalid_share": 0.0,
+ "per_class": [
+  {
+   "class": "battery_power",
+   "precision": 0.7209302325581395,
+   "recall": 0.6326530612244898,
+   "f1": 0.6739130434782609,
+   "support": 49,
+   "predicted": 43
+  },
+  {
+   "class": "physical_damage",
+   "precision": 0.8571428571428571,
+   "recall": 0.5660377358490566,
+   "f1": 0.6818181818181818,
+   "support": 53,
+   "predicted": 35
+  },
+  {
+   "class": "therapy_delivery",
+   "precision": 0.5454545454545454,
+   "recall": 0.9,
+   "f1": 0.679245283018868,
+   "support": 20,
+   "predicted": 33
+  },
+  {
+   "class": "sensing_readings",
+   "precision": 0.4,
+   "recall": 0.5714285714285714,
+   "f1": 0.47058823529411764,
+   "support": 14,
+   "predicted": 20
+  },
+  {
+   "class": "electrical_lead",
+   "precision": 0.8484848484848485,
+   "recall": 0.9333333333333333,
+   "f1": 0.888888888888889,
+   "support": 30,
+   "predicted": 33
+  },
+  {
+   "class": "wireless_comm",
+   "precision": 0.43478260869565216,
+   "recall": 0.8333333333333334,
+   "f1": 0.5714285714285714,
+   "support": 12,
+   "predicted": 23
+  },
+  {
+   "class": "software_interface",
+   "precision": 0.3333333333333333,
+   "recall": 0.21739130434782608,
+   "f1": 0.26315789473684204,
+   "support": 23,
+   "predicted": 15
+  },
+  {
+   "class": "alarm",
+   "precision": 0.3333333333333333,
+   "recall": 1.0,
+   "f1": 0.5,
+   "support": 3,
+   "predicted": 9
+  },
+  {
+   "class": "migration_position",
+   "precision": 0.8,
+   "recall": 0.8333333333333334,
+   "f1": 0.816326530612245,
+   "support": 24,
+   "predicted": 25
+  },
+  {
+   "class": "use_error",
+   "precision": 0.8333333333333334,
+   "recall": 0.38461538461538464,
+   "f1": 0.5263157894736842,
+   "support": 13,
+   "predicted": 6
+  },
+  {
+   "class": "patient_event",
+   "precision": 0.8235294117647058,
+   "recall": 0.7368421052631579,
+   "f1": 0.7777777777777778,
+   "support": 38,
+   "predicted": 34
+  },
+  {
+   "class": "other_unclear",
+   "precision": 0.375,
+   "recall": 0.42857142857142855,
+   "f1": 0.39999999999999997,
+   "support": 21,
+   "predicted": 24
+  }
+ ],
+ "by_group": {
+  "abbott_scs": {
+   "n": 100,
+   "macro_f1": 0.6798164213953688,
+   "accuracy": 0.78
+  },
+  "bsc_pacemaker": {
+   "n": 100,
+   "macro_f1": 0.4565125155336603,
+   "accuracy": 0.56
+  },
+  "minimed600": {
+   "n": 100,
+   "macro_f1": 0.5955603677368383,
+   "accuracy": 0.61
+  }
+ },
+ "method": "tfidf_logreg",
+ "description": "TF-IDF (word 1\u20132-grams, sublinear tf, 200k features) + multinomial logistic regression, class-balanced, C=10.0 chosen on dev months vs weak labels.",
+ "trained_on": "weak labels, train split, balanced sample (53,017 reports)",
+ "cost_usd": 0.0,
+ "seconds": 0.056399577000092904,
+ "seconds_per_1000": 0.1879985900003097,
+ "cost_per_1000_usd": 0.0,
+ "hardware": "CPU",
+ "scheme_version": "v1",
+ "scored_at": "2026-12-20T17:13:09+00:00",
+ "dev_macro_f1_vs_weak": 0.8365975755215328,
+ "dev_grid": {
+  "0.3": 0.8032112046099655,
+  "1.0": 0.826539556960042,
+  "3.0": 0.8351443198792919,
+  "10.0": 0.8365975755215328
+ },
+ "fit_seconds": 101.74737929800006,
+ "train_rows": 53017
+}

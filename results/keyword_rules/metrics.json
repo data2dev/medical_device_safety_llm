@@ -1,0 +1,138 @@
+{
+ "n": 300,
+ "macro_f1": 0.721096533394403,
+ "macro_f1_ci95": [
+  0.6432094317232433,
+  0.7754023711054621
+ ],
+ "accuracy": 0.75,
+ "accuracy_primary_or_secondary": 0.78,
+ "macro_f1_weighted": 0.7317792126837586,
+ "accuracy_weighted": 0.8806830620515202,
+ "invalid_share": 0.0,
+ "per_class": [
+  {
+   "class": "battery_power",
+   "precision": 0.8863636363636364,
+   "recall": 0.7959183673469388,
+   "f1": 0.8387096774193548,
+   "support": 49,
+   "predicted": 44
+  },
+  {
+   "class": "physical_damage",
+   "precision": 0.803030303030303,
+   "recall": 1.0,
+   "f1": 0.8907563025210083,
+   "support": 53,
+   "predicted": 66
+  },
+  {
+   "class": "therapy_delivery",
+   "precision": 0.7647058823529411,
+   "recall": 0.65,
+   "f1": 0.7027027027027027,
+   "support": 20,
+   "predicted": 17
+  },
+  {
+   "class": "sensing_readings",
+   "precision": 1.0,
+   "recall": 0.7857142857142857,
+   "f1": 0.88,
+   "support": 14,
+   "predicted": 11
+  },
+  {
+   "class": "electrical_lead",
+   "precision": 0.7142857142857143,
+   "recall": 0.6666666666666666,
+   "f1": 0.689655172413793,
+   "support": 30,
+   "predicted": 28
+  },
+  {
+   "class": "wireless_comm",
+   "precision": 0.55,
+   "recall": 0.9166666666666666,
+   "f1": 0.6874999999999999,
+   "support": 12,
+   "predicted": 20
+  },
+  {
+   "class": "software_interface",
+   "precision": 0.9166666666666666,
+   "recall": 0.4782608695652174,
+   "f1": 0.6285714285714286,
+   "support": 23,
+   "predicted": 12
+  },
+  {
+   "class": "alarm",
+   "precision": 0.6666666666666666,
+   "recall": 0.6666666666666666,
+   "f1": 0.6666666666666666,
+   "support": 3,
+   "predicted": 3
+  },
+  {
+   "class": "migration_position",
+   "precision": 0.6666666666666666,
+   "recall": 0.75,
+   "f1": 0.7058823529411765,
+   "support": 24,
+   "predicted": 27
+  },
+  {
+   "class": "use_error",
+   "precision": 1.0,
+   "recall": 0.5384615384615384,
+   "f1": 0.7000000000000001,
+   "support": 13,
+   "predicted": 7
+  },
+  {
+   "class": "patient_event",
+   "precision": 0.8387096774193549,
+   "recall": 0.6842105263157895,
+   "f1": 0.7536231884057972,
+   "support": 38,
+   "predicted": 31
+  },
+  {
+   "class": "other_unclear",
+   "precision": 0.4117647058823529,
+   "recall": 0.6666666666666666,
+   "f1": 0.509090909090909,
+   "support": 21,
+   "predicted": 34
+  }
+ ],
+ "by_group": {
+  "abbott_scs": {
+   "n": 100,
+   "macro_f1": 0.588534643059261,
+   "accuracy": 0.71
+  },
+  "bsc_pacemaker": {
+   "n": 100,
+   "macro_f1": 0.7064165553949633,
+   "accuracy": 0.73
+  },
+  "minimed600": {
+   "n": 100,
+   "macro_f1": 0.699461210571185,
+   "accuracy": 0.81
+  }
+ },
+ "method": "keyword_rules",
+ "description": "Hand-written regex cues per class with negation handling, applied in a fixed priority order (first failure in the chain); no training data.",
+ "trained_on": "none (rules written from the labeling guide and train-split reports)",
+ "cost_usd": 0.0,
+ "seconds": 2.1206084379999766,
+ "seconds_per_1000": 7.068694793333256,
+ "cost_per_1000_usd": 0.0,
+ "hardware": "CPU",
+ "scheme_version": "v1",
+ "scored_at": "2026-12-21T01:06:34+00:00"
+}

@@ -1,0 +1,301 @@
+mdr_report_key,group,gold,pred,evidence
+21634223,abbott_scs,patient_event,patient_event,INFECTION
+22329237,abbott_scs,patient_event,patient_event,PAIN
+16533660,bsc_pacemaker,battery_power,battery_power,PREMATURE BATTERY DEPLETION
+12539343,minimed600,patient_event,patient_event,LOW BLOOD GLUCOSE
+21496940,abbott_scs,patient_event,migration_position,REPOSITIONED
+16491703,bsc_pacemaker,battery_power,battery_power,PREMATURE BATTERY DEPLETION
+12524994,minimed600,therapy_delivery,therapy_delivery,INSULIN FLOW BLOCKED
+21308717,abbott_scs,use_error,wireless_comm,COMMUNICATE
+12092620,minimed600,physical_damage,physical_damage,MOISTURE DAMAGE
+12738299,minimed600,wireless_comm,wireless_comm,COMMUNICATION
+12038783,minimed600,patient_event,patient_event,LOW BLOOD GLUCOSE
+12711153,minimed600,electrical_lead,physical_damage,BROKEN
+21399003,abbott_scs,software_interface,wireless_comm,COMMUNICATION
+16098964,bsc_pacemaker,therapy_delivery,therapy_delivery,LOSS OF CAPTURE
+12038807,minimed600,other_unclear,physical_damage,CRACKED
+12336121,minimed600,physical_damage,physical_damage,RETAINER RING WAS MISSING
+16721818,bsc_pacemaker,migration_position,other_unclear,
+22171999,abbott_scs,use_error,use_error,USER ERROR
+22090888,abbott_scs,migration_position,migration_position,MIGRATED
+22176626,abbott_scs,electrical_lead,migration_position,REPOSITIONED
+16781522,bsc_pacemaker,other_unclear,other_unclear,
+12461025,minimed600,physical_damage,physical_damage,CRACK
+21999240,abbott_scs,wireless_comm,wireless_comm,COMMUNICATE
+11982201,minimed600,physical_damage,physical_damage,CRACK
+16250867,bsc_pacemaker,battery_power,electrical_lead,HIGH INTERNAL CELL IMPEDANCE
+12172759,minimed600,battery_power,other_unclear,
+11974110,minimed600,software_interface,software_interface,RESTARTED
+22081850,abbott_scs,electrical_lead,migration_position,UNABLE TO PLACE
+12330803,minimed600,patient_event,patient_event,HIGH BLOOD GLUCOSE
+16433390,bsc_pacemaker,battery_power,battery_power,PREMATURE BATTERY DEPLETION
+12140974,minimed600,electrical_lead,physical_damage,CRACKED
+16772045,bsc_pacemaker,battery_power,other_unclear,
+16440549,bsc_pacemaker,patient_event,patient_event,INFECTION
+16565257,bsc_pacemaker,other_unclear,other_unclear,
+16833084,bsc_pacemaker,therapy_delivery,therapy_delivery,PHRENIC
+12015826,minimed600,physical_damage,physical_damage,MOISTURE DAMAGE
+12725898,minimed600,alarm,alarm,AUDIO ANOMALY
+12486125,minimed600,patient_event,patient_event,LOW BLOOD GLUCOSE
+21896770,abbott_scs,electrical_lead,electrical_lead,HIGH IMPEDANCES
+16372985,bsc_pacemaker,patient_event,patient_event,INFECTION
+22327388,abbott_scs,physical_damage,physical_damage,FRACTURED
+21865624,abbott_scs,migration_position,migration_position,MIGRATION
+12141238,minimed600,physical_damage,physical_damage,MOISTURE DAMAGE
+12142025,minimed600,software_interface,battery_power,LOW BATTERY
+22003590,abbott_scs,migration_position,patient_event,INEFFECTIVE
+22310372,abbott_scs,battery_power,battery_power,END OF SERVICE
+21328503,abbott_scs,patient_event,patient_event,INEFFECTIVE
+16142677,bsc_pacemaker,electrical_lead,electrical_lead,OUT-OF-RANGE PACE IMPEDANCE
+21579126,abbott_scs,electrical_lead,other_unclear,
+12347079,minimed600,sensing_readings,physical_damage,CRACKED
+21646231,abbott_scs,physical_damage,physical_damage,FRACTURE
+16240395,bsc_pacemaker,battery_power,battery_power,BATTERY VOLTAGE
+12551349,minimed600,physical_damage,physical_damage,MOISTURE DAMAGE
+16883088,bsc_pacemaker,battery_power,battery_power,BATTERY VOLTAGE
+21972111,abbott_scs,patient_event,migration_position,REPOSITIONED
+16270256,bsc_pacemaker,physical_damage,physical_damage,INSULATION DAMAGE
+21649733,abbott_scs,patient_event,migration_position,REPOSITIONED
+12300934,minimed600,patient_event,patient_event,LOW BLOOD GLUCOSE
+21690894,abbott_scs,wireless_comm,wireless_comm,COMMUNICATE
+12243690,minimed600,electrical_lead,physical_damage,BROKEN
+21375961,abbott_scs,migration_position,migration_position,MIGRATION
+21318369,abbott_scs,electrical_lead,electrical_lead,HIGH IMPEDANCES
+21532379,abbott_scs,patient_event,physical_damage,DAMAGE
+21869986,abbott_scs,electrical_lead,electrical_lead,HIGH IMPEDANCES
+22117146,abbott_scs,migration_position,migration_position,MIGRATED
+16668713,bsc_pacemaker,sensing_readings,sensing_readings,OVERSENSING
+21389146,abbott_scs,other_unclear,software_interface,SURGERY MODE
+16360842,bsc_pacemaker,use_error,use_error,USE ERROR
+16704352,bsc_pacemaker,physical_damage,physical_damage,DAMAGE
+16992949,bsc_pacemaker,battery_power,battery_power,PREMATURE BATTERY DEPLETION
+21381352,abbott_scs,electrical_lead,electrical_lead,HIGH IMPEDANCES
+17017374,bsc_pacemaker,sensing_readings,sensing_readings,OVERSENSING
+16668871,bsc_pacemaker,therapy_delivery,therapy_delivery,INAPPROPRIATE SHOCK
+17004433,bsc_pacemaker,therapy_delivery,migration_position,DISLODGED
+22040347,abbott_scs,use_error,battery_power,DID NOT CHARGE
+16914690,bsc_pacemaker,battery_power,battery_power,BATTERY VOLTAGE
+12622333,minimed600,software_interface,software_interface,KEYPAD ANOMALY
+17052293,bsc_pacemaker,use_error,battery_power,BATTERY VOLTAGE
+16764137,bsc_pacemaker,electrical_lead,electrical_lead,LOW OUT OF RANGE IMPEDANCES
+21780881,abbott_scs,patient_event,other_unclear,
+16153807,bsc_pacemaker,battery_power,battery_power,PREMATURE BATTERY DEPLETION
+12354470,minimed600,software_interface,physical_damage,CORROSION
+16702238,bsc_pacemaker,electrical_lead,battery_power,END OF LIFE
+21782728,abbott_scs,use_error,use_error,USER ERROR
+21921363,abbott_scs,battery_power,battery_power,END OF SERVICE
+11927521,minimed600,software_interface,therapy_delivery,OCCLUSION
+16815498,bsc_pacemaker,migration_position,other_unclear,
+12038847,minimed600,physical_damage,physical_damage,CRACK
+16315138,bsc_pacemaker,battery_power,battery_power,ELECTIVE REPLACEMENT
+21566651,abbott_scs,electrical_lead,migration_position,MIGRATED
+21906221,abbott_scs,therapy_delivery,patient_event,INEFFECTIVE
+17037669,bsc_pacemaker,battery_power,battery_power,PREMATURE BATTERY DEPLETION
+16792128,bsc_pacemaker,battery_power,battery_power,PREMATURE BATTERY DEPLETION
+21358798,abbott_scs,migration_position,migration_position,MIGRATED
+22117618,abbott_scs,battery_power,battery_power,UNABLE TO CHARGE
+16628997,bsc_pacemaker,therapy_delivery,therapy_delivery,PHRENIC
+12709517,minimed600,sensing_readings,sensing_readings,INACCURATE
+12413385,minimed600,physical_damage,physical_damage,CRACKED
+21822455,abbott_scs,migration_position,migration_position,MIGRATION
+12300338,minimed600,other_unclear,other_unclear,
+12589924,minimed600,software_interface,software_interface,SOFTWARE
+12419517,minimed600,software_interface,software_interface,KEYS WAS SOMETIMES NOT RESPONDING
+12279007,minimed600,patient_event,patient_event,HYPERGLYCEMIA
+21529324,abbott_scs,migration_position,migration_position,MIGRATED
+21317707,abbott_scs,patient_event,other_unclear,
+22379506,abbott_scs,other_unclear,battery_power,END OF LIFE
+17043499,bsc_pacemaker,therapy_delivery,therapy_delivery,LOSS OF CAPTURE
+21309504,abbott_scs,migration_position,migration_position,MIGRATED
+16156634,bsc_pacemaker,patient_event,patient_event,INFECTION
+16658946,bsc_pacemaker,sensing_readings,therapy_delivery,DIAPHRAGMATIC STIMULATION
+11957211,minimed600,sensing_readings,sensing_readings,INACCURATE
+22294228,abbott_scs,electrical_lead,electrical_lead,HIGH IMPEDANCES
+16791816,bsc_pacemaker,other_unclear,other_unclear,
+16915689,bsc_pacemaker,migration_position,migration_position,DIFFICULT TO INSERT
+16989330,bsc_pacemaker,sensing_readings,sensing_readings,OVERSENSING
+22170208,abbott_scs,battery_power,battery_power,END OF SERVICE
+22188219,abbott_scs,other_unclear,patient_event,INEFFECTIVE
+22062751,abbott_scs,use_error,use_error,USER ERROR
+11918198,minimed600,other_unclear,other_unclear,
+22122976,abbott_scs,electrical_lead,electrical_lead,HIGH IMPEDANCES
+21947129,abbott_scs,patient_event,other_unclear,
+21447378,abbott_scs,battery_power,battery_power,END OF SERVICE
+11976738,minimed600,software_interface,other_unclear,
+22181257,abbott_scs,other_unclear,other_unclear,
+21944718,abbott_scs,other_unclear,other_unclear,
+11974508,minimed600,battery_power,battery_power,POWER LOSS
+12785660,minimed600,patient_event,patient_event,LOW BLOOD GLUCOSE
+12505639,minimed600,physical_damage,physical_damage,MOISTURE DAMAGE
+11930154,minimed600,physical_damage,physical_damage,FRACTURED
+11989493,minimed600,therapy_delivery,physical_damage,BROKEN
+16762073,bsc_pacemaker,battery_power,electrical_lead,HIGH INTERNAL CELL IMPEDANCE
+12312336,minimed600,physical_damage,physical_damage,CORROSION
+16333907,bsc_pacemaker,wireless_comm,wireless_comm,SYNCOPAL
+11968427,minimed600,other_unclear,other_unclear,
+12734945,minimed600,physical_damage,physical_damage,CRACKED
+12587311,minimed600,patient_event,patient_event,HIGH BLOOD GLUCOSE
+12073638,minimed600,physical_damage,physical_damage,CRACK
+12218273,minimed600,physical_damage,physical_damage,DAMAGED
+16462256,bsc_pacemaker,patient_event,other_unclear,
+12082313,minimed600,therapy_delivery,therapy_delivery,UNDER DELIVERING
+12126455,minimed600,sensing_readings,therapy_delivery,OCCLUSION
+16869570,bsc_pacemaker,software_interface,software_interface,SAFETY MODE
+12826049,minimed600,physical_damage,physical_damage,BROKEN
+16766048,bsc_pacemaker,therapy_delivery,therapy_delivery,INAPPROPRIATE THERAPY
+16240219,bsc_pacemaker,battery_power,battery_power,PREMATURE BATTERY DEPLETION
+16292516,bsc_pacemaker,physical_damage,physical_damage,LEAKAGE
+16993534,bsc_pacemaker,battery_power,physical_damage,TEAR
+16194296,bsc_pacemaker,battery_power,battery_power,BATTERY DEPLETED
+22503773,abbott_scs,electrical_lead,physical_damage,BROKEN
+21382307,abbott_scs,migration_position,migration_position,REPOSITIONED
+16857236,bsc_pacemaker,patient_event,wireless_comm,INTERROGATION
+16244736,bsc_pacemaker,migration_position,migration_position,DISLODGED
+16820355,bsc_pacemaker,electrical_lead,electrical_lead,OUT OF RANGE PACING IMPEDANCE
+16649511,bsc_pacemaker,wireless_comm,electrical_lead,OUT OF RANGE SHOCK IMPEDANCE
+22235533,abbott_scs,electrical_lead,electrical_lead,HIGH IMPEDANCE
+16636897,bsc_pacemaker,battery_power,electrical_lead,HIGH INTERNAL CELL IMPEDANCE
+21645885,abbott_scs,migration_position,migration_position,MIGRATED
+12793181,minimed600,physical_damage,physical_damage,RETAINER RING WAS DAMAGED
+16174603,bsc_pacemaker,battery_power,electrical_lead,HIGH INTERNAL CELL IMPEDANCE
+21300614,abbott_scs,software_interface,electrical_lead,HIGH IMPEDANCES
+11911907,minimed600,sensing_readings,sensing_readings,INACCURATE
+22184224,abbott_scs,wireless_comm,wireless_comm,COMMUNICATE
+16176462,bsc_pacemaker,software_interface,wireless_comm,TELEMETRY
+12120015,minimed600,software_interface,other_unclear,
+21775609,abbott_scs,other_unclear,other_unclear,
+22389299,abbott_scs,battery_power,other_unclear,
+16608717,bsc_pacemaker,electrical_lead,electrical_lead,OUT OF RANGE PACING IMPEDANCE
+16583579,bsc_pacemaker,migration_position,migration_position,DISLODGED
+22304861,abbott_scs,battery_power,battery_power,END OF LIFE
+21382218,abbott_scs,battery_power,battery_power,LOW BATTERY
+12643881,minimed600,physical_damage,physical_damage,CRACKED
+22184286,abbott_scs,patient_event,patient_event,INFECTION
+12596527,minimed600,physical_damage,physical_damage,RETAINER RING WAS CRACKED
+22138620,abbott_scs,migration_position,migration_position,MIGRATED
+16631885,bsc_pacemaker,migration_position,migration_position,DISLODGED
+22301453,abbott_scs,battery_power,battery_power,END OF SERVICE
+16907244,bsc_pacemaker,use_error,electrical_lead,OUT-OF-RANGE PACING IMPEDANCE
+12341049,minimed600,therapy_delivery,therapy_delivery,OVER DELIVERING
+12419376,minimed600,physical_damage,physical_damage,BROKEN
+22476014,abbott_scs,migration_position,migration_position,MIGRATED
+12647807,minimed600,physical_damage,physical_damage,RETAINER RING WAS MISSING
+12734290,minimed600,physical_damage,physical_damage,CRACKED
+16902383,bsc_pacemaker,migration_position,other_unclear,
+21612852,abbott_scs,battery_power,battery_power,END OF LIFE
+16974374,bsc_pacemaker,software_interface,software_interface,SAFETY MODE
+16712954,bsc_pacemaker,software_interface,software_interface,SAFETY MODE
+21662983,abbott_scs,battery_power,battery_power,END OF LIFE
+16280745,bsc_pacemaker,electrical_lead,electrical_lead,IMPEDANCES MEASURING GREATER
+21687391,abbott_scs,electrical_lead,electrical_lead,HIGH IMPEDANCES
+12329853,minimed600,software_interface,software_interface,FROZE
+16102953,bsc_pacemaker,battery_power,battery_power,PREMATURE BATTERY DEPLETION
+12211784,minimed600,patient_event,patient_event,HOSPITALIZED
+16549735,bsc_pacemaker,patient_event,patient_event,INFECTION
+12090917,minimed600,physical_damage,physical_damage,BENT
+22328120,abbott_scs,wireless_comm,wireless_comm,COMMUNICATE
+21851529,abbott_scs,electrical_lead,electrical_lead,IMPEDANCE TESTING REVEALED HIGH
+16564897,bsc_pacemaker,patient_event,other_unclear,
+22302069,abbott_scs,electrical_lead,electrical_lead,HIGH IMPEDANCES
+21569220,abbott_scs,patient_event,other_unclear,
+16748243,bsc_pacemaker,wireless_comm,wireless_comm,INTERROGATED
+21392213,abbott_scs,software_interface,wireless_comm,COMMUNICATE
+21370681,abbott_scs,physical_damage,physical_damage,FRACTURED
+21686816,abbott_scs,other_unclear,other_unclear,
+12623931,minimed600,therapy_delivery,therapy_delivery,INSULIN FLOW BLOCKED
+21865640,abbott_scs,use_error,use_error,USER ERROR
+12427345,minimed600,software_interface,software_interface,STUCK BUTTON
+17019634,bsc_pacemaker,battery_power,battery_power,BATTERY VOLTAGE
+11928933,minimed600,sensing_readings,sensing_readings,INACCURATE
+16919474,bsc_pacemaker,battery_power,battery_power,BATTERY VOLTAGE
+16710583,bsc_pacemaker,software_interface,software_interface,SAFETY MODE
+21852068,abbott_scs,use_error,use_error,CONSISTENT WITH USER ERROR
+16373523,bsc_pacemaker,patient_event,patient_event,INFECTION
+12141297,minimed600,physical_damage,physical_damage,RETAINER RING WAS LOOSE
+21586280,abbott_scs,patient_event,patient_event,INFECTION
+12590239,minimed600,other_unclear,other_unclear,
+12292470,minimed600,physical_damage,physical_damage,CRACK
+16583334,bsc_pacemaker,battery_power,battery_power,BATTERY VOLTAGE
+16701709,bsc_pacemaker,battery_power,battery_power,ERI
+12119722,minimed600,physical_damage,physical_damage,RETAINER RING WAS LOOSE
+16264050,bsc_pacemaker,use_error,physical_damage,DAMAGE
+21998930,abbott_scs,electrical_lead,electrical_lead,HIGH IMPEDANCES
+12371890,minimed600,alarm,other_unclear,
+16088253,bsc_pacemaker,battery_power,electrical_lead,HIGH INTERNAL CELL IMPEDANCE
+16792392,bsc_pacemaker,battery_power,battery_power,PREMATURE BATTERY DEPLETION
+12503112,minimed600,physical_damage,physical_damage,MOISTURE DAMAGE
+21923516,abbott_scs,battery_power,battery_power,END OF SERVICE
+12334727,minimed600,patient_event,patient_event,LOW BLOOD GLUCOSE
+16310325,bsc_pacemaker,migration_position,other_unclear,
+16704641,bsc_pacemaker,sensing_readings,sensing_readings,NOISE
+11980364,minimed600,physical_damage,physical_damage,BROKEN
+12091164,minimed600,therapy_delivery,therapy_delivery,INSULIN FLOW BLOCK
+22503810,abbott_scs,battery_power,battery_power,END OF SERVICE
+16678577,bsc_pacemaker,patient_event,wireless_comm,SYNCOPE
+12127307,minimed600,physical_damage,physical_damage,CRACKED
+16883688,bsc_pacemaker,other_unclear,other_unclear,
+12048084,minimed600,physical_damage,physical_damage,CRACK
+12486870,minimed600,physical_damage,physical_damage,RETAINER RING WAS MISSING
+22128257,abbott_scs,physical_damage,physical_damage,FRACTURED
+12376532,minimed600,therapy_delivery,physical_damage,CRACKED
+16158442,bsc_pacemaker,electrical_lead,electrical_lead,HIGH PACING IMPEDANCE
+21911022,abbott_scs,wireless_comm,wireless_comm,COMMUNICATE
+16409076,bsc_pacemaker,electrical_lead,electrical_lead,IMPEDANCE MEASUREMENTS OF GREATER
+16947392,bsc_pacemaker,migration_position,migration_position,DISLODGED
+21896614,abbott_scs,wireless_comm,wireless_comm,COMMUNICATE
+16762841,bsc_pacemaker,electrical_lead,electrical_lead,OUT OF RANGE PACING IMPEDANCE
+12842406,minimed600,software_interface,other_unclear,
+12803672,minimed600,physical_damage,physical_damage,DAMAGED RETAINER RING
+21563327,abbott_scs,battery_power,wireless_comm,COMMUNICATION
+12478896,minimed600,physical_damage,physical_damage,CRACK
+16435943,bsc_pacemaker,wireless_comm,wireless_comm,INTERROGATE
+21767684,abbott_scs,patient_event,patient_event,INEFFECTIVE
+16666111,bsc_pacemaker,sensing_readings,sensing_readings,NOISE
+22138360,abbott_scs,battery_power,battery_power,END OF LIFE
+16237572,bsc_pacemaker,battery_power,battery_power,PREMATURE BATTERY DEPLETION
+12597447,minimed600,physical_damage,physical_damage,CRACKED
+21649350,abbott_scs,physical_damage,physical_damage,FRACTURE
+21576787,abbott_scs,physical_damage,physical_damage,FRACTURED
+22086702,abbott_scs,other_unclear,patient_event,INEFFECTIVE
+21806768,abbott_scs,other_unclear,other_unclear,
+22477991,abbott_scs,electrical_lead,other_unclear,
+16857688,bsc_pacemaker,therapy_delivery,migration_position,DISLODGED
+12187480,minimed600,battery_power,battery_power,POWER LOSS
+12216240,minimed600,therapy_delivery,other_unclear,
+12195238,minimed600,physical_damage,physical_damage,CORRODED
+21472825,abbott_scs,physical_damage,physical_damage,FRACTURED
+17011040,bsc_pacemaker,battery_power,battery_power,BATTERY VOLTAGE
+12431658,minimed600,patient_event,patient_event,HIGH BLOOD GLUCOSE
+21649455,abbott_scs,patient_event,patient_event,PAIN
+12793232,minimed600,physical_damage,physical_damage,CRACK
+21370821,abbott_scs,migration_position,migration_position,MIGRATED
+21954217,abbott_scs,physical_damage,physical_damage,FRACTURED
+12511353,minimed600,battery_power,battery_power,POWER LOSS
+16776853,bsc_pacemaker,battery_power,battery_power,PREMATURE BATTERY DEPLETION
+16674232,bsc_pacemaker,other_unclear,wireless_comm,INTERROGATED
+12299158,minimed600,physical_damage,physical_damage,RETAINER RING WAS CRACKED
+16537557,bsc_pacemaker,use_error,use_error,USER ERROR
+12503452,minimed600,other_unclear,other_unclear,
+12030729,minimed600,patient_event,patient_event,HYPERGLYCEMIA
+16551055,bsc_pacemaker,sensing_readings,sensing_readings,UNDERSENSED
+12239211,minimed600,software_interface,alarm,NO OTHER ALARM
+16617045,bsc_pacemaker,sensing_readings,sensing_readings,OVERSENSING
+21969875,abbott_scs,migration_position,physical_damage,DAMAGED
+16382896,bsc_pacemaker,software_interface,software_interface,SAFETY MODE
+12322504,minimed600,alarm,alarm,AUDIO ANOMALY
+21452938,abbott_scs,electrical_lead,electrical_lead,HIGH IMPEDANCE
+12834066,minimed600,physical_damage,physical_damage,DAMAGED RETAINER RING
+16826495,bsc_pacemaker,use_error,wireless_comm,COMMUNICATOR
+12358786,minimed600,physical_damage,physical_damage,CRACKED
+21396068,abbott_scs,patient_event,patient_event,INFECTION
+16086737,bsc_pacemaker,therapy_delivery,therapy_delivery,INAPPROPRIATE THERAPY
+12458734,minimed600,physical_damage,physical_damage,MOISTURE DAMAGE
+21605957,abbott_scs,patient_event,patient_event,INFECTION
+16769280,bsc_pacemaker,other_unclear,therapy_delivery,PACING INHIBITION
+22172335,abbott_scs,therapy_delivery,migration_position,REPOSITIONED
+16087951,bsc_pacemaker,wireless_comm,wireless_comm,INTERROGATE
+12258539,minimed600,physical_damage,physical_damage,MOISTURE DAMAGE
+12517828,minimed600,software_interface,patient_event,LOW BLOOD GLUCOSE
+11967103,minimed600,physical_damage,physical_damage,PHYSICAL DAMAGE
+12305684,minimed600,battery_power,battery_power,POWER LOSS
+16309211,bsc_pacemaker,therapy_delivery,therapy_delivery,LOSS OF CAPTURE
