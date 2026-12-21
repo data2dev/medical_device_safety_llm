@@ -1,0 +1,93 @@
+{
+ "_note": "Which method runs on which model. Pacing stays at or under each free tier's per-minute limits; daily limits are handled by stopping and resuming the next run. List prices are what the same tokens would cost on the paid tier (we pay $0). A model's own batching overrides the default (Gemini's free tier allows far more tokens per minute than Groq's).",
+ "batching": {
+  "budget_chars": 20000,
+  "max_reports": 10
+ },
+ "models": {
+  "gemini/gemini-3.1-flash-lite": {
+   "rpm": 8,
+   "tpm": 200000,
+   "params": {
+    "reasoning_effort": "low"
+   },
+   "price_per_m": [
+    0.25,
+    1.5
+   ],
+   "price_source": "ai.google.dev/gemini-api/docs/pricing, paid tier, checked 2026-12-21",
+   "batching": {
+    "budget_chars": 60000
+   }
+  },
+  "groq/openai/gpt-oss-120b": {
+   "rpm": 9,
+   "tpm": 7500,
+   "params": {
+    "reasoning_effort": "low"
+   },
+   "price_per_m": [
+    0.33,
+    0.71
+   ],
+   "price_source": "console.groq.com/docs/models, checked 2026-12-21"
+  },
+  "gemini/gemini-3.5-flash": {
+   "rpm": 4,
+   "tpm": 200000,
+   "params": {
+    "reasoning_effort": "low"
+   },
+   "price_per_m": [
+    1.5,
+    9.0
+   ],
+   "price_source": "ai.google.dev/gemini-api/docs/pricing, paid tier, checked 2026-12-21",
+   "batching": {
+    "budget_chars": 60000
+   }
+  },
+  "ollama/gemma3:4b": {
+   "rpm": 0,
+   "tpm": 0,
+   "timeout": 1800,
+   "params": {},
+   "price_per_m": [
+    0,
+    0
+   ],
+   "price_source": "open weights run locally; cost is runner time only"
+  }
+ },
+ "runs": [
+  {
+   "method": "zero_shot",
+   "model": "gemini/gemini-3.1-flash-lite"
+  },
+  {
+   "method": "few_shot",
+   "model": "gemini/gemini-3.1-flash-lite"
+  },
+  {
+   "method": "rag",
+   "model": "gemini/gemini-3.1-flash-lite"
+  },
+  {
+   "method": "zero_shot",
+   "model": "groq/openai/gpt-oss-120b"
+  },
+  {
+   "method": "rag",
+   "model": "groq/openai/gpt-oss-120b"
+  },
+  {
+   "method": "zero_shot",
+   "model": "gemini/gemini-3.5-flash"
+  },
+  {
+   "method": "zero_shot",
+   "model": "ollama/gemma3:4b"
+  }
+ ],
+ "_skipped": "few_shot on groq/openai/gpt-oss-120b: Groq's free tier caps a request at about 8,000 tokens, so the 16 examples leave room for 1-2 reports per request (about 160 requests and 800,000 tokens, over 4 days of the free daily quota)."
+}
