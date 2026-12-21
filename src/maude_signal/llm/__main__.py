@@ -2,6 +2,7 @@
 
     python -m maude_signal.llm run [--only NAME ...] [--offline] [--providers groq,gemini]
     python -m maude_signal.llm neighbours [--k 4]     # RAG neighbours (needs make train-data)
+    python -m maude_signal.llm knn                    # retrieval-only baseline, no LLM
     python -m maude_signal.llm models                 # list the models each provider offers
     python -m maude_signal.llm check                  # validate prompts and plan, no API calls
     python -m maude_signal.llm pending                # runs that still need API calls
@@ -227,6 +228,32 @@ def cmd_neighbours(a) -> int:
     return 0
 
 
+def cmd_knn(a) -> int:
+    """Retrieval alone, no LLM: majority weak label of the stored RAG neighbours."""
+    from collections import Counter
+
+    gold = load_gold()
+    neigh = rag.read_neighbours()
+    pred = []
+    for key in gold["mdr_report_key"]:
+        labels = [n["weak_label"] for n in neigh[key]]
+        counts = Counter(labels)
+        top = max(counts.values())
+        pred.append(next(lab for lab in labels if counts[lab] == top))  # ties: nearest
+    k = len(next(iter(neigh.values())))
+    info = RunInfo(
+        description=f"No LLM: majority weak label of the {k} nearest train-split reports "
+        f"({rag.EMBED_MODEL.split('/')[-1]} + FAISS, same device group); ties go to the "
+        "nearest. What the RAG retrieval alone gives.",
+        trained_on="none (retrieves weak-labeled train reports)",
+        hardware="CPU",
+    )
+    m = score("knn_weak_labels", pred, gold, info)
+    print(f"knn_weak_labels: macro-F1 {m['macro_f1']:.3f}, accuracy {m['accuracy']:.3f}")
+    (RESULTS_DIR / "RESULTS.md").write_text("# Results on the gold set\n\n" + results_table())
+    return 0
+
+
 def cmd_models(a) -> int:
     for prov, p in PROVIDERS.items():
         key = os.environ.get(p["key_env"], "") if p["key_env"] else ""
@@ -330,6 +357,7 @@ def main(argv: list[str] | None = None) -> int:
     n.add_argument("--data-dir", type=Path, default=Path("data"))
     n.add_argument("--rebuild", action="store_true")
     sub.add_parser("models")
+    sub.add_parser("knn")
     sub.add_parser("check")
     pe = sub.add_parser("pending")
     pe.add_argument("--providers", default="")
@@ -346,6 +374,7 @@ def main(argv: list[str] | None = None) -> int:
         "check": cmd_check,
         "errors": cmd_errors,
         "pending": cmd_pending,
+        "knn": cmd_knn,
     }[a.cmd](a)
     if a.cmd == "run":
         finished = datetime.now(timezone.utc).isoformat(timespec="seconds")
