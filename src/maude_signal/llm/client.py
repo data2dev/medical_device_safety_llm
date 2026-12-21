@@ -48,6 +48,18 @@ PROVIDERS = {
 }
 
 
+def load_dotenv(path: Path = REPO_ROOT / ".env") -> None:
+    """Read KEY=VALUE lines from a local .env (git-ignored) without overriding the shell."""
+    if not path.exists():
+        return
+    for line in path.read_text().splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.removeprefix("export ").split("=", 1)
+        os.environ.setdefault(key.strip(), value.strip().strip("'\""))
+
+
 class QuotaExhausted(RuntimeError):
     """The provider's daily quota is used up (or it asked us to wait too long)."""
 

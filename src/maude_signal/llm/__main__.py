@@ -30,7 +30,15 @@ import requests
 from ..eval import RESULTS_DIR, RunInfo, load_gold, results_table, score
 from ..labeling.weak import REPO_ROOT
 from . import prompts, rag
-from .client import CACHE_DIR, PROVIDERS, CacheMiss, ChatClient, ModelConfig, QuotaExhausted
+from .client import (
+    CACHE_DIR,
+    PROVIDERS,
+    CacheMiss,
+    ChatClient,
+    ModelConfig,
+    QuotaExhausted,
+    load_dotenv,
+)
 from .methods import LLMClassifier
 
 PLAN_PATH = REPO_ROOT / "llm_runs" / "plan.json"
@@ -376,6 +384,7 @@ def main(argv: list[str] | None = None) -> int:
     e.add_argument("--n", type=int, default=30)
     e.add_argument("--seed", type=int, default=0)
     a = p.parse_args(argv)
+    load_dotenv()
     started = datetime.now(timezone.utc).isoformat(timespec="seconds")
     rc = {
         "run": cmd_run,

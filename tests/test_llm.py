@@ -216,3 +216,17 @@ def test_gold_reports_fit_the_groq_request_limit():
         for b in prompts.pack_batches(gold, method, **plan["batching"]):
             size = sum(len(m["content"]) for m in b.messages)
             assert size <= plan["batching"]["budget_chars"] or len(b.keys) == 1, (method, size)
+
+
+def test_load_dotenv_does_not_override(tmp_path, monkeypatch):
+    from maude_signal.llm.client import load_dotenv
+
+    env = tmp_path / ".env"
+    env.write_text("# keys\nGROQ_API_KEY='abc'\nexport GEMINI_API_KEY=xyz\n")
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    monkeypatch.setenv("GEMINI_API_KEY", "from-shell")
+    load_dotenv(env)
+    import os
+
+    assert os.environ["GROQ_API_KEY"] == "abc"
+    assert os.environ["GEMINI_API_KEY"] == "from-shell"

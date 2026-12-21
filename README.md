@@ -8,7 +8,7 @@ hand-labeled test set, then using the labels for similar-event search and trend 
 > regulatory or safety decisions. openFDA data is unvalidated and MAUDE reports alone
 > cannot establish that a device caused an event.
 
-**Status:** Phase 3 (classical baselines scored on the gold set). Prototype, nothing deployed yet.
+**Status:** Phase 4 (LLM methods scored on the gold set). Prototype, nothing deployed yet.
 
 **Data and license:** all data comes from the public [openFDA](https://open.fda.gov) API
 (public domain, CC0). Code is MIT licensed. The project uses only free tools: GitHub
@@ -266,12 +266,113 @@ Reproduce: `pip install -e ".[baselines]"`, `make data train-data`, then
 `make codes rules tfidf` (seconds to minutes on CPU) and `make transformer`
 (`pip install -e ".[transformer]"`, about 1.5 hours on 4 CPU cores), then `make results`.
 
+## LLM methods (Phase 4)
+
+Three ways of asking an LLM for the label, all scored by the same `eval/` module against
+the same 300 gold reports, all on free tiers (no paid service):
+
+- **Zero-shot:** the prompt holds the labeling guide's rules, class definitions and hard
+  cases ([`prompts/system_v1.md`](src/maude_signal/llm/prompts/system_v1.md), a frozen copy,
+  so editing the guide cannot silently change it).
+- **Few-shot:** the same prompt plus 16 fixed examples
+  ([`prompts/few_shot_v1.json`](src/maude_signal/llm/prompts/few_shot_v1.json)): one per
+  class plus four hard cases (battery code read as software, high impedance with a
+  confirmed fracture, safety mode with no cause, a generic pump error). All are
+  train-split reports, picked and labeled against the guide with LLM help; none is in the
+  gold set.
+- **RAG:** the zero-shot prompt plus, for each report, the 4 most similar train-split
+  reports from the same device group with their weak (problem-code) labels. The 303,971
+  weak-labeled train reports are embedded with `all-MiniLM-L6-v2` (sentence-transformers,
+  CPU) into a FAISS index (`make neighbours`, about 1.5 hours on 4 cores). The prompt says
+  those labels are often wrong and that the guide wins. Each gold report's neighbours are
+  stored in `llm_runs/rag_neighbours_v1.jsonl`, so the RAG prompts can be rebuilt without
+  the dataset or the index. Retrieval alone (majority weak label of the 4 neighbours, no
+  LLM) is in the table as `knn_weak_labels`.
+
+**Output and validation.** The model returns JSON: for each report a class, a short
+evidence quote and a confidence from 0 to 1. Each item is validated with pydantic
+([`llm/schema.py`](src/maude_signal/llm/schema.py)); a missing item, an unknown class or
+unparseable JSON makes that report invalid, and invalid counts as wrong. There is no
+repair pass, so the invalid share is what the model really returned. We also check that
+the evidence quote really appears in the report.
+
+**Models.** Gemini 3.1 Flash-Lite (Gemini API free tier), gpt-oss-120b (open weights,
+served free by Groq), Gemini 3.5 Flash (free tier, 20 requests a day), and gemma3:4b run
+locally with Ollama on the GitHub Actions CPU runner. Temperature 0 everywhere.
+
+**Free-tier limits.** Groq's free tier allows about 8,000 tokens a minute, 200,000 a day
+and 100 requests a day for gpt-oss-120b; Gemini's allows far more tokens but a few hundred
+requests a day (20 for 3.5 Flash). So reports are sent in batches: up to 10 per request,
+and at most about 20,000 characters per request on Groq (60,000 on Gemini). The client
+paces itself to each model's per-minute limits, waits when the server returns HTTP 429
+(using its `retry-after` or "try again in" time), and stops cleanly when a daily quota is
+used up. Every response is cached on disk in `llm_runs/cache/` (committed), keyed by a
+hash of the whole request, so the next run resumes where the last one stopped, reruns cost
+nothing, and `make llm-offline` re-scores every method with no API key. Few-shot was not
+run on Groq: its examples leave room for only 1–2 reports per 8,000-token request, about
+160 requests and 800,000 tokens, over 4 days of free quota.
+
+**Cost and latency.** We paid $0. The table also gives the **list price**: what the same
+tokens would cost on each provider's paid tier (prices in `llm_runs/plan.json`, checked
+2026-12-21). Seconds per 1,000 reports is API time; because a request carries several
+reports, that is the time per report in a batch, not the wait for one report alone.
+
+**Run it on GitHub.** The **llm-runs** workflow (Actions tab, or a push to a `claude/**`
+branch that changes `llm_runs/plan.json`) runs the plan with the repo secrets
+`GROQ_API_KEY` and `GEMINI_API_KEY`, then commits the new cached responses and results back
+to the branch. The Ollama model runs in a second job beside it, 150 minutes at a time.
+Locally: put the keys in `.env` (git-ignored), `pip install -e ".[rag]"`, then
+`make neighbours llm` (`make llm-check` shows the request plan without calling anything).
+
+Results table v2 (300 gold reports; LLM rows are the runs finished so far, see
+`llm_runs/progress/`; full per-class table in [`results/RESULTS.md`](results/RESULTS.md)):
+
+{TABLE}
+
+{FINDINGS}
+
+**Error analysis** ([`results/ERROR_ANALYSIS.md`](results/ERROR_ANALYSIS.md)). 30 of the
+38 mistakes of few-shot Gemini Flash-Lite, read against the report text: 15 model errors,
+9 ambiguous narratives (4 of them reports with two independent problems where the model
+picked the gold *secondary* label), 5 gaps in the labeling guide (normal end of battery
+life, broken circuit traces, elective explants) and 1 gold label that looks wrong. Most
+model errors come from one habit: calling a report `patient_event` when a device problem
+is alleged but was not confirmed, which the guide's rule 6 says not to do. That is the
+first fix for a prompt v2.
+
+### Limitations of the gold set
+
+- **One annotator, LLM-assisted.** The 300 gold labels were made by one person reviewing
+  LLM pre-labels (Claude Opus 5.5), and the final label kept the pre-label for **98.7%** of
+  reports (kappa 0.985). There is no second annotator (decided 2026-12-21), so there is
+  no inter-annotator agreement and no independent check of the labels.
+- **This favours LLM methods.** An LLM classifier that reads the guide the way the
+  pre-labeling LLM did will score well partly for that reason. The LLM rows above are
+  best read as agreement with an LLM-assisted reference, not as accuracy against
+  independent expert labels, and the gap to the non-LLM baselines may be smaller on
+  independent labels. The keyword rules were also written with LLM help from the same
+  guide.
+- **Some gold labels are probably wrong.** The error analysis found one clear case in 30
+  sampled mistakes (moisture damage described late in a long report), and 5 cases where
+  the guide itself does not decide.
+- The self-consistency relabel (50 reports, a week later) is still pending; until then
+  there is no measure of label stability at all. Rare classes have few gold reports
+  (`alarm` has 3), so per-class F1 for them moves a lot with one report.
+
+What would fix it: a second annotator on the 100 flagged reports, labeling blind to the
+pre-labels (the app already supports this: `second` task), and Cohen's kappa against the
+first labels.
+
+Reproduce from the cache (no keys, seconds): `pip install -e .`, then `make llm-offline`.
+
 ## Repo layout
 
 ```
 src/maude_signal/   package code (openFDA client, scoping, Phase 1 pipeline, SQL views,
                     labeling/: label scheme, weak labels, split, gold sample, agreement;
-                    eval/: gold-set scoring for every method; baselines/: Phase 3 methods)
+                    eval/: gold-set scoring for every method; baselines/: Phase 3 methods;
+                    llm/: Phase 4 prompts, client, RAG retrieval, LLM methods)
+llm_runs/           run plan, cached LLM responses, RAG neighbours, run progress
 results/            per-method predictions and metrics, RESULTS.md table
 apps/               the local labeling app (Streamlit)
 labels/             labeling guide, code map, frozen split, gold sample, annotations
@@ -305,7 +406,7 @@ the **scope-devices** workflow from the Actions tab.
 0. Setup and scoping (done)
 1. Data pipeline: openFDA → Parquet + DuckDB, de-duplication, data-quality checks (done)
 2. Label scheme and hand-labeled gold test set (done)
-3. Classical baselines (rules, TF-IDF + logistic regression, small transformer) (this phase)
-4. LLM methods (zero-shot, few-shot, RAG) with cost and latency
+3. Classical baselines (rules, TF-IDF + logistic regression, small transformer) (done)
+4. LLM methods (zero-shot, few-shot, RAG) with cost and latency (this phase)
 5. Similar-event search and trend dashboard
 6. Ship: Docker, CI regression test, free demo
