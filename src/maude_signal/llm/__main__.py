@@ -11,7 +11,7 @@
 `run` reads `llm_runs/plan.json` (models, their free-tier pacing and list prices, and
 which method runs on which model). Each run is scored with the eval module when all 300
 gold reports have an answer. If a free-tier quota runs out, the run stops, keeps every
-finished response in the cache, and the next `run` resumes. `llm_runs/progress.json`
+finished response in the cache, and the next `run` resumes. `llm_runs/progress/<run>.json`
 records where each run stands.
 """
 
@@ -34,7 +34,7 @@ from .client import CACHE_DIR, PROVIDERS, CacheMiss, ChatClient, ModelConfig, Qu
 from .methods import LLMClassifier
 
 PLAN_PATH = REPO_ROOT / "llm_runs" / "plan.json"
-PROGRESS_PATH = REPO_ROOT / "llm_runs" / "progress.json"
+PROGRESS_DIR = REPO_ROOT / "llm_runs" / "progress"
 
 DESCRIPTIONS = {
     "zero_shot": "Zero-shot: labeling-guide rules and class definitions in the prompt",
@@ -72,16 +72,26 @@ def list_price(cfg: ModelConfig, stats: dict) -> float | None:
     return (stats["prompt_tokens"] * pin + stats["completion_tokens"] * pout) / 1e6
 
 
-def _write_progress(progress: dict) -> None:
-    PROGRESS_PATH.parent.mkdir(parents=True, exist_ok=True)
-    PROGRESS_PATH.write_text(json.dumps(progress, indent=1, sort_keys=True) + "\n")
+def _write_progress(progress: dict, offline: bool = False) -> None:
+    """One small file per run, so parallel workflow jobs never edit the same file."""
+    if offline:  # a cache-only re-score says nothing new about the API runs
+        return
+    PROGRESS_DIR.mkdir(parents=True, exist_ok=True)
+    stamp = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    for name, entry in progress.items():
+        path = PROGRESS_DIR / f"{name}.json"
+        old = json.loads(path.read_text()) if path.exists() else {}
+        if {k: v for k, v in old.items() if k != "updated"} != entry:
+            path.write_text(
+                json.dumps({**entry, "updated": stamp}, indent=1, sort_keys=True) + "\n"
+            )
 
 
 def cmd_run(a) -> int:
     plan = load_plan(a.plan)
     gold = load_gold()
     neighbours = rag.read_neighbours() if rag.NEIGHBOURS_PATH.exists() else None
-    progress = json.loads(PROGRESS_PATH.read_text()) if PROGRESS_PATH.exists() else {}
+    progress: dict[str, dict] = {}
     exhausted: set[str] = set()
     providers = set(a.providers.split(",")) if a.providers else None
     status = 0
@@ -132,7 +142,7 @@ def cmd_run(a) -> int:
                 "batches": n_batches,
                 "note": str(e)[:300],
             }
-            _write_progress(progress)
+            _write_progress(progress, a.offline)
             continue
         except CacheMiss as e:
             print(f"  {e}")
@@ -146,7 +156,7 @@ def cmd_run(a) -> int:
                 "batches": n_batches,
                 "note": str(e)[:300],
             }
-            _write_progress(progress)
+            _write_progress(progress, a.offline)
             status = 1
             continue
         st = clf.stats
@@ -199,8 +209,8 @@ def cmd_run(a) -> int:
             "batches": n_batches,
             "macro_f1": round(m["macro_f1"], 4),
         }
-        _write_progress(progress)
-    _write_progress(progress)
+        _write_progress(progress, a.offline)
+    _write_progress(progress, a.offline)
     (RESULTS_DIR / "RESULTS.md").write_text("# Results on the gold set\n\n" + results_table())
     return status
 

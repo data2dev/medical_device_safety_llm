@@ -187,7 +187,8 @@ interval, per-class agreement, confusion table). For a second annotator:
 
 Agreement numbers: the final gold labels kept the LLM suggestion for 98.7% of reports
 (kappa 0.985, [`labels/agreement_prelabel.md`](labels/agreement_prelabel.md)). The
-self-consistency relabel is pending (due a week after the first pass).
+self-consistency relabel is pending (due a week after the first pass). There is no
+second annotator for now (decided 2026-12-21); see [Limitations](#limitations-of-the-gold-set).
 
 ## Classical baselines (Phase 3)
 
@@ -256,7 +257,7 @@ are 0.69–0.89 for all of them.
   then stopped delivering) and read the manufacturer's investigation text. Treat the
   number with care: the gold labels kept the LLM pre-label for 98.7% of reports, and the
   rules were also written with LLM help from the same guide, so they may share its reading
-  of the guide. The planned second annotator matters for this. Rare classes
+  of the guide (see [Limitations](#limitations-of-the-gold-set)). Rare classes
   have few gold reports (`alarm` has 3), so their F1 swings with one report, and the
   intervals overlap a lot.
 - `other_unclear` and `software_interface` are the hardest classes for every method so far.
