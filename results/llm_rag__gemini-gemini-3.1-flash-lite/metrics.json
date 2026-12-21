@@ -1,0 +1,169 @@
+{
+ "n": 300,
+ "macro_f1": 0.8455213885336773,
+ "macro_f1_ci95": [
+  0.7941524890536683,
+  0.8852407518250721
+ ],
+ "accuracy": 0.8566666666666667,
+ "accuracy_primary_or_secondary": 0.8833333333333333,
+ "macro_f1_weighted": 0.865408981974174,
+ "accuracy_weighted": 0.9290645369692535,
+ "invalid_share": 0.0,
+ "per_class": [
+  {
+   "class": "battery_power",
+   "precision": 0.9215686274509803,
+   "recall": 0.9591836734693877,
+   "f1": 0.9400000000000001,
+   "support": 49,
+   "predicted": 51
+  },
+  {
+   "class": "physical_damage",
+   "precision": 0.7878787878787878,
+   "recall": 0.9811320754716981,
+   "f1": 0.8739495798319327,
+   "support": 53,
+   "predicted": 66
+  },
+  {
+   "class": "therapy_delivery",
+   "precision": 0.7727272727272727,
+   "recall": 0.85,
+   "f1": 0.8095238095238095,
+   "support": 20,
+   "predicted": 22
+  },
+  {
+   "class": "sensing_readings",
+   "precision": 1.0,
+   "recall": 0.8571428571428571,
+   "f1": 0.923076923076923,
+   "support": 14,
+   "predicted": 12
+  },
+  {
+   "class": "electrical_lead",
+   "precision": 0.96,
+   "recall": 0.8,
+   "f1": 0.8727272727272728,
+   "support": 30,
+   "predicted": 25
+  },
+  {
+   "class": "wireless_comm",
+   "precision": 0.9090909090909091,
+   "recall": 0.8333333333333334,
+   "f1": 0.8695652173913043,
+   "support": 12,
+   "predicted": 11
+  },
+  {
+   "class": "software_interface",
+   "precision": 0.9473684210526315,
+   "recall": 0.782608695652174,
+   "f1": 0.8571428571428571,
+   "support": 23,
+   "predicted": 19
+  },
+  {
+   "class": "alarm",
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "support": 3,
+   "predicted": 3
+  },
+  {
+   "class": "migration_position",
+   "precision": 0.9047619047619048,
+   "recall": 0.7916666666666666,
+   "f1": 0.8444444444444444,
+   "support": 24,
+   "predicted": 21
+  },
+  {
+   "class": "use_error",
+   "precision": 0.7272727272727273,
+   "recall": 0.6153846153846154,
+   "f1": 0.6666666666666667,
+   "support": 13,
+   "predicted": 11
+  },
+  {
+   "class": "patient_event",
+   "precision": 0.8181818181818182,
+   "recall": 0.9473684210526315,
+   "f1": 0.8780487804878049,
+   "support": 38,
+   "predicted": 44
+  },
+  {
+   "class": "other_unclear",
+   "precision": 0.7333333333333333,
+   "recall": 0.5238095238095238,
+   "f1": 0.611111111111111,
+   "support": 21,
+   "predicted": 15
+  }
+ ],
+ "by_group": {
+  "abbott_scs": {
+   "n": 100,
+   "macro_f1": 0.8401257222309854,
+   "accuracy": 0.88
+  },
+  "bsc_pacemaker": {
+   "n": 100,
+   "macro_f1": 0.7305836321204093,
+   "accuracy": 0.81
+  },
+  "minimed600": {
+   "n": 100,
+   "macro_f1": 0.8057925407925408,
+   "accuracy": 0.88
+  }
+ },
+ "method": "llm_rag__gemini-gemini-3.1-flash-lite",
+ "description": "RAG: the zero-shot prompt plus, per report, the 4 most similar train-split reports (all-MiniLM-L6-v2 + FAISS, same device group) with their weak labels. Model gemini/gemini-3.1-flash-lite (gemini-3.1-flash-lite), temperature 0, prompt v1, about 10.0 reports per request.",
+ "trained_on": "none (retrieves weak-labeled train reports)",
+ "cost_usd": 0.0,
+ "seconds": 109.4,
+ "seconds_per_1000": 364.6666666666667,
+ "cost_per_1000_usd": 0.0,
+ "hardware": "gemini API, free tier",
+ "scheme_version": "v1",
+ "scored_at": "2026-12-21T05:14:59+00:00",
+ "llm": {
+  "model": "gemini/gemini-3.1-flash-lite",
+  "method": "rag",
+  "prompt_version": "v1",
+  "params": {
+   "reasoning_effort": "low"
+  },
+  "batching": {
+   "budget_chars": 60000,
+   "max_reports": 10
+  },
+  "requests": 30,
+  "cache_hits": 30,
+  "prompt_tokens": 341781,
+  "completion_tokens": 16375,
+  "api_seconds": 109.4,
+  "mean_request_latency_s": 3.646666666666667,
+  "model_versions": [
+   "gemini-3.1-flash-lite"
+  ],
+  "reports_per_request": 10.0,
+  "evidence_found_share": 0.96,
+  "list_price_per_m": [
+   0.25,
+   1.5
+  ],
+  "list_price_source": "ai.google.dev/gemini-api/docs/pricing, paid tier, checked 2026-12-21",
+  "list_price_usd": 0.11000775
+ },
+ "list_price_per_1000_usd": 0.36669250000000003,
+ "invalid_reasons": {}
+}

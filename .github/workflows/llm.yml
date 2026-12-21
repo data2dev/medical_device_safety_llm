@@ -1,0 +1,96 @@
+# Phase 4: run the LLM methods on the gold set with free tiers (Groq, Gemini free tier,
+# Ollama on the runner). Needs repo secrets GROQ_API_KEY and GEMINI_API_KEY.
+# - Every response is cached in llm_runs/cache/ and committed back to the branch, so a
+#   re-run only calls the API for what is missing and costs nothing.
+# - Free tiers have daily limits; when one runs out the run stops cleanly, commits what it
+#   has, and the next run resumes (run it again the next day).
+# - Runs on manual dispatch, and on a push to a claude/** branch that changes the plan.
+name: llm-runs
+
+on:
+  workflow_dispatch:
+    inputs:
+      ollama:
+        description: "Also run the local Ollama model on the runner (slow, ~1-2 h)"
+        type: boolean
+        default: true
+  push:
+    branches: ["claude/**"]
+    paths: ["llm_runs/plan.json", "llm_runs/trigger", ".github/workflows/llm.yml"]
+
+permissions:
+  contents: write
+
+env:
+  PYTHONUNBUFFERED: "1"
+  GIT_NAME: Amit
+  GIT_EMAIL: 221250703+data2dev@users.noreply.github.com
+
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    concurrency:
+      group: llm-api-${{ github.ref }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - name: Models each provider offers (for the log)
+        continue-on-error: true
+        run: python -m maude_signal.llm models
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - name: Run Groq and Gemini methods
+        timeout-minutes: 300
+        run: python -m maude_signal.llm run --providers groq,gemini
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - name: Commit cached responses and results
+        if: always()
+        run: scripts/commit_llm_results.sh "API models"
+
+  # Runs beside the API job. CPU inference is slow, so each run works for at most
+  # 150 minutes, commits what it has, and the next run carries on from the cache.
+  ollama:
+    if: github.event_name == 'push' || inputs.ollama
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    concurrency:
+      group: llm-ollama-${{ github.ref }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - name: Anything left to run?
+        id: todo
+        run: python -m maude_signal.llm pending --providers ollama | tee /dev/stderr | grep -E '^pending=' >> "$GITHUB_OUTPUT"
+      - name: Install Ollama and pull the models
+        if: steps.todo.outputs.pending != '0'
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          # Restart the server with a context window big enough for a batch of reports.
+          sudo systemctl stop ollama 2>/dev/null || true
+          OLLAMA_CONTEXT_LENGTH=12288 nohup ollama serve > ollama.log 2>&1 &
+          sleep 5
+          for m in $(python -c "import json;print(' '.join(k.split('/',1)[1] for k in json.load(open('llm_runs/plan.json'))['models'] if k.startswith('ollama/')))"); do
+            ollama pull "$m"
+          done
+      - name: Run Ollama methods (stops after 150 minutes)
+        if: steps.todo.outputs.pending != '0'
+        run: timeout --signal=INT 150m python -m maude_signal.llm run --providers ollama || true
+      - name: Commit cached responses and results
+        if: always() && steps.todo.outputs.pending != '0'
+        run: scripts/commit_llm_results.sh "Ollama"

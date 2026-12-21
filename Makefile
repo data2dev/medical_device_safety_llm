@@ -3,7 +3,8 @@ PY ?= python
 NB := notebooks/01_counts_per_month.ipynb
 
 .PHONY: data data-offline recheck notebook test lint split split-check gold-sample label gold agreement prelabel-agreement weak-coverage \
-	train-data rules tfidf codes transformer results
+	train-data rules tfidf codes transformer results \
+	llm llm-offline llm-check llm-pending neighbours knn
 
 ## Download new or changed months from openFDA, clean, check, rebuild Parquet + DuckDB
 data:
@@ -90,3 +91,29 @@ transformer:
 ## Rebuild results/RESULTS.md from every results/*/metrics.json
 results:
 	$(PY) -m maude_signal.eval table
+
+# ---- Phase 4: LLM methods (free tiers; keys in .env or Actions secrets) ------------------
+
+## Run every planned LLM method on the gold set (resumes; cached responses cost nothing)
+llm:
+	$(PY) -m maude_signal.llm run
+
+## Re-score every LLM method from the committed cache only (no API calls, no keys)
+llm-offline:
+	$(PY) -m maude_signal.llm run --offline
+
+## Check prompts and the plan, and show request counts and sizes (no API calls)
+llm-check:
+	$(PY) -m maude_signal.llm check
+
+## Which planned runs still need API calls
+llm-pending:
+	$(PY) -m maude_signal.llm pending
+
+## Embed train-split reports and store each gold report's RAG neighbours (pip install -e ".[rag]")
+neighbours:
+	$(PY) -m maude_signal.llm neighbours --k 4
+
+## Retrieval-only baseline: majority weak label of the RAG neighbours
+knn:
+	$(PY) -m maude_signal.llm knn
