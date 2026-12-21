@@ -327,9 +327,42 @@ Locally: put the keys in `.env` (git-ignored), `pip install -e ".[rag]"`, then
 Results table v2 (300 gold reports; LLM rows are the runs finished so far, see
 `llm_runs/progress/`; full per-class table in [`results/RESULTS.md`](results/RESULTS.md)):
 
-{TABLE}
+| Method | Macro-F1 (95% CI) | Accuracy | Macro-F1 re-weighted | Invalid | List price / 1k reports | Seconds / 1k reports |
+|---|---|---|---|---|---|---|
+| Few-shot, Gemini 3.1 Flash-Lite | **0.86** (0.82–0.90) | 0.87 | 0.83 | 0% | $0.26 | 341 |
+| RAG, Gemini 3.1 Flash-Lite | 0.85 (0.79–0.89) | 0.86 | 0.87 | 0% | $0.37 | 365 |
+| Zero-shot, Gemini 3.1 Flash-Lite | 0.81 (0.73–0.86) | 0.85 | 0.82 | 0% | $0.20 | 375 |
+| Zero-shot, gpt-oss-120b (Groq) | 0.73 (0.66–0.80) | 0.81 | 0.71 | 0% | $0.23 | 160 |
+| Keyword rules (Phase 3) | 0.72 (0.64–0.78) | 0.75 | 0.73 | 0% | – | 7.1 |
+| TF-IDF + logistic regression | 0.60 (0.54–0.66) | 0.65 | 0.58 | 0% | – | 0.2 |
+| Problem codes (no text) | 0.59 (0.52–0.64) | 0.63 | 0.58 | 0% | – | 0.0 |
+| DistilBERT | 0.58 (0.51–0.63) | 0.62 | 0.45 | 0% | – | 57 |
+| Nearest-neighbour weak labels (retrieval only) | 0.57 (0.50–0.62) | 0.62 | 0.59 | 0% | – | – |
 
-{FINDINGS}
+We paid $0 for every row. Still running on the free tiers (the workflow resumes them from the cache): RAG on gpt-oss-120b (12 of 96 requests; Groq's 200,000-token daily limit), zero-shot on Gemini 3.5 Flash (6 of 30; 20 requests a day) and zero-shot on gemma3:4b via Ollama (CPU).
+
+**What the numbers say so far.**
+
+- **Every Gemini Flash-Lite method beats the best non-LLM baseline.** Few-shot reaches
+  macro-F1 0.86 (0.82–0.90) against 0.72 (0.64–0.78) for the keyword rules, and RAG's
+  interval (0.79–0.89) also clears the rules'; zero-shot's (0.73–0.86) overlaps their top
+  end. The biggest gains are on the classes every Phase 3 method found hard:
+  `software_interface` 0.63 → 0.84–0.86, `electrical_lead` 0.69 → 0.87–0.89, and
+  `other_unclear` 0.51 → 0.55–0.63 (still the weakest class).
+- **Few-shot and RAG are close.** 16 fixed examples scored a little higher than 4
+  retrieved neighbours carrying noisy weak labels (0.86 against 0.85), but the intervals
+  overlap heavily and RAG scores higher re-weighted to the test population (0.87 against
+  0.83). Retrieval on its own (majority weak label of the neighbours) scores 0.57, about
+  the same as the problem codes those labels come from, so what RAG adds over zero-shot
+  probably comes from reading similar reports rather than from their labels. Few-shot is
+  clearly better only on `use_error` (0.83 against 0.67–0.70), a class with 13 gold
+  reports where one or two examples matter.
+- **The open-weight model is a step down.** gpt-oss-120b zero-shot (0.73) is level with the
+  keyword rules, and only 85% of its evidence quotes are found word for word in the report
+  (96–98% for Gemini).
+- **No invalid outputs.** All 300 reports got a valid label from every model, with JSON
+  mode and the pydantic check.
+- **Cost.** At paid-tier list prices these runs would cost $0.20–0.37 per 1,000 reports.
 
 **Error analysis** ([`results/ERROR_ANALYSIS.md`](results/ERROR_ANALYSIS.md)). 30 of the
 38 mistakes of few-shot Gemini Flash-Lite, read against the report text: 15 model errors,
