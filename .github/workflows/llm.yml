@@ -26,6 +26,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
+  PYTHONUNBUFFERED: "1"
   GIT_NAME: Amit
   GIT_EMAIL: 221250703+data2dev@users.noreply.github.com
 

@@ -204,6 +204,10 @@ def results_table(results_dir: Path = RESULTS_DIR) -> str:
         return "No results yet.\n"
     n = res[0]["n"]
 
+    def fmt_list(r):
+        v = r.get("list_price_per_1000_usd")
+        return "–" if v is None else f"${v:.2f}"
+
     def fmt_time(r):
         s = r.get("seconds_per_1000")
         return "" if s is None else f"{s:,.1f}"
@@ -217,6 +221,7 @@ def results_table(results_dir: Path = RESULTS_DIR) -> str:
             "Macro-F1 (re-weighted)": f"{r['macro_f1_weighted']:.3f}",
             "Invalid": f"{r['invalid_share']:.0%}",
             "Cost / 1k reports": f"${r['cost_per_1000_usd']:.2f}",
+            "List price / 1k": fmt_list(r),
             "Seconds / 1k reports": fmt_time(r),
             "Trained on": r.get("trained_on", ""),
         }
@@ -232,7 +237,9 @@ def results_table(results_dir: Path = RESULTS_DIR) -> str:
             f"Gold set: {n} hand-labeled test reports (scheme {res[0]['scheme_version']}). "
             "Macro-F1 averages the classes present in the gold set; the interval is a "
             "bootstrap over reports. Re-weighted = sampling weights applied, i.e. the score "
-            "on the whole test period rather than on the stratified sample.",
+            "on the whole test period rather than on the stratified sample. Cost is what we "
+            "paid (free tiers); list price is what the same tokens would cost on the paid tier. "
+            "Seconds = API or compute time (LLM requests carry several reports each).",
             "",
             pd.DataFrame(rows).to_markdown(index=False),
             "",
