@@ -5,10 +5,28 @@
   "macro_f1": 0.862,
   "status": "scored"
  },
+ "llm_rag__gemini-gemini-3.1-flash-lite": {
+  "batches": 30,
+  "batches_done": 30,
+  "macro_f1": 0.8455,
+  "status": "scored"
+ },
+ "llm_rag__groq-openai-gpt-oss-120b": {
+  "batches": 96,
+  "batches_done": 12,
+  "note": "groq/openai/gpt-oss-120b: rate limited, server asks to wait 663s: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m7vp38xjexrbmc8wttmmcxqz` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 195541, Requested 5993. Please try again in ",
+  "status": "waiting for quota"
+ },
  "llm_zero_shot__gemini-gemini-3.1-flash-lite": {
   "batches": 30,
   "batches_done": 30,
   "macro_f1": 0.8109,
+  "status": "scored"
+ },
+ "llm_zero_shot__groq-openai-gpt-oss-120b": {
+  "batches": 34,
+  "batches_done": 34,
+  "macro_f1": 0.7321,
   "status": "scored"
  }
 }
