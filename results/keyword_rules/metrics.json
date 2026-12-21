@@ -129,10 +129,10 @@
  "description": "Hand-written regex cues per class with negation handling, applied in a fixed priority order (first failure in the chain); no training data.",
  "trained_on": "none (rules written from the labeling guide and train-split reports)",
  "cost_usd": 0.0,
- "seconds": 2.0896998299999723,
- "seconds_per_1000": 6.965666099999908,
+ "seconds": 2.1206084379999766,
+ "seconds_per_1000": 7.068694793333256,
  "cost_per_1000_usd": 0.0,
  "hardware": "CPU",
  "scheme_version": "v1",
- "scored_at": "2026-12-20T17:13:25+00:00"
+ "scored_at": "2026-12-21T01:06:34+00:00"
 }

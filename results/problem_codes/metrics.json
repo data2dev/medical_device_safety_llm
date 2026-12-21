@@ -129,10 +129,10 @@
  "description": "Reporter-assigned FDA problem codes mapped to the 12 classes with the weak-label rule (labels/problem_code_map.csv); ambiguous codes take the first class in scheme order, no codes = other_unclear. No text model.",
  "trained_on": "none (code map)",
  "cost_usd": 0.0,
- "seconds": 0.00036312899999302317,
- "seconds_per_1000": 0.0012104299999767438,
+ "seconds": 0.00042663699991862813,
+ "seconds_per_1000": 0.0014221233330620937,
  "cost_per_1000_usd": 0.0,
  "hardware": "",
  "scheme_version": "v1",
- "scored_at": "2026-12-20T17:13:26+00:00"
+ "scored_at": "2026-12-21T01:06:29+00:00"
 }

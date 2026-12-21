@@ -8,7 +8,7 @@ hand-labeled test set, then using the labels for similar-event search and trend 
 > regulatory or safety decisions. openFDA data is unvalidated and MAUDE reports alone
 > cannot establish that a device caused an event.
 
-**Status:** Phase 2 (label scheme and gold set; hand-labeling in progress). Prototype, nothing deployed yet.
+**Status:** Phase 3 (classical baselines scored on the gold set). Prototype, nothing deployed yet.
 
 **Data and license:** all data comes from the public [openFDA](https://open.fda.gov) API
 (public domain, CC0). Code is MIT licensed. The project uses only free tools: GitHub
@@ -185,13 +185,93 @@ writes `labels/agreement_relabel.md` (raw agreement, Cohen's kappa with a bootst
 interval, per-class agreement, confusion table). For a second annotator:
 `python -m maude_signal.labeling.agreement labels/annotations/amit_gold.csv labels/annotations/<name>_second.csv`.
 
-Agreement numbers: pending the hand labels.
+Agreement numbers: the final gold labels kept the LLM suggestion for 98.7% of reports
+(kappa 0.985, [`labels/agreement_prelabel.md`](labels/agreement_prelabel.md)). The
+self-consistency relabel is pending (due a week after the first pass).
+
+## Classical baselines (Phase 3)
+
+Every method is scored the same way by `src/maude_signal/eval/` against the 300
+hand-labeled gold reports (`labels/gold.csv`, built with `make gold`). A method is any
+object with a `name` and a `predict(df)` that returns one label per gold report; Phase 4
+LLM methods plug in the same way, or write a CSV of `mdr_report_key,label` and run
+`python -m maude_signal.eval score <name> <file.csv>`. Missing or invalid outputs count as
+wrong and are reported as an invalid share. Each method gets `results/<name>/` with its
+predictions, `metrics.json` and a `report.md` (per-class table, per-device-group scores,
+confusion matrix); [`results/RESULTS.md`](results/RESULTS.md) is the table across methods.
+
+Metrics: **macro-F1** (mean F1 over the 12 classes, so the rare ones count as much as the
+common ones) with a 95% bootstrap interval, per-class F1, accuracy, the share where the
+prediction matches the primary *or* secondary gold label, and macro-F1 re-weighted with
+the sampling weights (the score on the whole test period instead of the stratified sample).
+
+The methods:
+
+- **Problem codes** (`baselines/codes.py`): no text model. The reporter's own FDA problem
+  codes mapped to our classes with the weak-label rule. This is the bar every text method
+  has to beat, and one arm of the planned research question.
+- **Keyword rules** (`baselines/rules.py`): regex cues per class with negation ("no leak",
+  "was not observed", "neither damaged nor corroded"; "did not pass" and "would not
+  charge" count as failures, not negations), applied in a priority order that follows
+  the guide's "first failure in the chain" rule. Manufacturer boilerplate sentences are
+  removed first. Written from the labeling guide and from train-split reports; the gold
+  set was not used to write or tune them, and they were scored on it once.
+- **TF-IDF + logistic regression** (`baselines/tfidf.py`): word 1–2-grams, class-balanced,
+  trained on a class- and group-balanced sample of 53,017 weak-labeled train reports; C
+  picked on the last 3 train months against weak labels.
+- **DistilBERT** (`scripts/train_transformer.py`): `distilbert-base-uncased` fine-tuned on
+  the weak labels (11,685-report balanced sample, first 256 tokens, 2 epochs, best epoch on
+  the dev months), on CPU. The script is standalone, so it also runs on a free Kaggle or
+  Colab GPU with just `train_weak.parquet` and `gold_sample.csv` uploaded.
+
+Weak-label training data: `make train-data` writes `data/processed/train_weak.parquet`
+(303,971 train-split reports with a single weak label, identical narratives dropped).
+
+Results table v1 (300 gold reports; full per-class table in
+[`results/RESULTS.md`](results/RESULTS.md)):
+
+| Method | Macro-F1 (95% CI) | Accuracy | Macro-F1 re-weighted | Seconds / 1k reports (CPU) |
+|---|---|---|---|---|
+| Keyword rules | **0.72** (0.64–0.78) | 0.75 | 0.73 | 7 |
+| TF-IDF + logistic regression | 0.60 (0.54–0.66) | 0.65 | 0.58 | 0.2 |
+| Problem codes (no text) | 0.59 (0.52–0.64) | 0.63 | 0.58 | – |
+| DistilBERT | 0.58 (0.51–0.63) | 0.62 | 0.45 | 57 |
+
+All four cost $0. Per-class F1 ranges widely: `software_interface` is 0.24–0.63 and
+`other_unclear` 0.40–0.51 across methods, while `electrical_lead` and `patient_event`
+are 0.69–0.89 for all of them.
+
+**What the numbers say so far.**
+
+- **Models trained on weak labels land near the problem codes they learned from.** TF-IDF
+  and DistilBERT score about the same as simply reading the codes (their intervals all
+  overlap). Both reach 0.80–0.84 macro-F1 against weak labels on the dev months, so they
+  learn the codes well; the codes are what limits them. DistilBERT is weakest on the
+  insulin pumps (macro-F1 0.46), where the codes themselves agree least with the gold
+  labels (0.54). The models pick up the reporters' coding habits, noise included (for
+  example pacemaker reports of "battery voltage too low" coded as software problems). Better training labels, not a bigger model, is the lever here, which
+  is the case for the LLM methods in Phase 4.
+- **The keyword rules are the strongest baseline**, mainly because they follow the
+  guide's priority rule (a missing retainer ring is `physical_damage` even when the pump
+  then stopped delivering) and read the manufacturer's investigation text. Treat the
+  number with care: the gold labels kept the LLM pre-label for 98.7% of reports, and the
+  rules were also written with LLM help from the same guide, so they may share its reading
+  of the guide. The planned second annotator matters for this. Rare classes
+  have few gold reports (`alarm` has 3), so their F1 swings with one report, and the
+  intervals overlap a lot.
+- `other_unclear` and `software_interface` are the hardest classes for every method so far.
+
+Reproduce: `pip install -e ".[baselines]"`, `make data train-data`, then
+`make codes rules tfidf` (seconds to minutes on CPU) and `make transformer`
+(`pip install -e ".[transformer]"`, about 1.5 hours on 4 CPU cores), then `make results`.
 
 ## Repo layout
 
 ```
 src/maude_signal/   package code (openFDA client, scoping, Phase 1 pipeline, SQL views,
-                    labeling/: label scheme, weak labels, split, gold sample, agreement)
+                    labeling/: label scheme, weak labels, split, gold sample, agreement;
+                    eval/: gold-set scoring for every method; baselines/: Phase 3 methods)
+results/            per-method predictions and metrics, RESULTS.md table
 apps/               the local labeling app (Streamlit)
 labels/             labeling guide, code map, frozen split, gold sample, annotations
 scripts/            command-line entry points
@@ -223,8 +303,8 @@ the **scope-devices** workflow from the Actions tab.
 
 0. Setup and scoping (done)
 1. Data pipeline: openFDA → Parquet + DuckDB, de-duplication, data-quality checks (done)
-2. Label scheme and hand-labeled gold test set (this phase)
-3. Classical baselines (rules, TF-IDF + logistic regression, small transformer)
+2. Label scheme and hand-labeled gold test set (done)
+3. Classical baselines (rules, TF-IDF + logistic regression, small transformer) (this phase)
 4. LLM methods (zero-shot, few-shot, RAG) with cost and latency
 5. Similar-event search and trend dashboard
 6. Ship: Docker, CI regression test, free demo

@@ -7,11 +7,11 @@ two files uploaded:
     python scripts/train_transformer.py \\
         --train data/processed/train_weak.parquet \\
         --gold labels/gold_sample.csv \\
-        --out results/distilbert_predictions.csv
+        --out results/distilbert/model_output.csv
 
 then score it from the repo:
 
-    python -m maude_signal.eval score distilbert results/distilbert_predictions.csv
+    python -m maude_signal.eval score distilbert results/distilbert/model_output.csv
 
 Training data: a class- and group-balanced sample of the weak-label train part
 (`--per-class`), dev = the last train months (weak labels) for picking the best epoch.
@@ -63,7 +63,7 @@ def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     p.add_argument("--train", type=Path, default=Path("data/processed/train_weak.parquet"))
     p.add_argument("--gold", type=Path, default=Path("labels/gold_sample.csv"))
-    p.add_argument("--out", type=Path, default=Path("results/distilbert_predictions.csv"))
+    p.add_argument("--out", type=Path, default=Path("results/distilbert/model_output.csv"))
     p.add_argument("--model", default="distilbert-base-uncased")
     p.add_argument("--per-class", type=int, default=1500)
     p.add_argument("--dev-per-class", type=int, default=300)

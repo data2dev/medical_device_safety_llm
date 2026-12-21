@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -20,10 +21,24 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--description", default="")
     s.add_argument("--cost-usd", type=float, default=0.0)
     s.add_argument("--seconds", type=float, default=None)
+    s.add_argument("--trained-on", default="")
+    s.add_argument("--hardware", default="")
+    s.add_argument(
+        "--meta", type=Path, help="JSON of run details to keep (e.g. the transformer's run file)"
+    )
     s.add_argument("--results-dir", type=Path, default=RESULTS_DIR)
     a = p.parse_args(argv)
     if a.cmd == "score":
-        info = RunInfo(description=a.description, cost_usd=a.cost_usd, seconds=a.seconds)
+        extra = json.loads(a.meta.read_text()) if a.meta else {}
+        seconds = a.seconds if a.seconds is not None else extra.get("predict_seconds")
+        info = RunInfo(
+            description=a.description,
+            trained_on=a.trained_on,
+            cost_usd=a.cost_usd,
+            seconds=seconds,
+            hardware=a.hardware or extra.get("device", ""),
+            extra=extra,
+        )
         m = score_file(a.name, a.predictions, info, results_dir=a.results_dir)
         print(f"{a.name}: macro-F1 {m['macro_f1']:.3f}, accuracy {m['accuracy']:.3f}")
     table = results_table(a.results_dir)

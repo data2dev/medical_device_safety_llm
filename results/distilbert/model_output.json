@@ -1,0 +1,22 @@
+{
+ "model": "distilbert-base-uncased",
+ "device": "cpu",
+ "train_rows": 11685,
+ "max_len": 256,
+ "epochs": 2,
+ "lr": 5e-05,
+ "batch": 16,
+ "train_seconds": 5094.8445756539995,
+ "predict_seconds": 17.194371032000163,
+ "epochs_log": [
+  {
+   "epoch": 1,
+   "dev_macro_f1_vs_weak": 0.7692238311350047
+  },
+  {
+   "epoch": 2,
+   "dev_macro_f1_vs_weak": 0.7998315368523518
+  }
+ ],
+ "dev_macro_f1_vs_weak": 0.7998315368523518
+}

@@ -1,0 +1,158 @@
+{
+ "n": 300,
+ "macro_f1": 0.5768959341466394,
+ "macro_f1_ci95": [
+  0.5128619675162126,
+  0.6327093552684038
+ ],
+ "accuracy": 0.62,
+ "accuracy_primary_or_secondary": 0.6466666666666666,
+ "macro_f1_weighted": 0.4474375579814709,
+ "accuracy_weighted": 0.47746175436537536,
+ "invalid_share": 0.0,
+ "per_class": [
+  {
+   "class": "battery_power",
+   "precision": 0.6363636363636364,
+   "recall": 0.5714285714285714,
+   "f1": 0.6021505376344085,
+   "support": 49,
+   "predicted": 44
+  },
+  {
+   "class": "physical_damage",
+   "precision": 0.8846153846153846,
+   "recall": 0.4339622641509434,
+   "f1": 0.5822784810126581,
+   "support": 53,
+   "predicted": 26
+  },
+  {
+   "class": "therapy_delivery",
+   "precision": 0.5666666666666667,
+   "recall": 0.85,
+   "f1": 0.68,
+   "support": 20,
+   "predicted": 30
+  },
+  {
+   "class": "sensing_readings",
+   "precision": 0.4583333333333333,
+   "recall": 0.7857142857142857,
+   "f1": 0.5789473684210527,
+   "support": 14,
+   "predicted": 24
+  },
+  {
+   "class": "electrical_lead",
+   "precision": 0.717948717948718,
+   "recall": 0.9333333333333333,
+   "f1": 0.8115942028985509,
+   "support": 30,
+   "predicted": 39
+  },
+  {
+   "class": "wireless_comm",
+   "precision": 0.4230769230769231,
+   "recall": 0.9166666666666666,
+   "f1": 0.5789473684210527,
+   "support": 12,
+   "predicted": 26
+  },
+  {
+   "class": "software_interface",
+   "precision": 0.4,
+   "recall": 0.17391304347826086,
+   "f1": 0.24242424242424243,
+   "support": 23,
+   "predicted": 10
+  },
+  {
+   "class": "alarm",
+   "precision": 0.2727272727272727,
+   "recall": 1.0,
+   "f1": 0.42857142857142855,
+   "support": 3,
+   "predicted": 11
+  },
+  {
+   "class": "migration_position",
+   "precision": 0.7142857142857143,
+   "recall": 0.8333333333333334,
+   "f1": 0.7692307692307692,
+   "support": 24,
+   "predicted": 28
+  },
+  {
+   "class": "use_error",
+   "precision": 0.5454545454545454,
+   "recall": 0.46153846153846156,
+   "f1": 0.4999999999999999,
+   "support": 13,
+   "predicted": 11
+  },
+  {
+   "class": "patient_event",
+   "precision": 0.7368421052631579,
+   "recall": 0.7368421052631579,
+   "f1": 0.7368421052631579,
+   "support": 38,
+   "predicted": 38
+  },
+  {
+   "class": "other_unclear",
+   "precision": 0.5384615384615384,
+   "recall": 0.3333333333333333,
+   "f1": 0.41176470588235287,
+   "support": 21,
+   "predicted": 13
+  }
+ ],
+ "by_group": {
+  "abbott_scs": {
+   "n": 100,
+   "macro_f1": 0.6798683037392714,
+   "accuracy": 0.77
+  },
+  "bsc_pacemaker": {
+   "n": 100,
+   "macro_f1": 0.5473901824750466,
+   "accuracy": 0.63
+  },
+  "minimed600": {
+   "n": 100,
+   "macro_f1": 0.4609983374113809,
+   "accuracy": 0.46
+  }
+ },
+ "method": "distilbert",
+ "description": "DistilBERT (distilbert-base-uncased) fine-tuned on weak labels, first 256 tokens, 2 epochs, CPU",
+ "trained_on": "weak labels, train split, balanced sample (11,685 reports)",
+ "cost_usd": 0.0,
+ "seconds": 17.194371032000163,
+ "seconds_per_1000": 57.31457010666721,
+ "cost_per_1000_usd": 0.0,
+ "hardware": "cpu",
+ "scheme_version": "v1",
+ "scored_at": "2026-12-21T02:29:37+00:00",
+ "model": "distilbert-base-uncased",
+ "device": "cpu",
+ "train_rows": 11685,
+ "max_len": 256,
+ "epochs": 2,
+ "lr": 5e-05,
+ "batch": 16,
+ "train_seconds": 5094.8445756539995,
+ "predict_seconds": 17.194371032000163,
+ "epochs_log": [
+  {
+   "epoch": 1,
+   "dev_macro_f1_vs_weak": 0.7692238311350047
+  },
+  {
+   "epoch": 2,
+   "dev_macro_f1_vs_weak": 0.7998315368523518
+  }
+ ],
+ "dev_macro_f1_vs_weak": 0.7998315368523518
+}

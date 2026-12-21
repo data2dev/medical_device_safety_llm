@@ -2,7 +2,8 @@
 PY ?= python
 NB := notebooks/01_counts_per_month.ipynb
 
-.PHONY: data data-offline recheck notebook test lint split split-check gold-sample label gold agreement prelabel-agreement weak-coverage
+.PHONY: data data-offline recheck notebook test lint split split-check gold-sample label gold agreement prelabel-agreement weak-coverage \
+	train-data rules tfidf codes transformer results
 
 ## Download new or changed months from openFDA, clean, check, rebuild Parquet + DuckDB
 data:
@@ -62,3 +63,30 @@ agreement:
 prelabel-agreement:
 	$(PY) -m maude_signal.labeling.agreement labels/prelabels/claude_v1.csv \
 		labels/annotations/$(ANNOTATOR)_gold.csv --out labels/agreement_prelabel.md
+
+# ---- Phase 3: classical baselines (pip install -e ".[baselines]") ---------------------------
+
+## Weak-label training data from the train split: data/processed/train_weak.parquet
+train-data:
+	$(PY) -m maude_signal.baselines.train_data
+
+## Score each baseline on the gold set (results/<method>/)
+codes:
+	$(PY) -m maude_signal.baselines.codes
+rules:
+	$(PY) -m maude_signal.baselines.rules
+tfidf:
+	$(PY) -m maude_signal.baselines.tfidf
+
+## Fine-tune DistilBERT on the weak labels (CPU ~2 h; or run the script on Kaggle/Colab)
+transformer:
+	$(PY) scripts/train_transformer.py --per-class 1200 --dev-per-class 200 --epochs 2 \
+		--out results/distilbert/model_output.csv
+	$(PY) -m maude_signal.eval score distilbert results/distilbert/model_output.csv \
+		--meta results/distilbert/model_output.json \
+		--trained-on "weak labels, train split, balanced sample (11,685 reports)" \
+		--description "DistilBERT (distilbert-base-uncased) fine-tuned on weak labels, first 256 tokens, 2 epochs, CPU"
+
+## Rebuild results/RESULTS.md from every results/*/metrics.json
+results:
+	$(PY) -m maude_signal.eval table

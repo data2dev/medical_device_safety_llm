@@ -9,6 +9,8 @@ faults) get the first of those classes in scheme order; reports with no usable c
 
 from __future__ import annotations
 
+import sys
+
 import pandas as pd
 
 from ..labeling.sample import LABELS_DIR
@@ -29,3 +31,25 @@ class ProblemCodes:
             classes = [c for c in str(self.weak.get(key, "")).split("|") if c in CLASS_IDS]
             out.append(classes[0] if classes else "other_unclear")
         return out
+
+
+def main() -> int:
+    from ..eval import RunInfo, run
+
+    m = run(
+        ProblemCodes(),
+        info=RunInfo(
+            description=(
+                "Reporter-assigned FDA problem codes mapped to the 12 classes with the "
+                "weak-label rule (labels/problem_code_map.csv); ambiguous codes take the first "
+                "class in scheme order, no codes = other_unclear. No text model."
+            ),
+            trained_on="none (code map)",
+        ),
+    )
+    print(f"problem_codes: macro-F1 {m['macro_f1']:.3f}, accuracy {m['accuracy']:.3f}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
