@@ -4,7 +4,8 @@ NB := notebooks/01_counts_per_month.ipynb
 
 .PHONY: data data-offline recheck notebook test lint split split-check gold-sample label gold agreement prelabel-agreement weak-coverage \
 	train-data rules tfidf codes transformer results \
-	llm llm-offline llm-check llm-pending neighbours knn
+	llm llm-offline llm-check llm-pending neighbours knn \
+	search-index api search-app qa-check trend-sample trend-labels
 
 ## Download new or changed months from openFDA, clean, check, rebuild Parquet + DuckDB
 data:
@@ -117,3 +118,27 @@ neighbours:
 ## Retrieval-only baseline: majority weak label of the RAG neighbours
 knn:
 	$(PY) -m maude_signal.llm knn
+
+# ---- Phase 5: similar-event search, cited Q&A, trend labels (pip install -e ".[app]") -----
+
+## Embed every distinct narrative into data/search/ (needs `make data`; resumes)
+search-index:
+	$(PY) -m maude_signal.search.index
+
+## Backend on http://localhost:8000 (set GEMINI_API_KEY in .env for Q&A)
+api:
+	$(PY) -m uvicorn maude_signal.api:app --port 8000
+
+## Search app in the browser (needs `make api` running)
+search-app:
+	streamlit run apps/search_app.py --server.headless false
+
+## Re-check the Q&A question set from the committed cache (no API calls, no keys)
+qa-check:
+	$(PY) -m maude_signal.search.evaluate answer --offline
+
+## Draw the monthly sample for the trend view (once), then label it (resumes; free quota)
+trend-sample:
+	$(PY) -m maude_signal.trends.sample
+trend-labels:
+	$(PY) -m maude_signal.trends.label

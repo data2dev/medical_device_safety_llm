@@ -1,0 +1,55 @@
+# Phase 5 LLM calls on the Gemini free tier (repo secret GEMINI_API_KEY):
+# - qa:     answers the Q&A check questions (a few dozen requests, cached);
+# - labels: labels the next part of the trend sample, up to a daily cap.
+# Every response is cached and committed back to the branch, so a re-run only asks for what
+# is missing. The cap leaves some of the daily quota for the app and the Phase 4 runs.
+name: trend-labels
+
+on:
+  workflow_dispatch:
+    inputs:
+      max_requests:
+        description: "New labeling requests at most (10 reports each)"
+        default: "400"
+  push:
+    branches: ["claude/**"]
+    paths: ["llm_runs/trend/trigger"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: trend-labels-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PYTHONUNBUFFERED: "1"
+  GIT_NAME: Amit
+  GIT_EMAIL: 221250703+data2dev@users.noreply.github.com
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - name: Q&A check questions
+        run: python -m maude_signal.search.evaluate answer
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - name: Label the next part of the trend sample
+        if: always()
+        timeout-minutes: 150
+        run: python -m maude_signal.trends.label --max-requests "${MAX_REQUESTS:-400}"
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MAX_REQUESTS: ${{ inputs.max_requests }}
+      - name: Commit responses and labels
+        if: always()
+        run: scripts/commit_llm_results.sh "Phase 5"
