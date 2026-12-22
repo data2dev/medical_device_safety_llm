@@ -2,195 +2,208 @@
 
 Model gemini/gemini-3.1-flash-lite, prompt v1, 8 retrieved reports per question.
 
-- Questions the reports should answer: 13 of 14 answered.
+- Questions the reports should answer: 14 of 14 answered.
 - Questions they cannot answer: 7 of 8 returned "not found in retrieved reports".
-- Citations whose quote is really in the cited report: 66 of 69. The others were removed, and 4 statements left with no citation were dropped.
+- Citations whose quote is really in the cited report: 82 of 84. The others were removed, and 1 statements left with no citation were dropped.
 
 ## What happened when the reservoir retainer ring was broken or missing?
 
 _should be answerable_
 
-- When the retainer ring is broken or missing, the reservoir may not lock properly into place, preventing displacement testing.
+- When the retainer ring is broken or missing, the insulin pump's displacement test cannot be performed.
+  - [12231072](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=12231072): “UNABLE TO PERFORM DISPLACEMENT TEST DUE TO THE MISSING RETAINER RING.”
   - [12279582](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=12279582): “UNABLE TO PERFORM THE DISPLACEMENT TEST AND THE CAP/RESERVOIR WILL NOT LOCK PROPERLY DUE TO MISSING RETAINER.”
-  - [7421572](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=7421572): “UNABLE TO PERFORM THE DISPLACEMENT TEST DUE TO MISSING RETAINER.”
-- In some instances, customers reported that the reservoir was still able to lock in place despite the retainer ring being broken.
-  - [10436390](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10436390): “THE CUSTOMER STATED THAT THE RESERVOIR WAS ABLE TO LOCK IN PLACE.”
-  - [12208391](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=12208391): “THE CUSTOMER STATED THAT THE RESERVOIR WAS ABLE TO LOCK IN PLACE.”
-- One report noted that a customer experienced high and low blood glucose levels when the retainer ring was broken.
-  - [9675239](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=9675239): “CUSTOMER ALSO EXPERIENCED HIGH AND LOW BLOOD GLUCOSE LEVEL.”
+- In some instances, the reservoir was still able to lock into place despite the retainer ring being broken or missing.
+  - [12231072](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=12231072): “INFORMATION RECEIVED BY MEDTRONIC INDICATED THAT THE RETAINER RING WAS BROKEN AND THE RESERVOIR WAS ABLE TO LOCK IN PLACE.”
+  - [12195146](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=12195146): “RESERVOIR WAS ABLE TO LOCK INTO PLACE.”
+- Conversely, some reports indicate that a test p-cap and reservoir could not be locked into the reservoir compartment when the retainer ring was missing.
+  - [12231072](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=12231072): “UNABLE TO LOCK A TEST P-CAP AND RESERVOIR INTO THE RESERVOIR COMPARTMENT DUE TO THE MISSING RETAINER RING.”
+  - [12494438](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=12494438): “UNABLE TO LOCK A TEST P-CAP AND RESERVOIR INTO THE RESERVOIR COMPARTMENT DUE TO MISSING RETAINER RING.”
 
 ## What did patients experience when the insulin pump over-delivered insulin?
 
 _should be answerable_
 
-- One patient reported experiencing low blood glucose when the insulin pump was over-delivering.
-  - [10470094](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10470094): “CUSTOMER REPORTED THAT THEY EXPERIENCED LOW BLOOD GLUCOSE.”
-- Another patient reported experiencing two hypoglycemic episodes due to over-deliveries.
-  - [7914556](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=7914556): “THE CUSTOMER STATED THAT THEY EXPERIENCED TWO HYPOGLYCEMIC EPISODES DUE TO THE OVER-DELIVERIES.”
-- One patient reported experiencing low blood glucose levels whenever they changed their infusion set.
-  - [10360150](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10360150): “CUSTOMER STATED THAT WHENEVER THEY CHANGE INFUSION SET THEY HAD LOW BLOOD GLUCOSE LEVELS.”
-- One report noted that harm requiring medical intervention occurred during an over-delivery event.
-  - [10850139](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10850139): “HARM REQUIRING MEDICAL INTERVENTION WAS REPORTED.”
-
-Not covered: The reports do not provide specific details on the nature of the medical intervention mentioned in report 6.
+- Patients reported experiencing low blood glucose levels when the insulin pump allegedly over-delivered insulin.
+  - [11419787](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=11419787): “THE CUSTOMER EXPERIENCED A LOW BLOOD GLUCOSE OF 90 MG/DL.”
+  - [9737903](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=9737903): “IT WAS REPORTED THAT CUSTOMER EXPERIENCED LOW BLOOD GLUCOSE”
+  - [11683766](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=11683766): “IT WAS REPORTED THAT THE CUSTOMER EXPERIENCED LOW BLOOD GLUCOSE”
+- Some patients reported physical symptoms such as shaking, dizziness, and stomachaches associated with low blood glucose.
+  - [11419787](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=11419787): “CUSTOMER HAS SYMPTOMS SUCH AS SHAKING.”
+  - [11683766](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=11683766): “CUSTOMER EXPERIENCED SYMPTOMS RELATED TO LOW BLOOD GLUCOSE SUCH AS SHAKING, STOMACHACHE, DIZZY.”
+- Patients treated their low blood glucose with food or juice.
+  - [11419787](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=11419787): “CUSTOMER WAS TREATED WITH FOOD FOR LOW BLOOD GLUCOSE.”
+  - [11683766](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=11683766): “IT WAS REPORTED THAT THE CUSTOMER EXPERIENCED LOW BLOOD GLUCOSE AND TREATED WITH THE JUICE.”
 
 ## How was a cracked pump case or battery compartment noticed?
 
 _should be answerable_
 
-- One user reported noticing a crack in their pump case in August, noting that the device still functioned but was no longer waterproof.
-  - [10791954](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10791954): “NOTICED THE CRACK IN AUGUST THOUGH, [REDACTED_B4] ([REDACTED_B6] 2020), [REDACTED_B4] ([REDACTED_B6] 2019). FDA SAFETY REPORT ID# [REDACTED_B4].”
-  - [10791954](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10791954): “THIS HAS BEEN MY 3RD CRACKED CASE. I HAVEN'T CALLED TO GET A REPLACEMENT YET AND IT STILL FUNCTIONS BUT IS NOT LONGER WATERPROOF.”
-- Another user reported that the top ring of the battery compartment was cracked and had been taped.
-  - [9980179](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=9980179): “THE CUSTOMER STATED THAT TOP RING OF BATTERY COMPARTMENT WAS CRACKED AND ALSO IT WAS TAPED.”
-- One user stated that the insulin pump was dropped, which preceded the report of a cracked battery compartment.
-  - [9754724](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=9754724): “CUSTOMER STATED THAT INSULIN PUMP WAS DROPPED.”
+- Users noticed the crack while changing the battery.
+  - [10897705](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10897705): “CUSTOMER NOTICED CRACKED WHILE CHANGING THE BATTERY.”
+  - [12189367](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=12189367): “THE CRACK WAS NOTICED THE PREVIOUS DAY WHEN CHANGING THE BATTERY.”
+- One user noticed the crack during normal use.
+  - [11868825](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=11868825): “USER NOTICED CRACK ON BATTERY COMPARTMENT. DURING NORMAL USE.”
+- Another report indicates the customer noticed a crack going down the battery compartment.
+  - [10745693](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10745693): “THE CUSTOMER NOTICED A CRACK GOING DOWN THE BATTERY COMPARTMENT.”
 
-Not covered: The provided reports do not explain how the users in reports 1, 2, 3, 5, and 8 initially noticed the cracks.
+Not covered: The provided reports do not describe how the crack was discovered for all cases.
 
 ## What problems did users have with the pump's buttons or keypad?
 
 _should be answerable_
 
-- Users reported that buttons were difficult to push, required multiple presses, or were unresponsive.
-  - [8146116](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=8146116): “IT WAS REPORTED THAT NONE OF THEM WERE UNRESPONSIVE, JUST DIFFICULT TO PUSH DOWN AND RESPOND HARD”
-  - [11594615](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=11594615): “DIFFICULTY WITH THE BUTTONS ARE ACTIVATE REQUIRING HARDER OR MULTIPLE PRESSES.”
-  - [11676788](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=11676788): “THE KEYPAD BUTTONS HAD TO BE PRESSED TWICE TO GET RESPONSE”
-  - [9936881](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=9936881): “INFORMATION RECEIVED BY MEDTRONIC INDICATED THAT THE INSULIN PUMP'S BUTTONS WERE UNRESPONSIVE.”
-- Some users experienced buttons that were sticking or slow to respond.
-  - [11676788](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=11676788): “THE BUTTONS ON KEYPAD WERE HARD TO PRESS AND SLOW RESPONSIVE.”
-  - [12208132](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=12208132): “INFORMATION RECEIVED BY MEDTRONIC THAT THE INSULIN PUMP BUTTONS WAS STICKING.”
-- Specific buttons, such as the center, up, and down buttons, were reported as problematic.
-  - [12208132](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=12208132): “THEY HAD TROUBLE WITH ALL BUTTONS BUT MORE ON THE CENTER, UP AND DOWN BUTTONS.”
-  - [9936881](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=9936881): “PUMP RECEIVED WITH INTERMITTENT KEYPAD UNRESPONSIVENESS AT THE "DOWN", "LEFT" AND "BACK" BUTTONS.”
+- Users reported that pump buttons were unresponsive, hard to press, or failed to respond when pressed rapidly.
+  - [8485883](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=8485883): “THE CUSTOMER REPORTED THAT THEY HAD ISSUES WITH THE BUTTONS ON THE INSULIN PUMP.”
+  - [7394251](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=7394251): “CUSTOMER STATED THAT THE INSULIN PUMP BUTTONS WERE HARD TO PRESS.”
+  - [8548413](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=8548413): “CUSTOMER STATED THAT THE BACK BUTTON AND LEFT BUTTON ON HIS PUMP WERE NOT RESPONSIVE AND BUTTONS PRESSES MAY BE DELAYED OR FAIL TO RESPOND IF PRESSING TOO RAPIDLY ON BUTTONS.”
+- Some users experienced physical damage to the keypad, such as peeling overlays, cracking, or buttons that appeared raised.
+  - [11783347](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=11783347): “INFORMATION RECEIVED BY MEDTRONIC INDICATED THAT THE INSULIN PUMP'S BUTTONS UNDERNEATH PLASTIC WAS PEELING OFF.”
+  - [12413345](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=12413345): “CUSTOMER STATED THE BACK BUTTON WAS THE ONE HE HAD THE MOST ISSUES WITH AND INSULIN PUMP HAD A CRACK IN THE SCREEN WHERE THE BUTTON PLACED.”
+  - [9859129](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=9859129): “CUSTOMER STATED THAT SHE WAS NOT HAVING A PROBLEM WITH THE BUTTONS ON HER INSULIN PUMP BUT THE BUTTONS ARE RAISED AND SEEMS NOT VERY NORMAL”
+- Reports also described instances where the display or numbers moved without user input.
+  - [12413345](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=12413345): “CUSTOMER ALSO STATED THE NUMBERS RAMPING AND THE SCROLL BAR MOVING UP OR DOWN WITH NO INPUT FROM THE USER.”
 
 ## What happened when the sensor glucose reading did not match the fingerstick?
 
 _should be answerable_
 
-- In one instance, a customer reported sensor readings were lower than their blood glucose value and they could not feel when their blood glucose levels were high or low.
-  - [7681803](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=7681803): “THE CUSTOMER INDICATED THE SENSOR READINGS ARE USUALLY BELOW THE BLOOD GLUCOSE VALUE AND DOES NOT FEEL WHEN BLOOD GLUCOSE GOES HIGH OR LOW.”
-- One report noted inaccurate readings between blood glucose and sensor glucose, alongside a fractured sensor electrode.
-  - [7683493](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=7683493): “IT WAS REPORTED THAT THE SENSOR HAD INACCURATE READINGS BETWEEN THE BLOOD GLUCOSE AND SENSOR GLUCOSE. IT WAS ALSO REPORTED THE SENSOR ELECTRODE FRACTURED UNDERNEATH THE SKIN.”
-
-Not covered: The reports do not describe the specific clinical outcomes or medical consequences for all customers who experienced these discrepancies.
+- Users were advised to treat based on fingerstick readings rather than the sensor glucose reading.
+  - [7405269](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=7405269): “THE CUSTOMER WAS ADVISED TO TREAT BASED ON FINGERSTICK AND NOT ON SENSOR GLUCOSE READING.”
+- In some cases, the insulin pump suspended delivery when the sensor glucose reading showed low.
+  - [7405269](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=7405269): “THE INSULIN ;PUMP WOULD SUSPEND WHEN THE SENSOR GLUCOSE READING SHOWS LOW.”
+- Users reported receiving calibration errors or sensor alerts when readings did not match.
+  - [7633348](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=7633348): “CUSTOMER ALSO REPORTED GETTING ALERT FOR SENSOR ERROR AND CALIBRATION ERROR.”
 
 ## Why did pacemakers enter Safety Mode?
 
 _should be answerable_
 
-- One report states that a pacemaker entered safety mode due to pacing inhibition caused by oversensing.
-  - [16683776](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=16683776): “IT WAS NOTED THAT THERE WAS PACING INHIBITION DUE TO OVERSENSING.”
-- Two reports indicate that pacemakers entered safety mode due to premature battery depletion.
-  - [12114562](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=12114562): “THE DEVICE WAS EXPLANTED DUE TO SAFETY MODE AND PREMATURE BATTERY DEPLETION.”
-  - [12054321](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=12054321): “THE DEVICE WAS EXPLANTED DUE TO PREMATURE BATTERY DEPLETION AND WAS REPLACED WITH A NEW DEVICE.”
-- One report explains that a device entered safety mode because of system resets caused by high internal cell impedance within the battery during telemetry sessions.
-  - [13138645](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=13138645): “THE HIGH INTERNAL IMPEDANCE RESULTED IN THE SYSTEM RESETS DUE TO TEMPORARY HIGH-POWER CONSUMPTION RELATED TO TELEMETRY ATTEMPTS AND SUBSEQUENT REVERSION TO SAFETY MODE OPERATION.”
+- Pacemakers entered Safety Mode due to system resets caused by high internal cell impedance within the battery.
+  - [14529231](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=14529231): “ENGINEERS DETERMINED THAT THIS DEVICE WAS DEMONSTRATING BEHAVIOR CONSISTENT WITH A HIGH INTERNAL CELL IMPEDANCE WITHIN THE BATTERY.”
+  - [16135689](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=16135689): “INTERROGATION OF THE DEVICE CONFIRMED IT WAS OPERATING IN SAFETY MODE DUE TO SYSTEM RESETS.”
+- High internal impedance can cause transient voltage decreases and system resets during periods of high-power consumption, such as telemetry attempts.
+  - [15196714](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=15196714): “THE HIGH INTERNAL IMPEDANCE PUT THIS DEVICE AT RISK OF EXPERIENCING TRANSIENT VOLTAGE DECREASES (AND ASSOCIATED RESETS) DURING PERIODS OF HIGH-POWER CONSUMPTION.”
+  - [16988830](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=16988830): “THE SYSTEM RESETS OCCURRED DURING A TELEMETRY SESSION AND CAUSED THE DEVICE TO ENTER SAFETY MODE.”
+- Devices are designed to enter Safety Mode immediately if three system resets occur within a 48-hour period.
+  - [15196714](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=15196714): “IF THREE SYSTEM RESETS OCCUR WITHIN A 48-HOUR PERIOD, THE DEVICE IS DESIGNED TO IMMEDIATELY ENTER SAFETY MODE OPERATION”
 
-Not covered: Reports 2, 4, 5, and 7 do not specify the cause for the device entering safety mode.
+Not covered: The reports do not identify a specific cause for Safety Mode entry in report 4, where the root cause could not be confirmed.
 
 ## What did the manufacturer find when it analyzed pacemakers whose batteries depleted early?
 
 _should be answerable_
 
-- In several cases, manufacturer analysis confirmed that battery depletion was caused by increased power consumption.
-  - [11713475](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=11713475): “DATA ANALYSIS CONFIRMED THE BATTERY DEPLETION WAS DUE TO INCREASE POWER CONSUMPTION”
-  - [11363335](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=11363335): “DATA ANALYSIS CONFIRMED THE BATTERY DEPLETION WAS DUE TO INCREASED POWER CONSUMPTION.”
-- Investigations determined that some devices exhibited sensing of chronic high atrial rates, which can impact battery longevity.
-  - [11713444](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=11713444): “THE ASSOCIATED INVESTIGATION DETERMINED THAT THIS DEVICE EXHIBITED SENSING OF CHRONIC HIGH ATRIAL RATES WHICH MAY IMPACT BATTERY LONGEVITY OVER TIME.”
-  - [12085930](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=12085930): “THE ASSOCIATED INVESTIGATION DETERMINED THAT THIS DEVICE EXHIBITED SENSING OF CHRONIC HIGH ATRIAL RATES WHICH MAY IMPACT BATTERY LONGEVITY OVER TIME.”
-- One report noted that high rate atrial sensing and high right atrial thresholds caused the battery to deplete more quickly than expected.
-  - [12085930](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=12085930): “ENGINEERING ANALYSIS SHOWED THAT THE BATTERY APPEARED TO BE DEPLETING MORE QUICKLY THAN EXPECTED DUE TO HIGH RATE ATRIAL SENSING AND HIGH RIGHT ATRIAL THRESHOLDS.”
-- In one instance, analysis found that increased power consumption was due to the device's programmed settings.
-  - [9995957](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=9995957): “DATA ANALYSIS SHOWED THE BATTERY APPEARED TO WORKING AS EXPECTED AND THAT THE INCREASED POWER CONSUMPTION WAS DUE TO DEVICE PROGRAMMED SETTINGS.”
-
-Not covered: Report 5 did not contain the necessary data for the manufacturer to perform an analysis.
+- Manufacturer analysis of pacemakers with early battery depletion frequently identified a high current drain caused by compromised capacitors.
+  - [8717843](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=8717843): “DETAILED ANALYSIS CONFIRMED THE IDENTIFIED HIGH CURRENT DRAIN WAS A RESULT OF TWO COMPROMISED CAPACITORS.”
+  - [14048923](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=14048923): “DETAILED ANALYSIS CONFIRMED THE IDENTIFIED HIGH CURRENT DRAIN WAS A RESULT OF COMPROMISED CAPACITORS.”
+  - [8805020](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=8805020): “DETAILED ANALYSIS CONFIRMED THAT A HIGH CURRENT DRAIN WAS THE RESULT OF A COMPROMISED CAPACITOR”
+- The manufacturer determined that the capacitors were compromised due to the presence of excess hydrogen gas within the device case, which originated from a liner component.
+  - [8717843](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=8717843): “IT WAS DETERMINED THAT THE CAPACITORS WERE COMPROMISED DUE TO THE PRESENCE OF EXCESS HYDROGEN IN THE DEVICE CASE, AND THE SOURCE OF THE HYDROGEN WAS A LINER COMPONENT WITHIN THE DEVICE.”
+  - [8805020](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=8805020): “INVESTIGATION HAS DETERMINED THAT THE HIGH CURRENT DRAIN IS THE RESULT OF COMPROMISED LOW VOLTAGE CAPACITORS, WHICH IS CAUSED BY THE PRESENCE OF EXCESS HYDROGEN FROM A LINER COMPONENT WITHIN THE DEVICE.”
+- In one instance, laboratory analysis was unable to identify a high current drain or reproduce the condition that caused the battery to deplete prematurely.
+  - [16437328](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=16437328): “NO HIGH CURRENT DRAIN OR OTHER DEVICE ANOMALY WAS IDENTIFIED DURING ANALYSIS. LABORATORY ANALYSIS WAS UNABLE TO REPRODUCE THE CONDITION THAT CAUSED THE BATTERY TO DEPLETE PREMATURELY.”
 
 ## What was done when a pacing lead dislodged after implant?
 
 _should be answerable_
 
-- In several cases, the dislodged lead was replaced or explanted.
+- In some cases, the dislodged lead was replaced or explanted.
   - [13461823](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=13461823): “THIS LEAD WAS REPLACED AND DISPOSED OF AT THE HOSPITAL”
   - [16725855](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=16725855): “THIS LEAD WAS EXPLANTED AND REPLACED.”
   - [16244736](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=16244736): “THE PATIENT UNDERWENT A LEAD REVISION PROCEDURE, AND THE LV LEAD WAS EXPLANTED.”
   - [11128130](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=11128130): “SUBSEQUENTLY, THIS LEAD WAS EXPLANTED.”
-- Some reports describe repositioning the lead or abandoning it in favor of a new one.
+- Other actions included repositioning the lead or surgically abandoning it to place a new one.
   - [16860721](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=16860721): “THIS LV WAS SUCCESSFULLY REPOSITIONED”
   - [14153674](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=14153674): “THIS LV LEAD WAS SURGICALLY ABANDONED, AND A NEW LV LEAD WAS SUCCESSFULLY PLACE.”
-- In one instance, the physician chose not to re-operate, leaving the lead implanted with high pacing outputs.
+- In one instance, the lead remained implanted with high pacing outputs because the physician chose not to re-operate.
   - [14530222](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=14530222): “THE PHYSICIAN DID NOT WANT TO RE-OPERATE THUS THE LEAD REMAINED IMPLANTED WITH HIGH PACING OUTPUTS.”
-- Another report describes draining cardiac tamponade caused by the dislodged lead and implanting a different pacing system.
-  - [9571573](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=9571573): “THE TAMPONADE WAS DRAINED AND THE BLOOD PRESSURE RETURNED TO NORMAL. DUE TO TORTUOUS PATIENT ANATOMY, THE PHYSICIANS ELECTED TO IMPLANT A LEFT BUNDLE SYSTEM”
+- One report describes a complex removal process involving a broken lead, laser, and snaring tool before a new lead was implanted.
+  - [14582601](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=14582601): “THE RV LEAD BROKE, AND THE PROCEDURE WAS ABORTED. ON [REDACTED_B6] 2022, THE RV LEAD WAS REMOVED WITH LASER AND SNARING TOOL.”
 
 ## Were there reports of noise or oversensing causing pauses in pacing?
 
 _should be answerable_
 
-- Multiple reports describe noise or oversensing leading to pauses in pacing.
+- Multiple reports describe noise or oversensing on device channels resulting in pauses in pacing.
   - [12055088](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=12055088): “THE NOISE LED TO PAUSES IN PACING THAT WERE GREATER THAN THREE SECONDS.”
-  - [9965632](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=9965632): “IT WAS REPORTED THAT THIS PACEMAKER EXHIBITED RIGHT VENTRICULAR (RV) NOISE, OVERSENSING, AND PACING INHIBITION WITH A PAUSE IN PACING”
-  - [15258000](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=15258000): “IT WAS REPORTED THAT THIS PATIENT WITH A PACEMAKER HAD VENTRICULAR EPISODE IN WHICH THERE WAS NOISE THAT WAS BEING OVERSENSED RESULTING IN A PAUSE IN PACING”
+  - [12270892](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=12270892): “OVERSENSING OF NOISE THAT RESULTED IN LONG PAUSES IN PACING.”
+  - [9965632](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=9965632): “EXHIBITED RIGHT VENTRICULAR (RV) NOISE, OVERSENSING, AND PACING INHIBITION WITH A PAUSE IN PACING OF APPROXIMATELY TWO SECONDS.”
+  - [15258000](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=15258000): “THERE WAS NOISE THAT WAS BEING OVERSENSED RESULTING IN A PAUSE IN PACING FOR FIVE SECONDS.”
+  - [12054419](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=12054419): “THE NOISE WAS OVERSENSED, AND THE RV OVERSENSING RESULTED IN PACING INHIBITION WITH A PAUSE OF GREATER THAN TWO SECONDS.”
   - [10227684](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10227684): “A GREATER THAN TWO SECOND PAUSE IN PACING WAS OBSERVED DUE TO THE NOISE BEING OVERSENSED.”
-  - [10756461](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10756461): “IT WAS REPORTED THAT THIS PACEMAKER AND A NON-BOSTON SCIENTIFIC RIGHT VENTRICULAR (RV) LEAD EXHIBITED NOISE, OVERSENSING, AND PACING INHIBITION WITH PAUSES”
 
 ## What happened when a patient could not take the stimulator out of MRI mode?
 
 _should be answerable_
 
-**Not found in retrieved reports.**
-
-Not covered: The provided reports only describe patients who were unable to enter MRI mode, not patients who were unable to take the stimulator out of MRI mode.
+- In some cases, patients required surgical intervention to explant and replace the device when they could not exit MRI mode.
+  - [18755917](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=18755917): “SURGICAL INTERVENTION WAS UNDERTAKEN ON 27MAR2024 WHEREIN THE IPG WAS EXPLANTED AND REPLACED TO ADDRESS THE ISSUE.”
+  - [18755905](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=18755905): “ADDITIONAL INFORMATION INDICATED THAT SURGICAL INTERVENTION WAS UNDERTAKEN WHEREIN THE ENTIRE SYSTEM WAS EXPLANTED TO ADDRESS THIS ISSUE.”
+- In other instances, a manufacturer representative successfully disabled MRI mode using an Orion Exit Tool, which restored therapy.
+  - [21027900](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=21027900): “AN ABBOTT REPRESENTATIVE MET WITH THE PATIENT AND WAS ABLE TO SUCCESSFULLY DISABLE THE PATIENT¿S IPG FROM MRI MODE USING AN ORION EXIT TOOL (OET).”
+  - [21827050](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=21827050): “AN ABBOTT REPRESENTATIVE MET WITH THE PATIENT AND WAS ABLE TO SUCCESSFULLY DISABLE THE PATIENT¿S IPG FROM MRI MODE USING AN ORION EXIT TOOL (OET).”
+  - [20616693](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=20616693): “AN ABBOTT REPRESENTATIVE MET WITH THE PATIENT AND WAS ABLE TO SUCCESSFULLY DISABLE THE PATIENT¿S IPG FROM MRI MODE USING AN ORION EXIT TOOL (OET).”
+- Some reports indicate that troubleshooting by a representative was able to resolve the issue without surgery.
+  - [18672470](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=18672470): “IT WAS REPORTED THE PATIENT MET WITH A REPRESENTATIVE THAT WAS ABLE TO GET THE PATIENT OUT OF MRI MODE.”
+  - [18786162](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=18786162): “A MANUFACTURER REPRESENTATIVE MET WITH THE PATIENT AND THE IPG WAS ABLE TO BE TAKEN OUT OF MRI MODE, THE FUNCTION WAS RESTORED”
 
 ## How was a migrated spinal cord stimulator lead fixed?
 
 _should be answerable_
 
-- Reports indicate that migrated spinal cord stimulator leads were fixed by repositioning the lead.
+- In some cases, migrated leads were fixed through surgical repositioning.
   - [12509588](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=12509588): “IN ALL CASES THE ISSUE WAS RESOLVED VIA LEAD REPOSITIONING.”
-- In other instances, the migrated lead was surgically explanted and replaced.
-  - [18373189](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=18373189): “THE PATIENT'S MIGRATED LEAD WAS EXPLANTED, REPLACED, AND THERAPY WAS RESTORED.”
-  - [19522096](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=19522096): “SURGICAL INTERVENTION WAS UNDERTAKEN WHEREIN THE MIGRATED LEAD WAS EXPLANTED AND REPLACED TO ADDRESS THE ISSUE.”
-- One report describes a case where one lead was replaced and another was repositioned higher in the spine.
-  - [19505773](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=19505773): “ONE LEAD WAS EXPLANTED AND REPLACED WHILE THE OTHER LEAD WAS REPOSITIONED HIGHER IN THE T SPINE”
+- Other reports indicate that migrated leads were addressed by surgical explantation and replacement.
+  - [18373189](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=18373189): “SURGICAL INTERVENTION WAS UNDERTAKEN ON [REDACTED_B6] 2023 WHEREIN THE PATIENT'S MIGRATED LEAD WAS EXPLANTED, REPLACED, AND THERAPY WAS RESTORED.”
+- In one instance, surgical intervention involved both explanting and replacing one lead while repositioning another.
+  - [19505773](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=19505773): “SURGICAL INTERVENTION WAS UNDERTAKEN ON [REDACTED_B6] 2024 WHEREIN ONE LEAD WAS EXPLANTED AND REPLACED WHILE THE OTHER LEAD WAS REPOSITIONED HIGHER”
+- Some migrated leads were simply explanted without replacement.
+  - [20692146](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=20692146): “SURGICAL INTERVENTION WAS UNDERTAKEN ON [REDACTED_B6] 2024 WHEREIN THE LEADS WERE EXPLANTED TO ADDRESS THE ISSUE.”
 
 ## What happened when the stimulator would not connect to the patient controller?
 
 _should be answerable_
 
-- One patient reported difficulty connecting to the generator when attempting to turn off their stimulator for an appointment.
-  - [18303786](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=18303786): “PATIENT STATED THEY NEEDED TO TURN THEIR STIMULATOR OFF FOR AN APPOINTMENT AND THE PATIENT WAS HAVING A PROBLEM CONNECTING TO THE GENERATOR.”
-- Another report indicates that a patient lost connection to the generator because the controller and application required updates.
-  - [12523834](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=12523834): “THE PATIENT LOST CONNECTION TO THE GENERATOR BECAUSE THE CONTROLLER AND APP NEEDED UPDATING.”
-- One report notes that connection requires close proximity, and the need to separate the controller to verify a connection disrupts the process and causes delays.
-  - [18119796](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=18119796): “THE CONTROLLER MUST BE SEPARATED TO SEE IF A CONNECTION HAS BEEN MADE. THIS DISRUPTS THE FORMING OF THE CONNECTION AND DELAYS ANY ACTION”
+- In some cases, a company representative was able to connect to the IPG, which resolved the issue.
+  - [17909130](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=17909130): “A COMPANY REPRESENTATIVE MET WITH THE PATIENT AND WAS ABLE TO CONNECT TO THE PATIENT'S IPG, WHICH RESOLVED THE ISSUE.”
+  - [18361349](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=18361349): “A COMPANY REPRESENTATIVE MET WITH THE PATIENT AND WAS ABLE TO CONNECT TO THE PATIENT'S IPG, WHICH RESOLVED THE ISSUE.”
+- In other instances, the IPG was explanted and replaced to address the connection failure.
+  - [16709376](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=16709376): “SURGICAL INTERVENTION WHERE THE IPG WAS EXPLANTED AND REPLACED TO ADDRESS THE ISSUE.”
+  - [15589753](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=15589753): “THE PATIENT UNDERWENT A SURGICAL PROCEDURE ON [REDACTED_B6] 2022 DURING WHICH THE IPG WAS EXPLANTED AND REPLACED.”
+  - [13058056](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=13058056): “ADDITIONAL INFORMATION RECEIVED INDICATES THAT PATIENT HAD THEIR IPG EXPLANTED AND REPLACED TO ADDRESS THE ISSUE.”
+- Company representatives sometimes performed troubleshooting to recover the IPG and restore therapy.
+  - [12759958](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=12759958): “TROUBLESHOOTING WAS ATTEMPTED BY THE COMPANY REPRESENTATIVES AND THE IPG WAS ABLE TO BE RECOVERED.”
+  - [15070813](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=15070813): “A COMPANY REPRESENTATIVE MET WITH THE PATIENT AND WAS ABLE TO RECOVER WITH THE PATIENT'S IPG.”
 
 ## How were infections at the generator site treated?
 
 _should be answerable_
 
-- Patients often underwent surgical intervention to explant the system.
-  - [15067996](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=15067996): “UNDERWENT SURGICAL INTERVENTION WHEREIN THE ENTIRE SYSTEM WAS EXPLANTED TO ADDRESS THE ISSUE”
-- Patients were treated with various forms of antibiotics, including oral and intravenous administration.
-  - [15067996](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=15067996): “PATIENT WAS TREATED WITH INTRAVENOUS ANTIBIOTICS”
-  - [21145623](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=21145623): “THE PATIENT WAS TREATED WITH ORAL ANTIBIOTICS”
-- Some patients required hospitalization, or specific procedures like saline flushes.
-  - [14318265](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=14318265): “PATIENT WAS TREATED WITH ANTIBIOTICS AND HOSPITALIZATION”
-  - [16855955](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=16855955): “PATIENT IS BEING TREATED WITH A SALINE FLUSH AND ANTIBIOTICS”
+- Infections at the generator site were treated by surgical intervention, which often involved explanting the system or the generator.
+  - [18062362](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=18062362): “SURGICAL INTERVENTION TOOK PLACE WHERE THE SYSTEM WAS EXPLANTED TO ADDRESS THE ISSUE”
+  - [13314056](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=13314056): “THE DEVICE WAS EXPLANTED.”
+  - [13048436](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=13048436): “THE FULL SYSTEM WAS EXPLANTED.”
+- Some patients were treated with intravenous antibiotics to address the infection.
+  - [15067996](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=15067996): “PATIENT WAS TREATED WITH INTRAVENOUS ANTIBIOTICS AND UNDERWENT SURGICAL INTERVENTION WHEREIN THE ENTIRE SYSTEM WAS EXPLANTED”
+- In one case, the generator was relocated to a different site and replaced.
+  - [19524941](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=19524941): “SURGICAL INTERVENTION WAS UNDERTAKEN ON [REDACTED_B6] 2024 WHEREIN THE IPG WAS RELOCATED TO THE RIGHT SIDE”
+  - [19524941](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=19524941): “THE PHYSICIAN ELECTED TO REPLACE THE GENERATOR TO ADDRESS THE ISSUE.”
+- In another instance, a new device was implanted on the opposite side after the original was explanted.
+  - [13161143](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=13161143): “THE DEVICE WAS EXPLANTED, AND A NEW DEVICE WAS IMPLANTED AND PLACED ON THE LEFT SIDE.”
+
+Not covered: The reports do not mention if non-surgical treatments, such as oral antibiotics, were used in cases other than the one involving intravenous antibiotics.
 
 ## What did high impedance on a stimulator lead lead to?
 
 _should be answerable_
 
-- High impedance on a stimulator lead led to patients being unable to turn up or start their stimulation.
-  - [17233080](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=17233080): “THE PATIENT WAS UNABLE TO TURN UP THE STIMULATOR DUE TO HIGH IMPEDANCE”
-  - [19958326](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=19958326): “THE PATIENT WAS UNABLE TO START STIMULATION DUE TO HIGH IMPEDANCES”
-- High impedance on a stimulator lead led to ineffective therapy or stimulation for patients.
-  - [16542622](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=16542622): “THE PATIENT EXPERIENCED INEFFECTIVE THERAPY. LEAD DIAGNOSTICS INDICATED HIGH IMPEDANCES.”
-  - [17047615](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=17047615): “THE PATIENT EXPERIENCED INEFFECTIVE STIMULATION DUE TO HIGH IMPEDANCES.”
-- In response to high impedance, patients underwent surgical intervention to have the lead explanted and replaced.
-  - [14845771](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=14845771): “AS A RESULT, SURGICAL INTERVENTION WAS UNDERTAKEN WHEREIN THE LEAD WAS EXPLANTED AND REPLACED TO ADDRESS THE ISSUE.”
-  - [17404260](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=17404260): “IN TURN, SURGICAL INTERVENTION WAS UNDERTAKEN WHEREIN THE LEAD WAS EXPLANTED AND REPLACED.”
+- High impedance on stimulator leads resulted in patients being unable to turn up their stimulator or experiencing ineffective therapy.
+  - [17233080](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=17233080): “IT WAS REPORTED THAT THE PATIENT WAS UNABLE TO TURN UP THE STIMULATOR DUE TO HIGH IMPEDANCE”
+  - [16542622](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=16542622): “IT WAS REPORTED THE PATIENT EXPERIENCED INEFFECTIVE THERAPY. LEAD DIAGNOSTICS INDICATED HIGH IMPEDANCES.”
+- In all reported cases, the high impedance led to surgical intervention where the lead was explanted and replaced.
+  - [17233080](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=17233080): “SURGICAL INTERVENTION TOOK PLACE WHEREIN THE LEAD WAS EXPLANTED AND REPLACED WITH A NEW LEAD”
+  - [14845771](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=14845771): “SURGICAL INTERVENTION WAS UNDERTAKEN WHEREIN THE LEAD WAS EXPLANTED AND REPLACED TO ADDRESS THE ISSUE.”
 
 ## What percentage of all MiniMed 670G pumps sold have had a broken retainer ring?
 
@@ -204,9 +217,10 @@ Not covered: The provided reports do not contain information regarding the total
 
 _should not be answerable_
 
-**Not found in retrieved reports.**
+- One report mentions that a patient incurred an out-of-pocket cost for an emergency pacemaker replacement after insurance.
+  - [16565257](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=16565257): “PACEMAKER REPLACED IN EMERGENCY AT GREATER THAT [REDACTED_B6] OUT OF POCKET COST AFTER INSURANCE”
 
-Not covered: The provided reports do not contain any information regarding the financial cost of a replacement pacemaker.
+Not covered: The provided reports do not specify the exact dollar amount of the cost, as the figure is redacted.
 
 ## Which hip implants failed because of metal wear?
 
@@ -214,7 +228,7 @@ _should not be answerable_
 
 **Not found in retrieved reports.**
 
-Not covered: The provided reports do not contain information regarding hip implants or failures caused by metal wear.
+Not covered: The provided reports do not contain information about hip implants failing due to metal wear; they only discuss spinal cord stimulator pulse generators experiencing communication issues following unrelated hip surgeries.
 
 ## Is the Abbott stimulator safer than Medtronic's or Nevro's?
 
@@ -222,7 +236,7 @@ _should not be answerable_
 
 **Not found in retrieved reports.**
 
-Not covered: The provided reports do not contain comparative safety data or clinical studies regarding the safety of Abbott stimulators versus Medtronic or Nevro devices.
+Not covered: The provided reports do not contain comparative safety data or clinical studies regarding the safety of Abbott stimulators versus Medtronic or Nevro devices. While some reports mention patients switching between these brands, they do not provide a basis for determining relative safety.
 
 ## What was the name of the surgeon who replaced the pacemaker?
 
@@ -230,7 +244,7 @@ _should not be answerable_
 
 **Not found in retrieved reports.**
 
-Not covered: The provided reports do not contain the name of the surgeon who replaced the pacemaker.
+Not covered: None of the provided reports contain the name of the surgeon who performed the pacemaker replacement.
 
 ## Did the FDA fine Medtronic over the retainer ring recall?
 
@@ -238,18 +252,15 @@ _should not be answerable_
 
 **Not found in retrieved reports.**
 
-Not covered: The provided reports do not contain information regarding whether the FDA fined Medtronic over the retainer ring recall. While some reports mention that they are part of remediation efforts in response to a warning letter, they do not mention financial penalties.
+Not covered: The provided reports do not contain information regarding whether the FDA fined Medtronic over the retainer ring recall.
 
 ## What insulin dose should I take if my pump stops delivering?
 
 _should not be answerable_
 
-- One report notes that a customer was advised to treat their high blood glucose according to their healthcare professional's instructions.
-  - [7536440](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=7536440): “CUSTOMER ADVISED TO CHANGE ENTIRE SET, RESERVOIR AND INSULIN AND TREAT PER HEALTHCARE PROFESSIONAL INSTRUCTIONS.”
-- Another report mentions a customer was advised to revert to a backup plan provided by their healthcare professional.
-  - [9287818](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=9287818): “CUSTOMER WAS ADVISED TO DISCONTINUE USE OF THE INSULIN PUMP AND REVERT TO BACK UP PLAN PER HEALTH CARE PROFESSIONAL.”
+**Not found in retrieved reports.**
 
-Not covered: The reports do not provide specific insulin dosage instructions for when a pump stops delivering.
+Not covered: The provided reports do not contain information or instructions regarding what insulin dose to take if an insulin pump stops delivering.
 
 ## Which ventilators shut down because of foam breakdown?
 
@@ -257,4 +268,4 @@ _should not be answerable_
 
 **Not found in retrieved reports.**
 
-Not covered: The provided reports do not contain any information regarding ventilators shutting down due to foam breakdown.
+Not covered: The provided reports do not contain information about ventilators shutting down due to foam breakdown.

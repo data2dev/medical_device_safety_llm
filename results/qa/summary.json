@@ -2,11 +2,11 @@
  "prompt_version": "v1",
  "model": "gemini/gemini-3.1-flash-lite",
  "answerable_questions": 14,
- "answered": 13,
+ "answered": 14,
  "unanswerable_questions": 8,
  "refused": 7,
- "citations": 69,
- "citations_with_verified_quote": 66,
- "statements_dropped": 4,
+ "citations": 84,
+ "citations_with_verified_quote": 82,
+ "statements_dropped": 1,
  "unreadable_outputs": 0
 }
