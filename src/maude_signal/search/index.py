@@ -85,12 +85,14 @@ def load_encoder():
 
 def fast_cpu():
     """bfloat16 where the CPU has AMX (2.5x faster, vectors equal to 4 decimals)."""
-    import torch
-
     flags = Path("/proc/cpuinfo")
-    if flags.exists() and "amx_bf16" in flags.read_text():
-        return torch.autocast("cpu", dtype=torch.bfloat16)
-    return contextlib.nullcontext()
+    if not flags.exists() or "amx_bf16" not in flags.read_text():
+        return contextlib.nullcontext()
+    try:
+        import torch
+    except ImportError:  # the unit tests use small stand-ins for the models
+        return contextlib.nullcontext()
+    return torch.autocast("cpu", dtype=torch.bfloat16)
 
 
 def embed_docs(texts: list[str], encoder, shard_dir: Path, log=print) -> np.ndarray:
