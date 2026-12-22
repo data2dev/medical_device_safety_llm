@@ -1,8 +1,4 @@
-"""Similar-event search app (Phase 5). Talks to the FastAPI backend.
-
-make api          # terminal 1
-make search-app   # terminal 2
-"""
+"""Similar-event search page (Phase 5). Run through `apps/app.py`; needs the backend."""
 
 from __future__ import annotations
 
@@ -20,8 +16,6 @@ EXAMPLES = {
     "bsc_pacemaker": "Pacemaker went into Safety Mode and had to be replaced",
     "abbott_scs": "Patient could not turn off MRI mode and lost pain relief",
 }
-
-st.set_page_config(page_title="Similar device events", layout="wide")
 
 
 def call(path: str, body: dict) -> dict | None:

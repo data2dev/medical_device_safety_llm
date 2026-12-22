@@ -180,6 +180,10 @@ def test_api(engine, tmp_path):
         assert hits[0]["url"].endswith("mdrfoi__id=4")
         assert http.post("/search", json={"query": "ring", "group": "nope"}).status_code == 422
         assert http.get("/reports/999").status_code == 404
+        t = http.get("/trends/abbott_scs", params={"source": "codes"}).json()
+        assert t["recall"]["recall_mode"] == "software_interface"
+        assert len(t["series"]) == 12 * 47  # classes x full months in the window
+        assert http.get("/trends/nope").status_code == 422
         assert http.get("/health").json()["llm_live"] is False
 
         body = {"query": "Could the patient exit MRI mode?", "k": 1}

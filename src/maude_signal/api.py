@@ -1,4 +1,4 @@
-"""FastAPI backend for similar-event search and cited Q&A.
+"""FastAPI backend for similar-event search, cited Q&A and the trend view.
 
     uvicorn maude_signal.api:app --port 8000      # after `make data search-index`
 
@@ -8,6 +8,7 @@ shell or `.env`); without it, only questions already in the cache are answered.
 
 from __future__ import annotations
 
+import json
 import os
 import threading
 from contextlib import asynccontextmanager
@@ -15,6 +16,7 @@ from datetime import date
 from pathlib import Path
 from typing import Annotated, Literal
 
+import pandas as pd
 import requests
 from fastapi import Depends, FastAPI, HTTPException, Request
 from pydantic import BaseModel, Field
@@ -24,6 +26,9 @@ from .llm.client import CacheMiss, ChatClient, QuotaExhausted, load_dotenv
 from .search.engine import SearchEngine
 from .search.evaluate import make_client
 from .search.qa import ask
+from .trends.label import PROGRESS_PATH
+from .trends.signals import OUT_DIR as TRENDS_DIR
+from .trends.signals import SOURCES
 
 DISCLAIMER = (
     "Research and portfolio prototype, not for clinical, regulatory or safety decisions. "
@@ -106,3 +111,20 @@ def report(key: str, engine: Engine) -> dict:
     if hit is None:
         raise HTTPException(404, f"No report {key} in this dataset.")
     return hit.dict()
+
+
+@app.get("/trends/{group}")
+def trends(
+    group: Literal[tuple(GROUPS)],  # type: ignore[valid-type]
+    source: Literal[tuple(SOURCES)] = "llm",  # type: ignore[valid-type]
+) -> dict:
+    """Monthly shares, alarms and the recall check, from the committed results/trends/."""
+    series = pd.read_csv(TRENDS_DIR / f"series_{source}.csv")
+    summary = json.loads((TRENDS_DIR / "summary.json").read_text())
+    progress = json.loads(PROGRESS_PATH.read_text())
+    return {
+        "source": SOURCES[source],
+        "recall": next(r for r in summary[source] if r["group"] == group),
+        "series": series[series["group"] == group].to_dict("records"),
+        "sample": {"done": progress["reports_covered"], "total": progress["reports_in_sample"]},
+    }
