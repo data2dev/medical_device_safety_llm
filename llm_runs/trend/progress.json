@@ -1,10 +1,10 @@
 {
  "method": "few_shot, prompt v1, gemini/gemini-3.1-flash-lite",
- "requests_done": 400,
+ "requests_done": 818,
  "requests": 1400,
- "reports_covered": 4281,
+ "reports_covered": 8515,
  "reports_in_sample": 14335,
- "invalid": 10,
+ "invalid": 20,
  "stopped": "request cap",
  "new_requests_this_run": 400
 }
