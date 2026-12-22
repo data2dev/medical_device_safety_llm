@@ -451,15 +451,14 @@ app shows the quote under each sentence.
 Check on 22 fixed questions ([full answers](results/qa/report.md), Gemini 3.1 Flash-Lite):
 
 - All 14 questions the reports should answer got a cited answer.
-- 6 of 8 questions they cannot answer returned "not found". The other two got a related
-  fact instead: asked what a pacemaker costs, it cited a report of an out-of-pocket cost
-  whose amount is redacted; asked what insulin dose to take, it cited a customer who was
-  told to use their back-up plan. Both said the question itself was not covered.
-- 91 of 95 citations had a real quote. The code removed the other 4, and the one statement
-  that lost all its support.
+- 7 of 8 questions they cannot answer returned "not found", including one asking what
+  insulin dose to take. The eighth, what a replacement pacemaker costs, got a related fact:
+  a report of an out-of-pocket cost whose amount is redacted.
+- 88 of 96 citations had a real quote. The code removed the other 8, and the 3 statements
+  that lost all their support.
 
-The question set is small and the prompt was revised once after reading the first answers,
-so this shows how the tool behaves; it is not an accuracy estimate. Re-check it from the
+The question set is small and the prompt was revised twice after reading the answers, so
+this shows how the tool behaves; it is not an accuracy estimate. Re-check it from the
 cache with `make qa-check` (no key needed).
 
 **Limits.** Answers describe the few retrieved reports, never how common a problem is.
