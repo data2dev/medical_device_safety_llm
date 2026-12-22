@@ -425,7 +425,15 @@ Search needs no API key. Q&A uses Gemini's free tier: put `GEMINI_API_KEY` in `.
 4. Narratives that differ only in numbers (two devices in one event, a form letter with a
    new reference number) come back as one result with a count.
 
-@@RANK@@
+How well it ranks: on 12 test descriptions, 72% of the top 10 results match a hand-written
+pattern for the right kind of event, against 58% for the embeddings alone
+([`ranking.json`](results/search/ranking.json), `python -m maude_signal.search.ranking`).
+The patterns miss some wordings, and the setup was chosen on these same queries, so read
+this as a comparison and not as an accuracy. The first version used Phase 4's
+`all-MiniLM-L6-v2`. It answered "could not take the stimulator out of MRI mode", which is
+the recalled SCS failure, with reports of patients who could not *enter* MRI mode; the
+current one mostly gets it right (9 of 10). Opposites are still the main weakness: for a
+reservoir that "would not lock", most of the top results say it did lock (1 of 10).
 
 Only the first 160 tokens of a narrative are embedded, so a detail that appears only late in
 a long report can be missed.
