@@ -2,8 +2,8 @@
 
     python -m maude_signal.search.ranking      # needs the search index
 
-Each query has a regex that a relevant narrative should match, written before looking at
-the rankings. A regex misses other wordings and accepts a few wrong ones, so the numbers
+Each query has a regex that a relevant narrative should match, written by hand before the
+setups were compared. A regex misses other wordings and accepts a few wrong ones, so the numbers
 compare search setups; they are not an accuracy to quote alone. The embedding model and
 the reranking depth were chosen with these queries, so the score is a little optimistic.
 """
