@@ -10,7 +10,9 @@ Rate limits are handled by waiting:
 * requests are paced to the model's requests- and tokens-per-minute limits;
 * an HTTP 429 waits for the time the server asks for (`retry-after` header, Gemini's
   `retryDelay`, Groq's "try again in 7m30s"), or backs off exponentially, then retries;
-* a daily quota (or a wait longer than `max_wait`) raises `QuotaExhausted`. Every finished
+* a wait longer than `max_wait` (a daily quota that resets hours later) raises
+  `QuotaExhausted`. Groq's daily token limit is a rolling window, so short waits on it
+  are taken: tokens used a day ago free up a few minutes at a time. Every finished
   response is already in the cache, so the next run resumes where this one stopped.
 
 Every response is cached in `llm_runs/cache/<model>.jsonl` (committed to git), keyed by a
@@ -148,7 +150,7 @@ class ChatClient:
         cache_dir: Path = CACHE_DIR,
         offline: bool = False,
         max_wait: float = 900,
-        max_retries: int = 6,
+        max_retries: int = 30,
         session: requests.Session | None = None,
         sleep=time.sleep,
         log=print,
@@ -230,10 +232,12 @@ class ChatClient:
             if r.status_code == 429:
                 wait = retry_after_seconds(r)
                 daily = bool(_DAILY.search(r.text or ""))
+                if wait is None and daily:
+                    wait = float("inf")  # a daily quota with no reset time: stop for today
                 if wait is None:
                     wait = backoff
                     backoff = min(backoff * 2, 300)
-                if (daily and wait > 120) or wait > self.max_wait or attempt == self.max_retries:
+                if wait > self.max_wait or attempt == self.max_retries:
                     detail = re.sub(r"org_[A-Za-z0-9]+", "org_…", (r.text or "")[:300])
                     raise QuotaExhausted(
                         f"{self.cfg.name}: rate limited, server asks to wait {wait:.0f}s: {detail}"
