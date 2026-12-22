@@ -9,13 +9,13 @@
    "group": "minimed600",
    "recall_date": "2019-11-21",
    "recall_mode": "physical_damage",
-   "first_alarm_before_recall": "2019-08",
-   "lead_days": 82,
+   "first_alarm_before_recall": "2019-06",
+   "lead_days": 144,
    "first_alarm_after_recall": "2019-11",
    "other_modes_alarmed_before_recall": [
     "alarm"
    ],
-   "median_labels_per_month": 30.0
+   "median_labels_per_month": 60.0
   },
   {
    "group": "bsc_pacemaker",
@@ -24,8 +24,10 @@
    "first_alarm_before_recall": null,
    "lead_days": null,
    "first_alarm_after_recall": null,
-   "other_modes_alarmed_before_recall": [],
-   "median_labels_per_month": 28.5
+   "other_modes_alarmed_before_recall": [
+    "physical_damage"
+   ],
+   "median_labels_per_month": 54.0
   },
   {
    "group": "abbott_scs",
@@ -33,9 +35,9 @@
    "recall_mode": "software_interface",
    "first_alarm_before_recall": null,
    "lead_days": null,
-   "first_alarm_after_recall": "2023-11",
+   "first_alarm_after_recall": null,
    "other_modes_alarmed_before_recall": [],
-   "median_labels_per_month": 31.0
+   "median_labels_per_month": 61.0
   }
  ],
  "codes": [
