@@ -102,7 +102,9 @@ def check_answer(question: str, content: str, reports: list[dict]) -> Answer:
             question, False, message=NOT_FOUND, error=f"unreadable model output: {e}"[:300]
         )
     if not raw.found:
-        return Answer(question, False, message=NOT_FOUND, missing=raw.missing or "")
+        return Answer(
+            question, False, message=NOT_FOUND, missing=_name_reports(raw.missing or "", reports)
+        )
     kept, bad_statements, bad_citations = [], 0, 0
     for s in raw.statements:
         cites = []
@@ -122,7 +124,7 @@ def check_answer(question: str, content: str, reports: list[dict]) -> Answer:
         found=bool(kept),
         statements=kept,
         message="" if kept else NOT_FOUND,
-        missing=raw.missing or "",
+        missing=_name_reports(raw.missing or "", reports),
         dropped_statements=bad_statements,
         dropped_citations=bad_citations,
     )
