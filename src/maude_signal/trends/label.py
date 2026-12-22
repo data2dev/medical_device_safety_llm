@@ -20,6 +20,7 @@ import sys
 from collections.abc import Iterator
 
 import pandas as pd
+import requests
 
 from ..llm import prompts
 from ..llm.__main__ import load_plan
@@ -61,6 +62,10 @@ def run(
         except QuotaExhausted as e:
             stopped = "daily quota"
             log(f"stopped: {e}")
+            continue
+        except requests.RequestException as e:  # the API stayed down through every retry
+            stopped = "API error"
+            log(f"stopped: {e.__class__.__name__}")
             continue
         done += 1
         if not rec["cached"]:

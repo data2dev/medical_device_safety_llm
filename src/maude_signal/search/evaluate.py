@@ -32,10 +32,12 @@ MODEL = "gemini/gemini-3.1-flash-lite"
 K = 8
 
 
-def make_client(offline: bool = False) -> ChatClient:
-    """The Q&A model with its own cache (also used by the API)."""
+def make_client(offline: bool = False, max_retries: int = 3) -> ChatClient:
+    """The Q&A model with its own cache (also used by the API, which must not wait long)."""
     cfg = load_plan()["model_configs"][MODEL]
-    return ChatClient(cfg, cache_dir=QA_DIR / "cache", offline=offline, max_wait=60, max_retries=3)
+    return ChatClient(
+        cfg, cache_dir=QA_DIR / "cache", offline=offline, max_wait=60, max_retries=max_retries
+    )
 
 
 def cmd_retrieve(data_dir: Path) -> int:
@@ -108,7 +110,7 @@ def cmd_answer(offline: bool) -> int:
     for line in RETRIEVED.read_text().splitlines():
         r = json.loads(line)
         retrieved[r["id"]] = r["reports"]
-    client = make_client(offline)
+    client = make_client(offline, max_retries=8)
     items = []
     for q in questions:
         try:

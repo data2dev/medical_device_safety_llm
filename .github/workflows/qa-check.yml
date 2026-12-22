@@ -9,6 +9,7 @@ on:
     paths:
       - llm_runs/qa/retrieved_v1.jsonl
       - src/maude_signal/llm/prompts/qa_v*.md
+      - src/maude_signal/search/evaluate.py
 
 permissions:
   contents: write
