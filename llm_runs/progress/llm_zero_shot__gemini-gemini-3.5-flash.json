@@ -1,7 +1,7 @@
 {
  "batches": 30,
- "batches_done": 11,
- "note": "503 Server Error: Service Unavailable for url: https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
- "status": "error",
- "updated": "2026-12-21T09:45:42+00:00"
+ "batches_done": 20,
+ "note": "gemini/gemini-3.5-flash: rate limited, server asks to wait 79127s: [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your ",
+ "status": "waiting for quota",
+ "updated": "2026-12-22T10:01:12+00:00"
 }
