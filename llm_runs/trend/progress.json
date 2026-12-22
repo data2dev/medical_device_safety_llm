@@ -4,7 +4,7 @@
  "requests": 1400,
  "reports_covered": 4281,
  "reports_in_sample": 14335,
- "invalid": 120,
+ "invalid": 10,
  "stopped": "request cap",
  "new_requests_this_run": 400
 }

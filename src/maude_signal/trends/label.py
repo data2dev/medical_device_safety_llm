@@ -6,8 +6,10 @@
 Same prompt version, model, parameters and batch size as the gold-set run, so the gold-set
 score describes these labels too. Responses are cached in `llm_runs/trend/cache/`; a run
 stops at `--max-requests` new requests or when the free daily quota runs out, and the next
-run carries on. `llm_runs/trend/labels.csv` has one row per labeled narrative and
-`progress.json` says how far we are.
+run carries on. The model sometimes leaves out the confidence for a whole request; those
+labels are kept, since the trend view does not use the confidence.
+`llm_runs/trend/labels.csv` has one row per labeled narrative and `progress.json` says how
+far we are.
 """
 
 from __future__ import annotations
@@ -65,7 +67,7 @@ def run(
             new += 1
             if new % 20 == 0:
                 log(f"  round {rnd}, request {i}/{len(batches)} ({new} new this run)")
-        parsed = parse_batch(rec["content"], b.ids)
+        parsed = parse_batch(rec["content"], b.ids, require_confidence=False)
         for rid, key in zip(b.ids, b.keys, strict=True):
             p = parsed[rid]["pred"]
             rows.append(
@@ -74,7 +76,7 @@ def run(
                     "mdr_report_key": key,
                     "round": rnd,
                     "label": p.label if p else "",
-                    "confidence": p.confidence if p else None,
+                    "confidence": p.confidence if p and p.confidence > 0 else None,
                     "evidence_found": bool(p)
                     and evidence_in_text(p.evidence, by_key.loc[key, "text"]),
                 }

@@ -15,7 +15,7 @@ reference number) share a `family_id`, so search can show them as one result. Fi
 
 This is not the Phase 4 RAG index (`llm.rag`). That one holds train-split reports only and
 keeps the model it was scored with. This one covers all reports, since nothing is being
-scored here, and uses a better model for short queries (`search.evaluate ranking`).
+scored here, and uses a better model for short queries (`search.ranking`).
 """
 
 from __future__ import annotations

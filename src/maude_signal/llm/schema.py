@@ -52,8 +52,11 @@ def _load_json(content: str):
         raise
 
 
-def parse_batch(content: str, ids: list[str]) -> dict[str, dict]:
-    """Map each expected id to `{"pred": ReportPrediction | None, "error": str}`."""
+def parse_batch(content: str, ids: list[str], require_confidence: bool = True) -> dict[str, dict]:
+    """Map each expected id to `{"pred": ReportPrediction | None, "error": str}`.
+
+    Scoring on the gold set requires every field. `require_confidence=False` accepts an
+    item that only left out its confidence and sets it to 0."""
     out: dict[str, dict] = {i: {"pred": None, "error": "missing from response"} for i in ids}
     try:
         data = _load_json(content)
@@ -74,6 +77,8 @@ def parse_batch(content: str, ids: list[str]) -> dict[str, dict]:
         rid = str(item.get("id", "")).strip()
         if rid not in out or out[rid]["pred"] is not None:
             continue
+        if not require_confidence and item.get("confidence") is None:
+            item = {**item, "confidence": 0.0}
         try:
             out[rid] = {"pred": ReportPrediction.model_validate(item), "error": ""}
         except ValidationError as e:

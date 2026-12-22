@@ -35,6 +35,13 @@ def test_parse_batch_valid_and_invalid_items():
     assert out["R4"]["error"] == "missing from response"
 
 
+def test_parse_batch_can_accept_a_missing_confidence():
+    content = '{"results": [{"id": "R1", "label": "alarm", "evidence": "x"}]}'
+    assert parse_batch(content, ["R1"])["R1"]["pred"] is None
+    kept = parse_batch(content, ["R1"], require_confidence=False)["R1"]["pred"]
+    assert kept.label == "alarm" and kept.confidence == 0
+
+
 def test_parse_batch_fenced_and_garbage():
     fenced = '```json\n{"results": [{"id": "R1", "label": "alarm", "confidence": 1}]}\n```'
     assert parse_batch(fenced, ["R1"])["R1"]["pred"].label == "alarm"
