@@ -1,0 +1,37 @@
+{
+ "metric": "share of the top 10 results that match the query's regex",
+ "embeddings_only": {
+  "mean": 0.583,
+  "queries": {
+   "Patient could not turn off MRI mode": 0.7,
+   "What happened when a patient could not take the stimulator out of MRI mode?": 0.4,
+   "Patient could not put the stimulator into MRI mode": 0.8,
+   "Patient controller lost its connection to the stimulator": 0.4,
+   "The generator site was infected": 0.5,
+   "Sensor glucose reading did not match the fingerstick": 0.4,
+   "Reservoir would not lock because the retainer ring was broken": 0.3,
+   "Pump buttons did not respond": 1.0,
+   "Pump alarm could not be heard": 0.5,
+   "Pacing was inhibited by noise on the lead": 0.9,
+   "Battery ran down sooner than expected": 0.7,
+   "Safety mode with loss of capture or fainting": 0.4
+  }
+ },
+ "with_reranker": {
+  "mean": 0.717,
+  "queries": {
+   "Patient could not turn off MRI mode": 0.8,
+   "What happened when a patient could not take the stimulator out of MRI mode?": 0.9,
+   "Patient could not put the stimulator into MRI mode": 0.8,
+   "Patient controller lost its connection to the stimulator": 0.4,
+   "The generator site was infected": 1.0,
+   "Sensor glucose reading did not match the fingerstick": 0.3,
+   "Reservoir would not lock because the retainer ring was broken": 0.1,
+   "Pump buttons did not respond": 1.0,
+   "Pump alarm could not be heard": 0.9,
+   "Pacing was inhibited by noise on the lead": 0.6,
+   "Battery ran down sooner than expected": 0.8,
+   "Safety mode with loss of capture or fainting": 1.0
+  }
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "prompt_version": "v1",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "answerable_questions": 14,
+ "answered": 14,
+ "unanswerable_questions": 8,
+ "refused": 7,
+ "citations": 96,
+ "citations_with_verified_quote": 88,
+ "statements_dropped": 3,
+ "unreadable_outputs": 0
+}

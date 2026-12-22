@@ -8,7 +8,7 @@ hand-labeled test set, then using the labels for similar-event search and trend 
 > regulatory or safety decisions. openFDA data is unvalidated and MAUDE reports alone
 > cannot establish that a device caused an event.
 
-**Status:** Phase 4 (LLM methods scored on the gold set). Prototype, nothing deployed yet.
+**Status:** Phase 5 (similar-event search and cited Q&A). Prototype, nothing deployed yet.
 
 **Data and license:** all data comes from the public [openFDA](https://open.fda.gov) API
 (public domain, CC0). Code is MIT licensed. The project uses only free tools: GitHub
@@ -398,16 +398,93 @@ first labels.
 
 Reproduce from the cache (no keys, seconds): `pip install -e .`, then `make llm-offline`.
 
+## Similar-event search and Q&A (Phase 5)
+
+A small app over all 432,261 cleaned reports. Describe an event and it returns the closest
+past reports; ask a question and it answers only from the reports it retrieved.
+
+```bash
+pip install -e ".[app]"
+make data search-index    # dataset (~15 min), then embeddings (~45 min on 4 cores, resumes)
+make api                  # FastAPI backend on http://localhost:8000 (docs at /docs)
+make search-app           # Streamlit app, in a second terminal
+```
+
+Search needs no API key. Q&A uses Gemini's free tier: put `GEMINI_API_KEY` in `.env`.
+
+**Search** (`search/index.py`, `search/engine.py`):
+
+1. Filters (device, dates, event type, recalled family, exact phrase) pick the reports that
+   may be returned, so a narrow filter still gives the closest matches inside it. The
+   exact-phrase filter is there for error codes and model numbers, which embeddings handle
+   badly.
+2. Each of the 418,038 distinct narratives is embedded once with `bge-small-en-v1.5` into
+   an 8-bit FAISS index. The 200 closest to the query are candidates.
+3. A small cross-encoder (`ms-marco-MiniLM-L6-v2`) reads the query beside each candidate
+   and re-orders them.
+4. Narratives that differ only in numbers (two devices in one event, a form letter with a
+   new reference number) come back as one result with a count.
+
+How well it ranks: on 12 test descriptions, 72% of the top 10 results match a hand-written
+pattern for the right kind of event, against 58% for the embeddings alone
+([`ranking.json`](results/search/ranking.json), `python -m maude_signal.search.ranking`).
+The patterns miss some wordings, and the setup was chosen on these same queries, so read
+this as a comparison and not as an accuracy. The first version used Phase 4's
+`all-MiniLM-L6-v2`. It answered "could not take the stimulator out of MRI mode", which is
+the recalled SCS failure, with reports of patients who could not *enter* MRI mode; the
+current one mostly gets it right (9 of 10). Opposites are still the main weakness: for a
+reservoir that "would not lock", most of the top results say it did lock (1 of 10).
+
+Only the first 160 tokens of a narrative are embedded, so a detail that appears only late in
+a long report can be missed.
+
+**Cited answers** (`search/qa.py`, prompt [`qa_v1.md`](src/maude_signal/llm/prompts/qa_v1.md)).
+The model gets the 8 closest reports and must return, for every statement, the report and a
+word-for-word quote. The code then checks each citation: the report must be one that was
+retrieved and the quote must appear in it. Citations that fail are removed, a statement
+with none left is dropped, and if nothing is left the answer is "Not found in retrieved
+reports." This proves the quote is real, not that the statement follows from it, so the
+app shows the quote under each sentence.
+
+![A question answered with quotes from cited reports](docs/images/search_app_qa.png)
+
+Check on 22 fixed questions ([full answers](results/qa/report.md), Gemini 3.1 Flash-Lite):
+
+- All 14 questions the reports should answer got a cited answer.
+- 7 of 8 questions they cannot answer returned "not found", including one asking what
+  insulin dose to take. The eighth, what a replacement pacemaker costs, got a related fact:
+  a report of an out-of-pocket cost whose amount is redacted.
+- 88 of 96 citations had a real quote. The code removed the other 8, and the 3 statements
+  that lost all their support.
+
+The question set is small and the prompt was revised twice after reading the answers, so
+this shows how the tool behaves; it is not an accuracy estimate. Re-check it from the
+cache with `make qa-check` (no key needed).
+
+**Limits.** Answers describe the few retrieved reports, never how common a problem is.
+Report counts are not failure rates.
+
+**Labels for the trend view.** The trend chart needs a failure mode for reports in every
+month. Labeling all of them would take months of free quota, so
+`trends/sample.py` draws a random 100 reports per device group per month (14,335 in all;
+one partial month has only 4) and `trends/label.py` labels them with the best Phase 4 method,
+using the same prompt, model and batch size as the gold-set run. It works in rounds of 10
+per month, so a partly finished run still covers every month evenly. The **trend-labels**
+workflow runs up to 400 requests at a time and resumes from its cache. The chart itself is
+the next step.
+
 ## Repo layout
 
 ```
 src/maude_signal/   package code (openFDA client, scoping, Phase 1 pipeline, SQL views,
                     labeling/: label scheme, weak labels, split, gold sample, agreement;
                     eval/: gold-set scoring for every method; baselines/: Phase 3 methods;
-                    llm/: Phase 4 prompts, client, RAG retrieval, LLM methods)
+                    llm/: Phase 4 prompts, client, RAG retrieval, LLM methods;
+                    search/ and api.py: Phase 5 search, cited Q&A, backend;
+                    trends/: Phase 5 monthly sample and its labels)
 llm_runs/           run plan, cached LLM responses, RAG neighbours, run progress
 results/            per-method predictions and metrics, RESULTS.md table
-apps/               the local labeling app (Streamlit)
+apps/               Streamlit apps: labeling, similar-event search
 labels/             labeling guide, code map, frozen split, gold sample, annotations
 scripts/            command-line entry points
 tests/              pytest unit tests (run in GitHub Actions)
@@ -440,6 +517,6 @@ the **scope-devices** workflow from the Actions tab.
 1. Data pipeline: openFDA → Parquet + DuckDB, de-duplication, data-quality checks (done)
 2. Label scheme and hand-labeled gold test set (done)
 3. Classical baselines (rules, TF-IDF + logistic regression, small transformer) (done)
-4. LLM methods (zero-shot, few-shot, RAG) with cost and latency (this phase)
-5. Similar-event search and trend dashboard
+4. LLM methods (zero-shot, few-shot, RAG) with cost and latency (done; two comparison runs finishing)
+5. Similar-event search and Q&A (done), trend dashboard (next)
 6. Ship: Docker, CI regression test, free demo
