@@ -1,6 +1,5 @@
-# Phase 5 LLM calls on the Gemini free tier (repo secret GEMINI_API_KEY):
-# - qa:     answers the Q&A check questions (a few dozen requests, cached);
-# - labels: labels the next part of the trend sample, up to a daily cap.
+# Phase 5: label the next part of the trend sample on the Gemini free tier (repo secret
+# GEMINI_API_KEY), up to a cap per run.
 # Every response is cached and committed back to the branch, so a re-run only asks for what
 # is missing. The cap leaves some of the daily quota for the app and the Phase 4 runs.
 name: trend-labels
@@ -39,12 +38,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -e .
-      - name: Q&A check questions
-        run: python -m maude_signal.search.evaluate answer
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - name: Label the next part of the trend sample
-        if: always()
         timeout-minutes: 150
         run: python -m maude_signal.trends.label --max-requests "${MAX_REQUESTS:-400}"
         env:
@@ -52,4 +46,4 @@ jobs:
           MAX_REQUESTS: ${{ inputs.max_requests }}
       - name: Commit responses and labels
         if: always()
-        run: scripts/commit_llm_results.sh "Phase 5"
+        run: scripts/commit_llm_results.sh "trend labels"
