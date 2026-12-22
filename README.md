@@ -412,13 +412,23 @@ make search-app           # Streamlit app, in a second terminal
 
 Search needs no API key. Q&A uses Gemini's free tier: put `GEMINI_API_KEY` in `.env`.
 
-**Search** (`search/index.py`, `search/engine.py`). Each distinct narrative (418,038 of
-them) is embedded once with `all-MiniLM-L6-v2` into an 8-bit FAISS index. Filters (device,
-dates, event type, recalled family, exact phrase) are applied before the search, so a
-narrow filter still returns the closest matches inside it. Reports with word-for-word the
-same narrative come back as one result with a count. The exact-phrase filter is there
-because embeddings are poor at error codes and model numbers. Only the first 256 tokens of
-a narrative are embedded, so a detail that appears only late in a long report can be missed.
+**Search** (`search/index.py`, `search/engine.py`):
+
+1. Filters (device, dates, event type, recalled family, exact phrase) pick the reports that
+   may be returned, so a narrow filter still gives the closest matches inside it. The
+   exact-phrase filter is there for error codes and model numbers, which embeddings handle
+   badly.
+2. Each of the 418,038 distinct narratives is embedded once with `bge-small-en-v1.5` into
+   an 8-bit FAISS index. The 200 closest to the query are candidates.
+3. A small cross-encoder (`ms-marco-MiniLM-L6-v2`) reads the query beside each candidate
+   and re-orders them.
+4. Narratives that differ only in numbers (two devices in one event, a form letter with a
+   new reference number) come back as one result with a count.
+
+@@RANK@@
+
+Only the first 160 tokens of a narrative are embedded, so a detail that appears only late in
+a long report can be missed.
 
 **Cited answers** (`search/qa.py`, prompt [`qa_v1.md`](src/maude_signal/llm/prompts/qa_v1.md)).
 The model gets the 8 closest reports and must return, for every statement, the report and a
