@@ -3,15 +3,19 @@
     python -m maude_signal.search.index        # needs `make data`; writes data/search/
 
 Many MAUDE reports repeat a narrative word for word, so each distinct text is embedded
-once (a "document") and every report points to its document. Files in `data/search/`:
+once (a "document") and every report points to its document. Narratives that differ only
+in numbers or redaction markers (two devices in one event, a form letter with a new
+reference number) share a `family_id`, so search can show them as one result. Files in
+`data/search/`:
 
-    docs.faiss        one vector per document (all-MiniLM-L6-v2, cosine, 8-bit quantized)
-    reports.parquet   one row per report: document id and the fields used for filtering
+    docs.faiss        one vector per document (bge-small-en-v1.5, cosine, 8-bit quantized)
+    reports.parquet   one row per report: document id, family id and the fields used for filtering
     index_info.json   model, counts, build time
     shards/           embeddings in pieces, so an interrupted build resumes
 
-Unlike the Phase 4 RAG index (`llm.rag`), which holds train-split reports only, this one
-covers all reports: nothing is being scored here, so there is no test set to protect.
+This is not the Phase 4 RAG index (`llm.rag`). That one holds train-split reports only and
+keeps the model it was scored with. This one covers all reports, since nothing is being
+scored here, and uses a better model for short queries (`search.evaluate ranking`).
 """
 
 from __future__ import annotations
@@ -20,6 +24,7 @@ import argparse
 import contextlib
 import hashlib
 import json
+import re
 import sys
 import time
 from pathlib import Path
@@ -30,10 +35,12 @@ import pandas as pd
 from ..eval.data import report_text
 from ..labeling.split import read_reports
 from ..labeling.weak import add_weak_labels
-from ..llm.rag import EMBED_MODEL, load_encoder
 
 SEARCH_DIR = Path("data") / "search"
 SHARD_DOCS = 20_000
+EMBED_MODEL = "BAAI/bge-small-en-v1.5"
+QUERY_PREFIX = "Represent this sentence for searching relevant passages: "  # as bge asks
+MAX_TOKENS = 160  # the event description; longer inputs cost time and did not rank better
 REPORT_COLUMNS = [
     "mdr_report_key",
     "group",
@@ -46,8 +53,16 @@ REPORT_COLUMNS = [
 ]
 
 
+_NUMBERS = re.compile(r"\[REDACTED_B\d\]|\d+")
+
+
+def family_key(text: str) -> str:
+    """The text without numbers, redaction markers, case or spacing."""
+    return " ".join(_NUMBERS.sub("#", text).lower().split())
+
+
 def make_docs(reports: pd.DataFrame) -> tuple[pd.DataFrame, list[str]]:
-    """(one row per report with its `doc_id`, the distinct texts in `doc_id` order)."""
+    """(one row per report with its `doc_id` and `family_id`, the distinct texts in order)."""
     df = add_weak_labels(reports)
     df["text"] = [report_text(e, m) for e, m in zip(df["event_text"], df["mfr_text"], strict=True)]
     df = df[df["text"].str.len() > 0].reset_index(drop=True)
@@ -55,10 +70,20 @@ def make_docs(reports: pd.DataFrame) -> tuple[pd.DataFrame, list[str]]:
     out = df[[*REPORT_COLUMNS, "weak_label"]].copy()
     out["mdr_report_key"] = out["mdr_report_key"].astype(str)
     out.insert(1, "doc_id", codes.astype("int64"))
+    families = pd.factorize(pd.Series(texts).map(family_key))[0]
+    out.insert(2, "family_id", families[codes].astype("int64"))
     return out, list(texts)
 
 
-def _fast_cpu():
+def load_encoder():
+    from sentence_transformers import SentenceTransformer
+
+    enc = SentenceTransformer(EMBED_MODEL, device="cpu")
+    enc.max_seq_length = MAX_TOKENS
+    return enc
+
+
+def fast_cpu():
     """bfloat16 where the CPU has AMX (2.5x faster, vectors equal to 4 decimals)."""
     import torch
 
@@ -75,11 +100,13 @@ def embed_docs(texts: list[str], encoder, shard_dir: Path, log=print) -> np.ndar
     n_shards = -(-len(texts) // SHARD_DOCS)
     for n in range(n_shards):
         chunk = texts[n * SHARD_DOCS : (n + 1) * SHARD_DOCS]
-        digest = hashlib.sha256("\x00".join([EMBED_MODEL, *chunk]).encode()).hexdigest()[:16]
+        digest = hashlib.sha256(
+            "\x00".join([EMBED_MODEL, str(MAX_TOKENS), *chunk]).encode()
+        ).hexdigest()[:16]
         path = shard_dir / f"{digest}.npy"
         if not path.exists():
             t0 = time.perf_counter()
-            with _fast_cpu():
+            with fast_cpu():
                 v = encoder.encode(
                     chunk, batch_size=128, normalize_embeddings=True, convert_to_numpy=True
                 )
@@ -110,6 +137,7 @@ def build(reports: pd.DataFrame, out_dir: Path = SEARCH_DIR, encoder=None, log=p
         "model": EMBED_MODEL,
         "reports": len(rows),
         "documents": len(texts),
+        "families": int(rows["family_id"].nunique()),
         "dim": int(vec.shape[1]),
         "seconds": round(time.perf_counter() - t0),
     }

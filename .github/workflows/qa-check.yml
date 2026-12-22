@@ -1,0 +1,43 @@
+# Phase 5: answer the Q&A check questions on the Gemini free tier (repo secret
+# GEMINI_API_KEY; a few dozen requests) and commit the cached responses and the report.
+name: qa-check
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths:
+      - llm_runs/qa/retrieved_v1.jsonl
+      - src/maude_signal/llm/prompts/qa_v*.md
+
+permissions:
+  contents: write
+
+concurrency:
+  group: qa-check-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PYTHONUNBUFFERED: "1"
+  GIT_NAME: Amit
+  GIT_EMAIL: 221250703+data2dev@users.noreply.github.com
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - name: Q&A check questions
+        run: python -m maude_signal.search.evaluate answer
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - name: Commit responses and report
+        if: always()
+        run: scripts/commit_llm_results.sh "Q&A check"

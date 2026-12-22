@@ -23,6 +23,13 @@ class WordEncoder:
         return v / np.linalg.norm(v, axis=1, keepdims=True)
 
 
+class WordReranker:
+    """Word overlap between query and text."""
+
+    def predict(self, pairs):
+        return [len(set(q.lower().split()) & set(t.lower().split())) for q, t in pairs]
+
+
 def make_reports() -> pd.DataFrame:
     rows = [
         ("1", "minimed600", "2019-01-05", "THE RETAINER RING WAS BROKEN", True),
@@ -51,7 +58,7 @@ def engine(tmp_path):
     search_index.build(df, tmp_path / "search", encoder=WordEncoder(), log=lambda *a, **k: None)
     with duckdb.connect(str(tmp_path / "maude.duckdb")) as con:
         con.execute("CREATE TABLE reports AS SELECT *, event_text AS narrative FROM df")
-    return SearchEngine(tmp_path, encoder=WordEncoder())
+    return SearchEngine(tmp_path, encoder=WordEncoder(), reranker=WordReranker())
 
 
 def test_identical_narratives_come_back_once_as_the_newest(engine):
@@ -71,6 +78,12 @@ def test_filters_apply_to_reports_not_documents(engine):
     assert [h.mdr_report_key for h in engine.search("ring", group="abbott_scs")] == ["4"]
     assert engine.search("ring", contains="no such phrase") == []
     assert engine.search("  ") == []
+
+
+def test_family_key_ignores_numbers_and_redactions():
+    a = search_index.family_key("REF 3006705815-2024-01057. LEAD [REDACTED_B6]  MOVED")
+    assert a == search_index.family_key("ref 3006705815-2024-01058. Lead [REDACTED_B4] moved")
+    assert a != search_index.family_key("REF 1. LEAD BROKE")
 
 
 def test_report_lookup(engine):

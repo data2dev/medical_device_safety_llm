@@ -1,4 +1,12 @@
-"""Similar-event search: embed the query, apply filters, return the closest reports."""
+"""Similar-event search over the index built by `search.index`.
+
+1. Filters (device, dates, exact phrase...) pick the reports that may be returned.
+2. The query is embedded and the closest `POOL` narratives among them are found.
+3. A small cross-encoder reads the query beside each narrative and re-orders them. It
+   moves up reports that address the question (how an infection was treated) over ones
+   that only share its topic.
+4. Narratives that differ only in numbers are shown once, with a count.
+"""
 
 from __future__ import annotations
 
@@ -10,9 +18,17 @@ import duckdb
 import numpy as np
 import pandas as pd
 
-from ..llm.rag import load_encoder
+from .index import QUERY_PREFIX, fast_cpu, load_encoder
 
 MAUDE_URL = "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id={key}"
+RERANK_MODEL = "cross-encoder/ms-marco-MiniLM-L6-v2"
+POOL = 200
+
+
+def load_reranker(model_name: str = RERANK_MODEL):
+    from sentence_transformers import CrossEncoder
+
+    return CrossEncoder(model_name, max_length=256, device="cpu")
 
 
 @dataclass
@@ -26,7 +42,7 @@ class Hit:
     model_number: str
     in_recall_family: bool
     problem_code_label: str  # class of the reporter's own problem code, "" if none
-    same_text_reports: int  # reports in the filter with this exact narrative, this one included
+    same_text_reports: int  # reports in the filter with this text, ignoring numbers
     text: str
     url: str
 
@@ -41,7 +57,7 @@ def _str(v) -> str:
 class SearchEngine:
     """Holds the index in memory and reads narratives from DuckDB when needed."""
 
-    def __init__(self, data_dir: Path = Path("data"), encoder=None):
+    def __init__(self, data_dir: Path = Path("data"), encoder=None, reranker=None):
         import faiss
 
         self.dir = Path(data_dir) / "search"
@@ -52,6 +68,7 @@ class SearchEngine:
         )
         self.info = json.loads((self.dir / "index_info.json").read_text())
         self.encoder = encoder or load_encoder()
+        self.reranker = reranker or load_reranker()
 
     def _narratives(self, keys: list[str]) -> dict[str, str]:
         with duckdb.connect(str(self.db_path), read_only=True) as con:
@@ -101,9 +118,10 @@ class SearchEngine:
         event_type: str | None = None,
         contains: str | None = None,
     ) -> list[Hit]:
-        """The k closest distinct narratives among reports that pass the filters.
+        """The k best distinct narratives among reports that pass the filters.
 
-        Identical narratives come back once, as the newest matching report, with a count.
+        Narratives that match apart from numbers come back once, with a count. An exact
+        repeat is represented by its newest matching report.
         `contains` keeps reports with that exact phrase (error codes, model numbers), which
         embeddings are poor at.
         """
@@ -121,19 +139,30 @@ class SearchEngine:
             allowed[doc_ids] = True
             bitmap = np.packbits(allowed, bitorder="little")
             params = faiss.SearchParameters(sel=faiss.IDSelectorBitmap(bitmap))
-        qv = self.encoder.encode([query], normalize_embeddings=True, convert_to_numpy=True)
-        scores, ids = self.index.search(
-            np.asarray(qv, dtype="float32"), min(k, len(doc_ids)), params=params
+        qv = self.encoder.encode(
+            [QUERY_PREFIX + query], normalize_embeddings=True, convert_to_numpy=True
         )
-        found = [(int(i), float(s)) for i, s in zip(ids[0], scores[0], strict=True) if i >= 0]
-        sub = rows[rows["doc_id"].isin([i for i, _ in found])]
-        counts = sub["doc_id"].value_counts()
+        pool = min(POOL, len(doc_ids))
+        scores, ids = self.index.search(np.asarray(qv, dtype="float32"), pool, params=params)
+        cosine = {int(i): float(s) for i, s in zip(ids[0], scores[0], strict=True) if i >= 0}
+        sub = rows[rows["doc_id"].isin(cosine)]
         newest = sub.drop_duplicates("doc_id").set_index("doc_id")  # sorted newest first
         texts = self._narratives(list(newest["mdr_report_key"]))
-        return [
-            self._hit(newest.loc[i], s, int(counts[i]), texts[newest.loc[i, "mdr_report_key"]])
-            for i, s in found
-        ]
+        docs = [(i, newest.loc[i], texts[newest.loc[i, "mdr_report_key"]]) for i in cosine]
+        with fast_cpu():
+            relevance = self.reranker.predict([(query, text) for _, _, text in docs])
+        order = np.argsort(-np.asarray(relevance), kind="stable")
+        family_size = rows[rows["family_id"].isin(newest["family_id"])]["family_id"].value_counts()
+        hits, seen = [], set()
+        for n in order:
+            i, row, text = docs[n]
+            if row["family_id"] in seen:
+                continue
+            seen.add(row["family_id"])
+            hits.append(self._hit(row, cosine[i], int(family_size[row["family_id"]]), text))
+            if len(hits) == k:
+                break
+        return hits
 
     @staticmethod
     def _hit(r, score: float, n_same: int, text: str) -> Hit:
@@ -157,5 +186,5 @@ class SearchEngine:
         if r.empty:
             return None
         row = r.iloc[0]
-        n = int((self.reports["doc_id"] == row["doc_id"]).sum())
+        n = int((self.reports["family_id"] == row["family_id"]).sum())
         return self._hit(row, 1.0, n, self._narratives([str(key)])[str(key)])

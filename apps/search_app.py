@@ -58,7 +58,7 @@ def show_hit(n: int, h: dict) -> None:
         st.markdown(
             f"**{n}. [Report {h['mdr_report_key']}]({h['url']})** · {h['brand_name'] or 'Device'} "
             f"{h['model_number']} · {h['event_type'] or 'Type not given'} · "
-            f"received {h['date_received']} · similarity {h['score']:.2f}"
+            f"received {h['date_received']}"
         )
         text = h["text"]
         st.text(text[:500] + ("…" if len(text) > 500 else ""))
@@ -66,7 +66,7 @@ def show_hit(n: int, h: dict) -> None:
         if h["problem_code_label"]:
             notes.append(f"Reporter's problem code: {BY_ID[h['problem_code_label']].name}")
         if h["same_text_reports"] > 1:
-            notes.append(f"{h['same_text_reports']:,} reports have this exact text")
+            notes.append(f"{h['same_text_reports']:,} reports have this text, apart from numbers")
         if notes:
             st.caption(" · ".join(notes))
         if len(text) > 500:
