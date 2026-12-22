@@ -4,9 +4,9 @@
  "answerable_questions": 14,
  "answered": 14,
  "unanswerable_questions": 8,
- "refused": 7,
- "citations": 84,
- "citations_with_verified_quote": 82,
+ "refused": 6,
+ "citations": 95,
+ "citations_with_verified_quote": 91,
  "statements_dropped": 1,
  "unreadable_outputs": 0
 }
