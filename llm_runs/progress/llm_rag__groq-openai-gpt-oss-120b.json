@@ -1,7 +1,7 @@
 {
  "batches": 96,
- "batches_done": 13,
- "note": "groq/openai/gpt-oss-120b: rate limited, server asks to wait 1771s: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_\u2026` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199464, Requested 4634. Please try again in 29m30.336s. Need more to",
- "status": "waiting for quota",
- "updated": "2026-12-21T05:16:03+00:00"
+ "batches_done": 96,
+ "macro_f1": 0.8066,
+ "status": "scored",
+ "updated": "2026-12-23T09:00:52+00:00"
 }
