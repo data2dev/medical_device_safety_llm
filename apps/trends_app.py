@@ -98,6 +98,16 @@ else:
         f"**{mode_name}**, the failure mode behind the {check['recall_date']} recall, did not "
         "raise an alarm before the recall."
     )
+if group == "minimed600":  # results/trends/minimed_sensitivity.json
+    st.caption(
+        "These labels use today's report texts, which include findings added later. On the "
+        "text the FDA had at the end of each month, the alarm comes in August 2019, 82 days "
+        "before the recall."
+        if source == "llm"
+        else "Reporters changed their codes in July 2018, inside the baseline year, which hides "
+        "a later rise. With a baseline that starts after the change, the codes do raise an "
+        "alarm in July or August 2019."
+    )
 others = [BY_ID[m].name for m in check["other_modes_alarmed_before_recall"]]
 if others:
     st.caption("Other failure modes that raised an alarm before the recall: " + ", ".join(others))

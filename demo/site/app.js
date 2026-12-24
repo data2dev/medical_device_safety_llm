@@ -212,6 +212,12 @@ function trendChart(d, recall, big) {
   return root;
 }
 
+// From results/trends/minimed_sensitivity.json (see the README's trend section).
+const miniMedNote = {
+  llm: " These labels use today's report texts, which include findings added later. On the text the FDA had at the end of each month, the alarm comes in August 2019, 82 days before the recall.",
+  codes: " Reporters changed their codes in July 2018, inside the baseline year, which hides a later rise. With a baseline that starts after the change, the codes do raise an alarm in July or August 2019.",
+};
+
 let drawChart = () => {};
 window.addEventListener("resize", () => drawChart());
 
@@ -227,7 +233,8 @@ function showTrends(resetMode) {
   $("t-finding").textContent = (check.first_alarm_before_recall
     ? `Yes. ${name}, the failure mode behind this recall, raised an alarm in ${monthName(check.first_alarm_before_recall)}, ${check.lead_days} days before the recall.`
     : `No. ${name}, the failure mode behind this recall, raised no alarm before it.`)
-    + (others.length ? ` Other alarms before the recall: ${others.join("; ")}.` : "");
+    + (others.length ? ` Other alarms before the recall: ${others.join("; ")}.` : "")
+    + (group === "minimed600" ? miniMedNote[$("t-source").value] : "");
   $("t-title").textContent = `${className[mode]}: share of each month's reports`;
   drawChart = () => $("t-chart").replaceChildren(trendChart(d, check.recall_date, true));
   drawChart();
