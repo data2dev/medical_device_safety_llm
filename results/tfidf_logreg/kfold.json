@@ -1,0 +1,534 @@
+{
+ "method": "tfidf_logreg",
+ "labels": "weak labels (reporter problem codes), train split only",
+ "per_class_cap": 6000,
+ "seed": 0,
+ "summary": {
+  "macro_f1_balanced": {
+   "mean": 0.7805246063270841,
+   "sd": 0.11156821973778129,
+   "min": 0.5826039290874314,
+   "max": 0.8427123854759243
+  },
+  "accuracy_balanced": {
+   "mean": 0.7806337731802735,
+   "sd": 0.11757983311211688,
+   "min": 0.5736880599744012,
+   "max": 0.8549305624937557
+  },
+  "macro_f1_all_reports": {
+   "mean": 0.7161113729727848,
+   "sd": 0.10720141787239952,
+   "min": 0.5272087117860028,
+   "max": 0.7896996348730806
+  },
+  "accuracy_all_reports": {
+   "mean": 0.7026725931743829,
+   "sd": 0.14239673723264407,
+   "min": 0.4651194646106882,
+   "max": 0.8172225795583326
+  },
+  "by_group_macro_f1": {
+   "abbott_scs": {
+    "mean": 0.7730467538537565,
+    "sd": 0.05814295119043337,
+    "min": 0.7079591669827932,
+    "max": 0.8478555296846443
+   },
+   "bsc_pacemaker": {
+    "mean": 0.6308752256404235,
+    "sd": 0.05944557150778985,
+    "min": 0.5766901065384379,
+    "max": 0.7123144359286416
+   },
+   "minimed600": {
+    "mean": 0.5989932738853574,
+    "sd": 0.19519679936401513,
+    "min": 0.2504716798264176,
+    "max": 0.7050228539024183
+   }
+  }
+ },
+ "folds": [
+  {
+   "train_rows": 16187,
+   "C": 10.0,
+   "dev_macro_f1": 0.6782301772272262,
+   "test_months": {
+    "abbott_scs": [
+     "2022-02",
+     "2022-08"
+    ],
+    "bsc_pacemaker": [
+     "2020-01",
+     "2020-07"
+    ],
+    "minimed600": [
+     "2018-06",
+     "2018-12"
+    ]
+   },
+   "balanced": {
+    "n": 10938,
+    "macro_f1": 0.5826039290874314,
+    "accuracy": 0.5736880599744012
+   },
+   "all_reports": {
+    "n": 51103,
+    "macro_f1": 0.5272087117860028,
+    "accuracy": 0.4651194646106882
+   },
+   "by_group": {
+    "abbott_scs": {
+     "n": 3717,
+     "macro_f1": 0.8478555296846443,
+     "accuracy": 0.8601022329835889
+    },
+    "bsc_pacemaker": {
+     "n": 2056,
+     "macro_f1": 0.5874676015244968,
+     "accuracy": 0.7217898832684825
+    },
+    "minimed600": {
+     "n": 5165,
+     "macro_f1": 0.2504716798264176,
+     "accuracy": 0.3086156824782188
+    }
+   },
+   "per_class": {
+    "battery_power": {
+     "f1": 0.6217105263157895,
+     "support": 1500.0
+    },
+    "physical_damage": {
+     "f1": 0.5092592592592592,
+     "support": 820.0
+    },
+    "therapy_delivery": {
+     "f1": 0.7265193370165746,
+     "support": 1227.0
+    },
+    "sensing_readings": {
+     "f1": 0.7846153846153845,
+     "support": 607.0
+    },
+    "electrical_lead": {
+     "f1": 0.6627218934911242,
+     "support": 1218.0
+    },
+    "wireless_comm": {
+     "f1": 0.5783132530120482,
+     "support": 1033.0
+    },
+    "software_interface": {
+     "f1": 0.27371864776444926,
+     "support": 607.0
+    },
+    "alarm": {
+     "f1": 0.18619582664526485,
+     "support": 500.0
+    },
+    "migration_position": {
+     "f1": 0.8488023952095808,
+     "support": 675.0
+    },
+    "use_error": {
+     "f1": 0.7871794871794873,
+     "support": 444.0
+    },
+    "patient_event": {
+     "f1": 0.7227191413237926,
+     "support": 1500.0
+    },
+    "other_unclear": {
+     "f1": 0.28949199721642305,
+     "support": 807.0
+    }
+   }
+  },
+  {
+   "train_rows": 33923,
+   "C": 10.0,
+   "dev_macro_f1": 0.7282373385296933,
+   "test_months": {
+    "abbott_scs": [
+     "2022-09",
+     "2023-03"
+    ],
+    "bsc_pacemaker": [
+     "2020-08",
+     "2021-02"
+    ],
+    "minimed600": [
+     "2019-01",
+     "2019-07"
+    ]
+   },
+   "balanced": {
+    "n": 10381,
+    "macro_f1": 0.807731363245379,
+    "accuracy": 0.807244003467874
+   },
+   "all_reports": {
+    "n": 52280,
+    "macro_f1": 0.7418257948921417,
+    "accuracy": 0.68685921958684
+   },
+   "by_group": {
+    "abbott_scs": {
+     "n": 3708,
+     "macro_f1": 0.7825605188157138,
+     "accuracy": 0.8708198489751888
+    },
+    "bsc_pacemaker": {
+     "n": 1832,
+     "macro_f1": 0.5766901065384379,
+     "accuracy": 0.8526200873362445
+    },
+    "minimed600": {
+     "n": 4841,
+     "macro_f1": 0.6721784023042549,
+     "accuracy": 0.7413757488122289
+    }
+   },
+   "per_class": {
+    "battery_power": {
+     "f1": 0.8509015256588072,
+     "support": 1500.0
+    },
+    "physical_damage": {
+     "f1": 0.6814159292035398,
+     "support": 840.0
+    },
+    "therapy_delivery": {
+     "f1": 0.8551483420593369,
+     "support": 1170.0
+    },
+    "sensing_readings": {
+     "f1": 0.8980891719745223,
+     "support": 639.0
+    },
+    "electrical_lead": {
+     "f1": 0.894781864841745,
+     "support": 1195.0
+    },
+    "wireless_comm": {
+     "f1": 0.7203114860480208,
+     "support": 823.0
+    },
+    "software_interface": {
+     "f1": 0.710997442455243,
+     "support": 503.0
+    },
+    "alarm": {
+     "f1": 0.9220138203356367,
+     "support": 502.0
+    },
+    "migration_position": {
+     "f1": 0.873397435897436,
+     "support": 613.0
+    },
+    "use_error": {
+     "f1": 0.8130671506352086,
+     "support": 288.0
+    },
+    "patient_event": {
+     "f1": 0.7810320781032077,
+     "support": 1500.0
+    },
+    "other_unclear": {
+     "f1": 0.6916201117318436,
+     "support": 808.0
+    }
+   }
+  },
+  {
+   "train_rows": 45233,
+   "C": 10.0,
+   "dev_macro_f1": 0.8440448406233131,
+   "test_months": {
+    "abbott_scs": [
+     "2023-04",
+     "2023-10"
+    ],
+    "bsc_pacemaker": [
+     "2021-03",
+     "2021-09"
+    ],
+    "minimed600": [
+     "2019-08",
+     "2020-02"
+    ]
+   },
+   "balanced": {
+    "n": 10163,
+    "macro_f1": 0.8270163518508499,
+    "accuracy": 0.8159992128308571
+   },
+   "all_reports": {
+    "n": 59531,
+    "macro_f1": 0.7510671040481074,
+    "accuracy": 0.7431926223312224
+   },
+   "by_group": {
+    "abbott_scs": {
+     "n": 3684,
+     "macro_f1": 0.7079591669827932,
+     "accuracy": 0.8688925081433225
+    },
+    "bsc_pacemaker": {
+     "n": 1565,
+     "macro_f1": 0.6032305584929339,
+     "accuracy": 0.8562300319488818
+    },
+    "minimed600": {
+     "n": 4914,
+     "macro_f1": 0.6815119119661511,
+     "accuracy": 0.7635327635327636
+    }
+   },
+   "per_class": {
+    "battery_power": {
+     "f1": 0.8105758783049619,
+     "support": 1500.0
+    },
+    "physical_damage": {
+     "f1": 0.7658618753509264,
+     "support": 826.0
+    },
+    "therapy_delivery": {
+     "f1": 0.8441780821917808,
+     "support": 1139.0
+    },
+    "sensing_readings": {
+     "f1": 0.9442724458204335,
+     "support": 653.0
+    },
+    "electrical_lead": {
+     "f1": 0.9042735042735044,
+     "support": 1152.0
+    },
+    "wireless_comm": {
+     "f1": 0.7172743574417215,
+     "support": 894.0
+    },
+    "software_interface": {
+     "f1": 0.8698284561049445,
+     "support": 506.0
+    },
+    "alarm": {
+     "f1": 0.9284253578732106,
+     "support": 502.0
+    },
+    "migration_position": {
+     "f1": 0.8848797250859107,
+     "support": 576.0
+    },
+    "use_error": {
+     "f1": 0.822857142857143,
+     "support": 280.0
+    },
+    "patient_event": {
+     "f1": 0.7536339918002236,
+     "support": 1324.0
+    },
+    "other_unclear": {
+     "f1": 0.6781354051054383,
+     "support": 811.0
+    }
+   }
+  },
+  {
+   "train_rows": 48244,
+   "C": 10.0,
+   "dev_macro_f1": 0.8215974216261436,
+   "test_months": {
+    "abbott_scs": [
+     "2023-11",
+     "2024-05"
+    ],
+    "bsc_pacemaker": [
+     "2021-10",
+     "2022-04"
+    ],
+    "minimed600": [
+     "2020-03",
+     "2020-09"
+    ]
+   },
+   "balanced": {
+    "n": 10061,
+    "macro_f1": 0.8425590019758363,
+    "accuracy": 0.8513070271344797
+   },
+   "all_reports": {
+    "n": 65298,
+    "macro_f1": 0.7707556192645915,
+    "accuracy": 0.8172225795583326
+   },
+   "by_group": {
+    "abbott_scs": {
+     "n": 3700,
+     "macro_f1": 0.7221124477756663,
+     "accuracy": 0.8816216216216216
+    },
+    "bsc_pacemaker": {
+     "n": 1941,
+     "macro_f1": 0.6746734257176068,
+     "accuracy": 0.871200412158681
+    },
+    "minimed600": {
+     "n": 4420,
+     "macro_f1": 0.7050228539024183,
+     "accuracy": 0.8171945701357466
+    }
+   },
+   "per_class": {
+    "battery_power": {
+     "f1": 0.8607768992781024,
+     "support": 1500.0
+    },
+    "physical_damage": {
+     "f1": 0.81068524970964,
+     "support": 825.0
+    },
+    "therapy_delivery": {
+     "f1": 0.8789013732833957,
+     "support": 1198.0
+    },
+    "sensing_readings": {
+     "f1": 0.9426336375488917,
+     "support": 769.0
+    },
+    "electrical_lead": {
+     "f1": 0.9118960617133577,
+     "support": 1218.0
+    },
+    "wireless_comm": {
+     "f1": 0.7605633802816901,
+     "support": 806.0
+    },
+    "software_interface": {
+     "f1": 0.8643592142188962,
+     "support": 511.0
+    },
+    "alarm": {
+     "f1": 0.9241803278688525,
+     "support": 503.0
+    },
+    "migration_position": {
+     "f1": 0.8846473029045643,
+     "support": 596.0
+    },
+    "use_error": {
+     "f1": 0.861003861003861,
+     "support": 282.0
+    },
+    "patient_event": {
+     "f1": 0.8353356890459365,
+     "support": 1404.0
+    },
+    "other_unclear": {
+     "f1": 0.5757250268528464,
+     "support": 449.0
+    }
+   }
+  },
+  {
+   "train_rows": 50621,
+   "C": 10.0,
+   "dev_macro_f1": 0.8605764895960143,
+   "test_months": {
+    "abbott_scs": [
+     "2024-06",
+     "2024-12"
+    ],
+    "bsc_pacemaker": [
+     "2022-05",
+     "2022-11"
+    ],
+    "minimed600": [
+     "2020-10",
+     "2021-04"
+    ]
+   },
+   "balanced": {
+    "n": 10009,
+    "macro_f1": 0.8427123854759243,
+    "accuracy": 0.8549305624937557
+   },
+   "all_reports": {
+    "n": 48706,
+    "macro_f1": 0.7896996348730806,
+    "accuracy": 0.8009690797848315
+   },
+   "by_group": {
+    "abbott_scs": {
+     "n": 3598,
+     "macro_f1": 0.8047461060099648,
+     "accuracy": 0.89633129516398
+    },
+    "bsc_pacemaker": {
+     "n": 1993,
+     "macro_f1": 0.7123144359286416,
+     "accuracy": 0.8891118916206724
+    },
+    "minimed600": {
+     "n": 4418,
+     "macro_f1": 0.6857815214275451,
+     "accuracy": 0.8057944771389769
+    }
+   },
+   "per_class": {
+    "battery_power": {
+     "f1": 0.9116976213750406,
+     "support": 1500.0
+    },
+    "physical_damage": {
+     "f1": 0.7015250544662309,
+     "support": 749.0
+    },
+    "therapy_delivery": {
+     "f1": 0.8895422091558169,
+     "support": 1165.0
+    },
+    "sensing_readings": {
+     "f1": 0.9567827130852341,
+     "support": 836.0
+    },
+    "electrical_lead": {
+     "f1": 0.9033333333333333,
+     "support": 1217.0
+    },
+    "wireless_comm": {
+     "f1": 0.7808398950131233,
+     "support": 745.0
+    },
+    "software_interface": {
+     "f1": 0.8566037735849057,
+     "support": 507.0
+    },
+    "alarm": {
+     "f1": 0.93841642228739,
+     "support": 515.0
+    },
+    "migration_position": {
+     "f1": 0.8973509933774835,
+     "support": 583.0
+    },
+    "use_error": {
+     "f1": 0.8292682926829269,
+     "support": 245.0
+    },
+    "patient_event": {
+     "f1": 0.8020270270270271,
+     "support": 1446.0
+    },
+    "other_unclear": {
+     "f1": 0.6451612903225805,
+     "support": 501.0
+    }
+   }
+  }
+ ]
+}

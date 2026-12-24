@@ -3,7 +3,7 @@ PY ?= python
 NB := notebooks/01_counts_per_month.ipynb
 
 .PHONY: data data-offline recheck notebook test lint split split-check gold-sample label gold agreement prelabel-agreement weak-coverage \
-	train-data rules tfidf codes transformer results \
+	train-data rules tfidf tfidf-kfold codes transformer results \
 	llm llm-offline llm-check llm-pending neighbours knn \
 	search-index api app qa-check trend-sample trend-labels trend-codes trends \
 	llm-regression llm-regression-refresh sample-index demo docker
@@ -80,6 +80,10 @@ rules:
 	$(PY) -m maude_signal.baselines.rules
 tfidf:
 	$(PY) -m maude_signal.baselines.tfidf
+
+## Time-ordered 5-fold check of TF-IDF against the weak labels (needs `make train-data`)
+tfidf-kfold:
+	$(PY) -m maude_signal.baselines.kfold
 
 ## Fine-tune DistilBERT on the weak labels (CPU ~2 h; or run the script on Kaggle/Colab)
 transformer:
