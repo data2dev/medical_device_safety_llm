@@ -18,3 +18,6 @@ dist/
 .pytest_cache/
 .ruff_cache/
 .ipynb_checkpoints/
+
+# Built demo page
+demo/dist/

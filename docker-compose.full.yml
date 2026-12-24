@@ -1,0 +1,7 @@
+# The full dataset: build it on the host first (make data search-index), then
+# docker compose -f docker-compose.yml -f docker-compose.full.yml up --build
+services:
+  api:
+    environment:
+      MAUDE_DATA_DIR: data
+    volumes: ["./data:/app/data:ro"]

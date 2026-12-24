@@ -1,0 +1,52 @@
+# Build the static demo page, test it in a browser, and publish it to a free Hugging Face
+# static Space (Phase 6). Needs the repo secret HF_TOKEN (a write token). Everything it shows
+# is in the repo already, so no LLM calls are made.
+name: demo
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["demo/**", scripts/deploy_demo.py, .github/workflows/demo.yml]
+
+concurrency:
+  group: demo
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -e ".[app,hub]"
+      - uses: actions/cache@v4
+        id: index
+        with:
+          path: data/sample
+          key: sample-index-${{ hashFiles('llm_runs/trend/sample.parquet', 'src/maude_signal/search/index.py', 'src/maude_signal/search/sample_index.py') }}
+      - if: steps.index.outputs.cache-hit != 'true'
+        run: python -m maude_signal.search.sample_index --data-dir data/sample
+      - run: python demo/build.py
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - name: Test the page before publishing
+        run: |
+          python -m http.server 8899 --directory demo/dist > /dev/null 2>&1 &
+          sleep 2
+          node demo/smoke.mjs http://localhost:8899/
+      - name: Publish
+        id: publish
+        run: python scripts/deploy_demo.py
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      - name: Test the published page
+        run: |
+          for i in 1 2 3 4 5; do
+            sleep 20
+            node demo/smoke.mjs "${{ steps.publish.outputs.url }}" && exit 0
+          done
+          exit 1

@@ -1,0 +1,29 @@
+# Build the Docker image and check that the API and the app answer (Phase 6).
+name: docker
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: [Dockerfile, "docker-compose*.yml", .dockerignore, pyproject.toml, "src/**", "apps/**", .github/workflows/docker.yml]
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose build api
+      - run: docker compose up -d --wait --wait-timeout 180
+      - name: Search, cited answers without a key, trends and the Streamlit app
+        run: |
+          set -euo pipefail
+          curl -fsS localhost:8000/health
+          curl -fsS localhost:8000/search -H 'content-type: application/json' \
+            -d '{"query": "pacemaker entered safety mode", "group": "bsc_pacemaker", "k": 3}' \
+            | tee /dev/stderr | jq -e '.hits | length == 3'
+          test "$(curl -s -o /dev/null -w '%{http_code}' localhost:8000/ask \
+            -H 'content-type: application/json' -d '{"query": "a question that is not cached"}')" = 503
+          curl -fsS localhost:8000/trends/minimed600 | jq -e '.series | length > 0'
+          for i in $(seq 20); do curl -fsS localhost:8501/_stcore/health && exit 0; sleep 2; done; exit 1
+      - if: always()
+        run: docker compose logs --tail 50; docker image ls medical-device-safety-llm

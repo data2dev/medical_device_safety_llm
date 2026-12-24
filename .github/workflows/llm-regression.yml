@@ -1,0 +1,36 @@
+# Ask the model again for the 30 regression reports after a prompt change, and commit the new
+# cached answers to the branch. The `tests` workflow then scores them against the baseline.
+# Free tier: 3 requests per method that changed. Needs the repo secret GEMINI_API_KEY.
+name: llm-regression
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["src/maude_signal/llm/prompts/system_v*.md", "src/maude_signal/llm/prompts/few_shot_v*.json", src/maude_signal/llm/prompts.py]
+
+permissions:
+  contents: write
+
+env:
+  GIT_NAME: Amit
+  GIT_EMAIL: 221250703+data2dev@users.noreply.github.com
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - run: python -m maude_signal.llm.regression refresh
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - name: Commit cached responses
+        if: always()
+        run: scripts/commit_llm_results.sh "regression cases"

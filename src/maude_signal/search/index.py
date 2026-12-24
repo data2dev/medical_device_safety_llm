@@ -122,10 +122,16 @@ def embed_docs(texts: list[str], encoder, shard_dir: Path, log=print) -> np.ndar
 
 
 def build(reports: pd.DataFrame, out_dir: Path = SEARCH_DIR, encoder=None, log=print) -> dict:
+    return write_index(*make_docs(reports), out_dir, encoder, log)
+
+
+def write_index(
+    rows: pd.DataFrame, texts: list[str], out_dir: Path, encoder=None, log=print
+) -> dict:
+    """Embed `texts` and write the index files; `rows` point to them by `doc_id`."""
     import faiss
 
     t0 = time.perf_counter()
-    rows, texts = make_docs(reports)
     log(f"{len(rows):,} reports, {len(texts):,} distinct narratives")
     vec = embed_docs(texts, encoder or load_encoder(), out_dir / "shards", log=log)
     index = faiss.IndexScalarQuantizer(

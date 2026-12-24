@@ -5,7 +5,8 @@ NB := notebooks/01_counts_per_month.ipynb
 .PHONY: data data-offline recheck notebook test lint split split-check gold-sample label gold agreement prelabel-agreement weak-coverage \
 	train-data rules tfidf codes transformer results \
 	llm llm-offline llm-check llm-pending neighbours knn \
-	search-index api app qa-check trend-sample trend-labels trend-codes trends
+	search-index api app qa-check trend-sample trend-labels trend-codes trends \
+	llm-regression llm-regression-refresh sample-index demo docker
 
 ## Download new or changed months from openFDA, clean, check, rebuild Parquet + DuckDB
 data:
@@ -148,3 +149,26 @@ trend-codes:
 	$(PY) -m maude_signal.trends.signals codes
 trends:
 	$(PY) -m maude_signal.trends.signals run
+
+# ---- Phase 6: ship ----------------------------------------------------------------------
+
+## Score 30 gold reports from cached LLM responses against the baseline (what CI runs)
+llm-regression:
+	$(PY) -m maude_signal.llm.regression check
+
+## After a prompt change: ask the model again for those 30 (needs GEMINI_API_KEY)
+llm-regression-refresh:
+	$(PY) -m maude_signal.llm.regression refresh
+
+## Small search index from the sample in the repo (a few minutes, no download from openFDA)
+sample-index:
+	$(PY) -m maude_signal.search.sample_index --data-dir data/sample
+
+## Build the public demo page into demo/dist and serve it on http://localhost:8899
+demo: sample-index
+	$(PY) demo/build.py
+	$(PY) -m http.server 8899 --directory demo/dist
+
+## API and app in Docker: http://localhost:8501
+docker:
+	docker compose up --build

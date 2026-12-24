@@ -1,0 +1,23 @@
+# docker compose up --build, then open http://localhost:8501
+services:
+  api:
+    build: .
+    image: medical-device-safety-llm
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-} # optional and free; needed to ask new questions
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 60s
+  app:
+    image: medical-device-safety-llm
+    command: streamlit run apps/app.py --server.address 0.0.0.0 --server.port 8501
+    environment:
+      MAUDE_API_URL: http://api:8000
+    ports: ["127.0.0.1:8501:8501"]
+    depends_on:
+      api:
+        condition: service_healthy
