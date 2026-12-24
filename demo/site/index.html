@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medical device safety LLM</title>
+<meta name="description" content="Search FDA medical-device adverse-event reports, read cited answers, and see failure-mode trends against recall dates.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Medical device safety LLM</h1>
+    <p>FDA adverse-event reports for three recalled devices, sorted by failure mode with language models.
+      <a href="https://github.com/data2dev/medical_device_safety_llm">Code and methods on GitHub</a></p>
+    <nav role="tablist" aria-label="Sections">
+      <button role="tab" id="tab-search" aria-controls="view-search">Search</button>
+      <button role="tab" id="tab-answers" aria-controls="view-answers">Cited answers</button>
+      <button role="tab" id="tab-trends" aria-controls="view-trends">Trends</button>
+      <button role="tab" id="tab-results" aria-controls="view-results">Method scores</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="view-search" role="tabpanel" aria-labelledby="tab-search">
+    <h2>Find similar events</h2>
+    <form id="search-form">
+      <label for="query">Describe what happened</label>
+      <textarea id="query" rows="2" maxlength="600" required></textarea>
+      <div class="examples" id="examples"></div>
+      <div class="filters">
+        <label>Device <select id="f-group"><option value="">All devices</option></select></label>
+        <label>Event type <select id="f-type"><option value="">Any</option><option>Malfunction</option><option>Injury</option><option>Death</option></select></label>
+        <label>Must contain <input id="f-contains" maxlength="80" placeholder="e.g. error 25"></label>
+        <button class="primary" type="submit" id="go">Search</button>
+      </div>
+    </form>
+    <p id="status" class="note" role="status">Searches a random sample of <span id="n-reports"></span> reports (the full app covers 432,261). The first search downloads about 90 MB of models and data to your browser.</p>
+    <div id="hits"></div>
+  </section>
+
+  <section id="view-answers" role="tabpanel" aria-labelledby="tab-answers" hidden>
+    <h2>Answers with quotes from the reports</h2>
+    <p>A language model answers only from the reports it was given, and code checks that every quote is really in the cited report. These answers were generated in advance. The full app answers new questions.</p>
+    <label for="question">Question</label>
+    <select id="question"></select>
+    <div id="answer"></div>
+  </section>
+
+  <section id="view-trends" role="tabpanel" aria-labelledby="tab-trends" hidden>
+    <h2>Did a failure mode rise before the recall?</h2>
+    <div class="filters">
+      <label>Device <select id="t-group"></select></label>
+      <label>Failure mode <select id="t-mode"></select></label>
+      <label>Labels from <select id="t-source"></select></label>
+    </div>
+    <p id="t-finding" class="finding"></p>
+    <figure>
+      <figcaption id="t-title"></figcaption>
+      <div id="t-chart" class="chart"></div>
+      <p class="note" id="t-legend"></p>
+    </figure>
+    <details><summary>Show the numbers</summary><div id="t-table" class="scroll"></div></details>
+    <h3>All failure modes for this device</h3>
+    <p class="note">Each chart has its own scale. Select one to see it above.</p>
+    <div id="t-small" class="small-multiples"></div>
+  </section>
+
+  <section id="view-results" role="tabpanel" aria-labelledby="tab-results" hidden>
+    <h2>How well each method sorts reports</h2>
+    <p>Scored on 300 test reports with 12 failure modes. Macro-F1 is the average score over the failure modes, so rare ones count as much as common ones. The line shows the 95% interval.</p>
+    <div class="scroll"><table id="r-table"></table></div>
+    <p><strong>Read these scores with care.</strong> One person made the 300 labels by reviewing suggestions from a language model, and kept 98.7% of them. That favours the language-model methods. No second person labeled the reports.</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p><strong>Not for clinical, regulatory or safety decisions.</strong> This is a research and portfolio project. Reports are unvalidated, do not show that a device caused an event, and their counts are not failure rates.</p>
+  <p>Data: <a href="https://open.fda.gov">openFDA</a> device adverse-event reports, public domain (CC0).</p>
+</footer>
+<div id="tip" role="tooltip" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

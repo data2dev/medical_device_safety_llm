@@ -196,3 +196,18 @@ def test_api(engine, tmp_path):
         # Filters that match nothing give "not found" without calling the model.
         empty = http.post("/ask", json={**body, "contains": "zzz"}).json()["answer"]
         assert empty["message"] == NOT_FOUND
+
+
+def test_sample_index_serves_the_same_engine(tmp_path):
+    from maude_signal.search import sample_index
+
+    sample = make_reports().rename(columns={"event_text": "text"})
+    sample = sample[sample["text"] != ""].drop(columns=["mfr_text", "product_problems"])
+    path = tmp_path / "sample.parquet"
+    sample.to_parquet(path)
+    info = sample_index.build(tmp_path / "s", path, WordEncoder(), log=lambda *a, **k: None)
+    assert (info["reports"], info["documents"]) == (5, 4)
+    engine = SearchEngine(tmp_path / "s", encoder=WordEncoder(), reranker=WordReranker())
+    hits = engine.search("broken retainer ring", k=2)
+    assert hits[0].mdr_report_key == "2" and hits[0].same_text_reports == 2
+    assert hits[0].problem_code_label == ""
