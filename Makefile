@@ -5,7 +5,7 @@ NB := notebooks/01_counts_per_month.ipynb
 .PHONY: data data-offline recheck notebook test lint split split-check gold-sample label gold agreement prelabel-agreement weak-coverage \
 	train-data rules tfidf codes transformer results \
 	llm llm-offline llm-check llm-pending neighbours knn \
-	search-index api search-app qa-check trend-sample trend-labels
+	search-index api app qa-check trend-sample trend-labels trend-codes trends
 
 ## Download new or changed months from openFDA, clean, check, rebuild Parquet + DuckDB
 data:
@@ -129,9 +129,9 @@ search-index:
 api:
 	$(PY) -m uvicorn maude_signal.api:app --port 8000
 
-## Search app in the browser (needs `make api` running)
-search-app:
-	streamlit run apps/search_app.py --server.headless false
+## Search and trend app in the browser (needs `make api` running)
+app:
+	streamlit run apps/app.py --server.headless false
 
 ## Re-check the Q&A question set from the committed cache (no API calls, no keys)
 qa-check:
@@ -142,3 +142,9 @@ trend-sample:
 	$(PY) -m maude_signal.trends.sample
 trend-labels:
 	$(PY) -m maude_signal.trends.label
+
+## Monthly problem-code counts (needs `make data`), then the trend test on both label sources
+trend-codes:
+	$(PY) -m maude_signal.trends.signals codes
+trends:
+	$(PY) -m maude_signal.trends.signals run

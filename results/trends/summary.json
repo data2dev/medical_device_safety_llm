@@ -1,0 +1,86 @@
+{
+ "rule": {
+  "baseline_months": 12,
+  "k": 0.5,
+  "h": 5.0
+ },
+ "llm": [
+  {
+   "group": "minimed600",
+   "recall_date": "2019-11-21",
+   "recall_mode": "physical_damage",
+   "first_alarm_before_recall": "2019-07",
+   "lead_days": 113,
+   "first_alarm_after_recall": "2019-11",
+   "other_modes_alarmed_before_recall": [
+    "alarm"
+   ],
+   "median_labels_per_month": 100.0
+  },
+  {
+   "group": "bsc_pacemaker",
+   "recall_date": "2021-06-03",
+   "recall_mode": "battery_power",
+   "first_alarm_before_recall": null,
+   "lead_days": null,
+   "first_alarm_after_recall": null,
+   "other_modes_alarmed_before_recall": [],
+   "median_labels_per_month": 100.0
+  },
+  {
+   "group": "abbott_scs",
+   "recall_date": "2023-07-18",
+   "recall_mode": "software_interface",
+   "first_alarm_before_recall": null,
+   "lead_days": null,
+   "first_alarm_after_recall": "2023-07",
+   "other_modes_alarmed_before_recall": [
+    "battery_power",
+    "other_unclear",
+    "therapy_delivery"
+   ],
+   "median_labels_per_month": 100.0
+  }
+ ],
+ "codes": [
+  {
+   "group": "minimed600",
+   "recall_date": "2019-11-21",
+   "recall_mode": "physical_damage",
+   "first_alarm_before_recall": null,
+   "lead_days": null,
+   "first_alarm_after_recall": "2019-11",
+   "other_modes_alarmed_before_recall": [
+    "patient_event"
+   ],
+   "median_labels_per_month": 6210.0
+  },
+  {
+   "group": "bsc_pacemaker",
+   "recall_date": "2021-06-03",
+   "recall_mode": "battery_power",
+   "first_alarm_before_recall": null,
+   "lead_days": null,
+   "first_alarm_after_recall": null,
+   "other_modes_alarmed_before_recall": [
+    "other_unclear",
+    "sensing_readings"
+   ],
+   "median_labels_per_month": 408.5
+  },
+  {
+   "group": "abbott_scs",
+   "recall_date": "2023-07-18",
+   "recall_mode": "software_interface",
+   "first_alarm_before_recall": null,
+   "lead_days": null,
+   "first_alarm_after_recall": "2023-08",
+   "other_modes_alarmed_before_recall": [
+    "battery_power",
+    "patient_event",
+    "physical_damage"
+   ],
+   "median_labels_per_month": 980.0
+  }
+ ]
+}

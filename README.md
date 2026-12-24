@@ -8,7 +8,7 @@ hand-labeled test set, then using the labels for similar-event search and trend 
 > regulatory or safety decisions. openFDA data is unvalidated and MAUDE reports alone
 > cannot establish that a device caused an event.
 
-**Status:** Phase 5 (similar-event search and cited Q&A). Prototype, nothing deployed yet.
+**Status:** Phase 5 (similar-event search, cited Q&A and trend view). Prototype, nothing deployed yet.
 
 **Data and license:** all data comes from the public [openFDA](https://open.fda.gov) API
 (public domain, CC0). Code is MIT licensed. The project uses only free tools: GitHub
@@ -407,7 +407,7 @@ past reports; ask a question and it answers only from the reports it retrieved.
 pip install -e ".[app]"
 make data search-index    # dataset (~15 min), then embeddings (~45 min on 4 cores, resumes)
 make api                  # FastAPI backend on http://localhost:8000 (docs at /docs)
-make search-app           # Streamlit app, in a second terminal
+make app                  # Streamlit app, in a second terminal
 ```
 
 Search needs no API key. Q&A uses Gemini's free tier: put `GEMINI_API_KEY` in `.env`.
@@ -470,8 +470,48 @@ month. Labeling all of them would take months of free quota, so
 one partial month has only 4) and `trends/label.py` labels them with the best Phase 4 method,
 using the same prompt, model and batch size as the gold-set run. It works in rounds of 10
 per month, so a partly finished run still covers every month evenly. The **trend-labels**
-workflow runs up to 400 requests at a time and resumes from its cache. The chart itself is
-the next step.
+workflow runs up to 400 requests at a time and resumes from its cache.
+
+### Trend view
+
+The app's **Trends** page shows each failure mode's monthly share of reports, with a 95%
+interval, the recall date and an alarm when a share rises.
+
+![Physical damage reports for MiniMed pumps, with alarms and the recall date](docs/images/trends_app.png)
+
+**The rule** (`trends/signals.py`) was committed before any monthly share was computed: a
+one-sided CUSUM on monthly shares (allowance 0.5, limit 5) against the first 12 full
+months. It uses shares and not counts because reports are filed in batches. The failure
+mode that matches each recall was fixed at the same time. The same test runs on the
+reporters' own problem codes for all reports, to see whether reading the narratives adds
+anything.
+
+**Results** on all 14,335 sampled reports (about 100 per device per month; 41 got no valid
+label):
+
+| Recall | Failure mode | LLM labels, first alarm before the recall | Problem codes | Other modes that alarmed before the recall (LLM / codes) |
+|---|---|---|---|---|
+| MiniMed 600, 2019-11-21 | `physical_damage` | July 2019, 113 days before | none | 1 / 1 |
+| Boston Scientific pacemakers, 2021-06-03 | `battery_power` | none | none | 0 / 2 |
+| Abbott SCS, 2023-07-18 | `software_interface` | none (alarm in the recall month) | none | 3 / 3 |
+
+That is **one early alarm in three recalls**. The lead time counts from the end of the alarm
+month.
+
+- **MiniMed:** the share of physical damage reports rose from 36% in the baseline year to
+  about 51% from April to July 2019.
+- **The lead time is not precise.** The test was also run while labeling was under way, with
+  the same rule: it gave 82 days with 4,281 labels and 144 days with 8,515. The alarm came
+  before the recall each time, but its month moved.
+- **Other modes alarm too:** 4 with the LLM labels and 6 with the codes, so an alarm alone
+  does not point to a recall.
+- An early alarm is not proof that the problem could have been caught earlier: publicity, a
+  change in how reports are filed or chance can raise a share too.
+- Three recalls are examples and cannot show that the method works in general.
+  `software_interface` also covers much more than being stuck in MRI mode, which can hide
+  that signal.
+
+`make trends` rebuilds the results from the committed labels (no key or dataset needed).
 
 ## Repo layout
 
@@ -518,5 +558,5 @@ the **scope-devices** workflow from the Actions tab.
 2. Label scheme and hand-labeled gold test set (done)
 3. Classical baselines (rules, TF-IDF + logistic regression, small transformer) (done)
 4. LLM methods (zero-shot, few-shot, RAG) with cost and latency (done; two comparison runs finishing)
-5. Similar-event search and Q&A (done), trend dashboard (next)
+5. Similar-event search and Q&A (done), trend view (built, labels still coming in)
 6. Ship: Docker, CI regression test, free demo

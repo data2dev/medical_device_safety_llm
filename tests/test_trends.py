@@ -1,8 +1,10 @@
 import json
 
+import numpy as np
 import pandas as pd
 
 from maude_signal.llm.client import ChatClient, ModelConfig
+from maude_signal.trends import signals
 from maude_signal.trends.label import make_batches, run
 from maude_signal.trends.sample import draw, to_label
 
@@ -70,3 +72,34 @@ def test_labeling_stops_at_the_cap_and_resumes(tmp_path, monkeypatch):
     labels, p = run(sample, client(), batching, max_requests=100)
     assert (http.calls, p["requests_done"], p["stopped"]) == (total, total, "complete")
     assert p["reports_covered"] == len(sample)
+
+
+def test_cusum_flags_a_sustained_rise_and_not_a_flat_series():
+    total = np.full(36, 100.0)
+    rng = np.random.default_rng(0)
+    flat = rng.binomial(100, 0.1, 36).astype(float)
+    rise = flat.copy()
+    rise[20:] += 15
+    _, stat, alarm = signals.cusum(flat, total)
+    assert not alarm.any() and (stat[: signals.BASELINE_MONTHS] == 0).all()
+    _, _, alarm = signals.cusum(rise, total)
+    assert 20 <= alarm.argmax() <= 24
+
+
+def test_recall_check_measures_lead_from_the_end_of_the_alarm_month():
+    months = signals.full_months("abbott_scs")
+    assert "2021-07" not in months and "2021-08" in months  # window starts mid-July
+    rows = []
+    for m in months:
+        hot = m >= "2023-01"
+        rows += [("abbott_scs", m, "software_interface")] * (50 if hot else 10)
+        rows += [("abbott_scs", m, "battery_power")] * 90
+    series = signals.analyze(
+        signals.count_labels(pd.DataFrame(rows, columns=["group", "month", "label"]))
+    )
+    empty = series.assign(alarm=False)
+    both = [series, *(empty.assign(group=g) for g in ("minimed600", "bsc_pacemaker"))]
+    scs = next(r for r in signals.recall_check(pd.concat(both)) if r["group"] == "abbott_scs")
+    assert scs["first_alarm_before_recall"] == "2023-01"
+    assert scs["lead_days"] == 168  # 31 January to 18 July 2023
+    assert scs["other_modes_alarmed_before_recall"] == []
