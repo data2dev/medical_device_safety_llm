@@ -262,6 +262,39 @@ are 0.69–0.89 for all of them.
   intervals overlap a lot.
 - `other_unclear` and `software_interface` are the hardest classes for every method so far.
 
+### Does the TF-IDF score hold up over time?
+
+A time-ordered 5-fold check (`baselines/kfold.py`). Each device group's 42 train months are
+cut into six 7-month blocks. Fold 1 trains on block 1 and is scored on block 2, fold 2 trains
+on blocks 1–2 and is scored on block 3, and so on, with one unused month in between and C
+picked again inside each fold.
+
+**These scores are against the weak labels (the reporters' problem codes), not the 300
+hand-labeled reports**, so they are not comparable with the results table above.
+
+| Fold | Train reports | Macro-F1, all groups | `minimed600` | `bsc_pacemaker` | `abbott_scs` |
+|---|---:|---|---|---|---|
+| 1 | 16,187 | 0.58 | 0.25 | 0.59 | 0.85 |
+| 2 | 33,923 | 0.81 | 0.67 | 0.58 | 0.78 |
+| 3 | 45,233 | 0.83 | 0.68 | 0.60 | 0.71 |
+| 4 | 48,244 | 0.84 | 0.71 | 0.67 | 0.72 |
+| 5 | 50,621 | 0.84 | 0.69 | 0.71 | 0.80 |
+| **Mean (SD)** | | **0.78 (0.11)** | 0.60 (0.20) | 0.63 (0.06) | 0.77 (0.06) |
+
+- **Folds 2–5 are steady (0.81–0.84); fold 1 is not.** The drop is in the insulin pumps, whose
+  problem codes changed in July 2018, just after fold 1's training data ends. "Device Displays
+  Incorrect Message", which we map to `software_interface`, went from 1,836 reports in June to
+  125 in July and 10 in August, while other codes came into use. The fold 1 model still
+  predicts `software_interface` for about half of its insulin-pump test reports.
+- **Too little training data does not explain it.** In a one-off check, fold 5 retrained on
+  only 14,498 reports still scored 0.82.
+- **So a model trained on the codes can break when reporters change how they code.** It would
+  need checking against fresh labels, not just retraining on a schedule.
+- The scores are on a class- and group-balanced sample of each test block, like the training
+  data. On every report in the block the mean is 0.72 (0.53, then 0.74–0.79). Fold tables:
+  [`results/tfidf_logreg/kfold.md`](results/tfidf_logreg/kfold.md). Rerun with
+  `make tfidf-kfold` (about 6 minutes on 4 CPU cores).
+
 Reproduce: `pip install -e ".[baselines]"`, `make data train-data`, then
 `make codes rules tfidf` (seconds to minutes on CPU) and `make transformer`
 (`pip install -e ".[transformer]"`, about 1.5 hours on 4 CPU cores), then `make results`.
