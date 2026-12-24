@@ -103,15 +103,17 @@ def wilson(n: np.ndarray, total: np.ndarray, z: float = 1.96) -> tuple[np.ndarra
     return np.clip(mid - half, 0, 1), np.clip(mid + half, 0, 1)
 
 
-def cusum(n: np.ndarray, total: np.ndarray) -> tuple[float, np.ndarray, np.ndarray]:
+def cusum(
+    n: np.ndarray, total: np.ndarray, baseline: int = BASELINE_MONTHS
+) -> tuple[float, np.ndarray, np.ndarray]:
     """(p0, S_t, alarm_t) for one series of monthly counts; baseline months have S = 0."""
-    b = slice(0, BASELINE_MONTHS)
+    b = slice(0, baseline)
     n0, t0 = n[b].sum(), total[b].sum()
     p0 = (n0 + 0.5) / (t0 + 1)
     x = n / total
     between = np.std(x[b], ddof=1)
     s, stat, alarm = 0.0, np.zeros(len(n)), np.zeros(len(n), dtype=bool)
-    for t in range(BASELINE_MONTHS, len(n)):
+    for t in range(baseline, len(n)):
         se = max(np.sqrt(p0 * (1 - p0) * (1 / total[t] + 1 / t0)), between)
         s = max(0.0, s + (x[t] - p0) / se - K)
         stat[t] = s

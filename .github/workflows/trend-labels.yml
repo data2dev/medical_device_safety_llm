@@ -10,9 +10,13 @@ on:
       max_requests:
         description: "New labeling requests at most (10 reports each)"
         default: "400"
+      asof:
+        description: "Label the MiniMed texts cut at their month's end (trends.asof)"
+        type: boolean
+        default: false
   push:
     branches: ["claude/**"]
-    paths: ["llm_runs/trend/trigger"]
+    paths: ["llm_runs/trend/trigger", "llm_runs/trend/asof/trigger"]
 
 permissions:
   contents: write
@@ -34,16 +38,22 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.ref_name }}
+          fetch-depth: 2
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install -e .
       - name: Label the next part of the trend sample
         timeout-minutes: 150
-        run: python -m maude_signal.trends.label --max-requests "${MAX_REQUESTS:-400}"
+        run: |
+          if [ "$ASOF" = "true" ] || ! git diff --quiet HEAD~1 -- llm_runs/trend/asof/trigger; then
+            set -- --asof
+          fi
+          python -m maude_signal.trends.label --max-requests "${MAX_REQUESTS:-400}" "$@"
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           MAX_REQUESTS: ${{ inputs.max_requests }}
+          ASOF: ${{ inputs.asof }}
       - name: Commit responses and labels
         if: always()
         run: scripts/commit_llm_results.sh "trend labels"

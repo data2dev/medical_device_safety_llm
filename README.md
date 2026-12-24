@@ -11,7 +11,9 @@ failure mode rose before a recall.
 
 _Share of each month's reports labeled as physical damage by an LLM, with 95% intervals.
 Triangles are alarms from a rule fixed in advance. This is the one recall of three that the
-rule flagged early (113 days); it missed the other two. [Details](#trend-view)_
+rule flagged early; it missed the other two. The labels here use today's report texts, which
+include findings added later. On the text the FDA had at the end of each month, the alarm
+comes in August 2019, 82 days before the recall. [Details](#does-the-minimed-warning-hold-up)_
 
 | Method (300 test reports) | Macro-F1 (95% CI) | Accuracy | List price / 1k reports |
 |---|---|---|---|
@@ -571,7 +573,7 @@ label):
 
 | Recall | Failure mode | LLM labels, first alarm before the recall | Problem codes | Other modes that alarmed before the recall (LLM / codes) |
 |---|---|---|---|---|
-| MiniMed 600, 2019-11-21 | `physical_damage` | July 2019, 113 days before | none | 1 / 1 |
+| MiniMed 600, 2019-11-21 | `physical_damage` | July 2019, 113 days before; [82 on the text available then](#does-the-minimed-warning-hold-up) | none, but [the codes changed](#does-the-minimed-warning-hold-up) | 1 / 1 |
 | Boston Scientific pacemakers, 2021-06-03 | `battery_power` | none | none | 0 / 2 |
 | Abbott SCS, 2023-07-18 | `software_interface` | none (alarm in the recall month) | none | 3 / 3 |
 
@@ -592,6 +594,37 @@ month.
   that signal.
 
 `make trends` rebuilds the results from the committed labels (no key or dataset needed).
+
+#### Does the MiniMed warning hold up?
+
+Two problems turned up after the results above, so we checked both with the same alarm rule
+(`trends/sensitivity.py`). **There is still an early alarm, but 113 days was too generous: 82
+days is the fair number, and 52 is the cautious one.**
+
+| Physical damage, first alarm before the 2019-11-21 recall | LLM, today's text | LLM, text at the month's end | Problem codes |
+|---|---|---|---|
+| Rule as fixed in advance | July, 113 days | **August, 82 days** | none |
+| Baseline from July 2018, 6 to 12 months long | July to October, 113 to 21 days | September, 52 days (all 7 lengths) | July or August, 113 or 82 days |
+
+- **The LLM read text from the future.** openFDA merges later follow-ups into each report, and
+  many hold Medtronic's inspection findings ("missing retainer ring"). 51% of the 2,300 sampled
+  reports from before the recall had text added after their month, some of it after the recall.
+  `trends/asof.py` cuts each report at what the FDA had received by the end of its month; the
+  1,163 changed reports were labeled again with the same model and prompt. The share labeled
+  physical damage among them fell from 66% to 37%.
+- **The rise is about the recalled part.** In the cut texts, reports that mention the retainer
+  or reservoir ring went from 7 a month (of about 100) in the baseline year to 32 in August 2019.
+- **The LLM labels did not beat the problem codes.** Reporters changed their codes in July
+  2018, inside the baseline year: "Component Missing" went from about 3% of reports to none
+  and "Break" from about 6% to under 2%. That made the baseline too noisy for an alarm. With a
+  baseline that starts after the change, the codes alarm at least as early as the LLM.
+- **Limits.** The July 2018 baselines were chosen after seeing the data. The codes carry no
+  dates, so they may also include later corrections. Reports become public some time after the
+  FDA receives them, so someone using only public data would have seen the alarm later. The
+  other two recalls were not re-labeled this way.
+
+`python -m maude_signal.trends.sensitivity` rebuilds this from the committed labels
+([`minimed_sensitivity.json`](results/trends/minimed_sensitivity.json)).
 
 ## Demo, Docker and CI (Phase 6)
 

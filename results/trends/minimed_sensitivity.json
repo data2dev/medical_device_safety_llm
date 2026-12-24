@@ -1,0 +1,146 @@
+{
+ "recall_date": "2019-11-21",
+ "failure_mode": "physical_damage",
+ "fixed_rule": {
+  "codes": {
+   "first_alarm": null,
+   "lead_days": null,
+   "max_cusum": 3.74
+  },
+  "llm": {
+   "first_alarm": "2019-07",
+   "lead_days": 113,
+   "max_cusum": 6.24
+  },
+  "llm_asof": {
+   "first_alarm": "2019-08",
+   "lead_days": 82,
+   "max_cusum": 6.91
+  }
+ },
+ "baseline_from_2018_07": {
+  "codes": {
+   "6_months": {
+    "first_alarm": "2019-07",
+    "lead_days": 113,
+    "max_cusum": 9.07
+   },
+   "7_months": {
+    "first_alarm": "2019-07",
+    "lead_days": 113,
+    "max_cusum": 9.64
+   },
+   "8_months": {
+    "first_alarm": "2019-07",
+    "lead_days": 113,
+    "max_cusum": 8.54
+   },
+   "9_months": {
+    "first_alarm": "2019-07",
+    "lead_days": 113,
+    "max_cusum": 8.82
+   },
+   "10_months": {
+    "first_alarm": "2019-07",
+    "lead_days": 113,
+    "max_cusum": 9.45
+   },
+   "11_months": {
+    "first_alarm": "2019-07",
+    "lead_days": 113,
+    "max_cusum": 6.58
+   },
+   "12_months": {
+    "first_alarm": "2019-08",
+    "lead_days": 82,
+    "max_cusum": 5.11
+   }
+  },
+  "llm": {
+   "6_months": {
+    "first_alarm": "2019-08",
+    "lead_days": 82,
+    "max_cusum": 7.07
+   },
+   "7_months": {
+    "first_alarm": "2019-08",
+    "lead_days": 82,
+    "max_cusum": 8.03
+   },
+   "8_months": {
+    "first_alarm": "2019-07",
+    "lead_days": 113,
+    "max_cusum": 5.99
+   },
+   "9_months": {
+    "first_alarm": "2019-07",
+    "lead_days": 113,
+    "max_cusum": 6.34
+   },
+   "10_months": {
+    "first_alarm": "2019-08",
+    "lead_days": 82,
+    "max_cusum": 5.94
+   },
+   "11_months": {
+    "first_alarm": "2019-09",
+    "lead_days": 52,
+    "max_cusum": 6.54
+   },
+   "12_months": {
+    "first_alarm": "2019-10",
+    "lead_days": 21,
+    "max_cusum": 7.54
+   }
+  },
+  "llm_asof": {
+   "6_months": {
+    "first_alarm": "2019-09",
+    "lead_days": 52,
+    "max_cusum": 5.45
+   },
+   "7_months": {
+    "first_alarm": "2019-09",
+    "lead_days": 52,
+    "max_cusum": 6.36
+   },
+   "8_months": {
+    "first_alarm": "2019-09",
+    "lead_days": 52,
+    "max_cusum": 6.78
+   },
+   "9_months": {
+    "first_alarm": "2019-09",
+    "lead_days": 52,
+    "max_cusum": 7.65
+   },
+   "10_months": {
+    "first_alarm": "2019-09",
+    "lead_days": 52,
+    "max_cusum": 5.72
+   },
+   "11_months": {
+    "first_alarm": "2019-09",
+    "lead_days": 52,
+    "max_cusum": 5.97
+   },
+   "12_months": {
+    "first_alarm": "2019-09",
+    "lead_days": 52,
+    "max_cusum": 6.31
+   }
+  }
+ },
+ "malfunction_reports_only": {
+  "llm": {
+   "first_alarm": "2019-06",
+   "lead_days": 144,
+   "max_cusum": 5.52
+  },
+  "llm_asof": {
+   "first_alarm": "2019-09",
+   "lead_days": 52,
+   "max_cusum": 6.79
+  }
+ }
+}
