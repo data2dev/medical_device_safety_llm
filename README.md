@@ -486,20 +486,30 @@ mode that matches each recall was fixed at the same time. The same test runs on 
 reporters' own problem codes for all reports, to see whether reading the narratives adds
 anything.
 
-**Preliminary results**, with 8,515 of the 14,335 sampled reports labeled. They will change
-as the rest come in; an early look with half as many labels gave 82 days for MiniMed.
+**Results** on all 14,335 sampled reports (about 100 per device per month; 41 got no valid
+label):
 
 | Recall | Failure mode | LLM labels, first alarm before the recall | Problem codes | Other modes that alarmed before the recall (LLM / codes) |
 |---|---|---|---|---|
-| MiniMed 600, 2019-11-21 | `physical_damage` | June 2019, 144 days before | none | 1 / 1 |
-| Boston Scientific pacemakers, 2021-06-03 | `battery_power` | none | none | 1 / 2 |
-| Abbott SCS, 2023-07-18 | `software_interface` | none | none | 0 / 3 |
+| MiniMed 600, 2019-11-21 | `physical_damage` | July 2019, 113 days before | none | 1 / 1 |
+| Boston Scientific pacemakers, 2021-06-03 | `battery_power` | none | none | 0 / 2 |
+| Abbott SCS, 2023-07-18 | `software_interface` | none (alarm in the recall month) | none | 3 / 3 |
 
-So far that is one early alarm in three recalls. An early alarm is not proof that the
-problem could have been caught earlier: publicity, a change in how reports are filed or
-chance can raise a share too. Three recalls are examples and cannot show that the method
-works in general. `software_interface` also covers much more than being stuck in MRI mode,
-which can hide that signal.
+That is **one early alarm in three recalls**. The lead time counts from the end of the alarm
+month.
+
+- **MiniMed:** the share of physical damage reports rose from 36% in the baseline year to
+  about 51% from April to July 2019.
+- **The lead time is not precise.** The test was also run while labeling was under way, with
+  the same rule: it gave 82 days with 4,281 labels and 144 days with 8,515. The alarm came
+  before the recall each time, but its month moved.
+- **Other modes alarm too:** 4 with the LLM labels and 6 with the codes, so an alarm alone
+  does not point to a recall.
+- An early alarm is not proof that the problem could have been caught earlier: publicity, a
+  change in how reports are filed or chance can raise a share too.
+- Three recalls are examples and cannot show that the method works in general.
+  `software_interface` also covers much more than being stuck in MRI mode, which can hide
+  that signal.
 
 `make trends` rebuilds the results from the committed labels (no key or dataset needed).
 
