@@ -5,7 +5,7 @@ comparing rules, classical models and LLMs (zero-shot, few-shot, RAG). It then u
 labels to search similar events, answer questions with cited quotes, and check whether a
 failure mode rose before a recall.
 
-**[Try the live demo](DEMO_URL)** (free, runs in your browser)
+**[Try the live demo](https://data2dev-medical-device-safety-llm.static.hf.space)** (free, runs in your browser)
 
 ![Share of insulin pump reports about physical damage, rising before the November 2019 recall](docs/images/early_warning.png)
 
@@ -562,7 +562,7 @@ month.
 
 ## Demo, Docker and CI (Phase 6)
 
-**Demo.** [The live page](DEMO_URL) is a free static Hugging Face Space, so nothing has to
+**Demo.** [The live page](https://data2dev-medical-device-safety-llm.static.hf.space) is a free static Hugging Face Space, so nothing has to
 keep running and it costs nothing. It differs from the full app in two ways:
 
 - Search covers the 14,335 reports of the monthly sample, not all 432,261. It runs in the
