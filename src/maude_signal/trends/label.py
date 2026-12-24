@@ -2,6 +2,7 @@
 
     python -m maude_signal.trends.label [--max-requests 400]   # needs GEMINI_API_KEY
     python -m maude_signal.trends.label --offline              # rebuild labels.csv from cache
+    python -m maude_signal.trends.label --asof                 # the texts `trends.asof` cut
 
 Same prompt version, model, parameters and batch size as the gold-set run, so the gold-set
 score describes these labels too. Responses are cached in `llm_runs/trend/cache/`; a run
@@ -26,11 +27,11 @@ from ..llm import prompts
 from ..llm.__main__ import load_plan
 from ..llm.client import ChatClient, QuotaExhausted, load_dotenv
 from ..llm.schema import evidence_in_text, parse_batch
+from .asof import ASOF_DIR, ASOF_SAMPLE_PATH
 from .sample import SAMPLE_PATH, TREND_DIR, to_label
 
 METHOD = "few_shot"
 MODEL = "gemini/gemini-3.1-flash-lite"
-CACHE = TREND_DIR / "cache"
 LABELS_PATH = TREND_DIR / "labels.csv"
 PROGRESS_PATH = TREND_DIR / "progress.json"
 
@@ -105,15 +106,19 @@ def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--max-requests", type=int, default=400)
     p.add_argument("--offline", action="store_true")
+    p.add_argument("--asof", action="store_true", help="label the changed texts in trends.asof")
     a = p.parse_args(argv)
     load_dotenv()
     plan = load_plan()
-    client = ChatClient(plan["model_configs"][MODEL], cache_dir=CACHE, offline=a.offline)
-    sample = pd.read_parquet(SAMPLE_PATH)
+    out = ASOF_DIR if a.asof else TREND_DIR
+    client = ChatClient(plan["model_configs"][MODEL], cache_dir=out / "cache", offline=a.offline)
+    sample = pd.read_parquet(ASOF_SAMPLE_PATH if a.asof else SAMPLE_PATH)
+    if a.asof:  # unchanged texts keep the label they have
+        sample = sample[sample["changed"]].reset_index(drop=True)
     labels, progress = run(sample, client, plan["model_batching"][MODEL], a.max_requests)
-    labels.to_csv(LABELS_PATH, index=False)
+    labels.to_csv(out / "labels.csv", index=False)
     if not a.offline:
-        PROGRESS_PATH.write_text(json.dumps(progress, indent=1) + "\n")
+        (out / "progress.json").write_text(json.dumps(progress, indent=1) + "\n")
     print(json.dumps(progress, indent=1))
     return 0
 
