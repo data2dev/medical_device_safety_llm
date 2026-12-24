@@ -1,7 +1,7 @@
 {
  "batches": 30,
- "batches_done": 26,
- "note": "gemini/gemini-3.5-flash: rate limited, server asks to wait 80369s: [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your ",
- "status": "waiting for quota",
- "updated": "2026-12-23T09:40:30+00:00"
+ "batches_done": 30,
+ "macro_f1": 0.8634,
+ "status": "scored",
+ "updated": "2026-12-24T08:33:29+00:00"
 }

@@ -134,7 +134,7 @@
  "cost_per_1000_usd": 0.0,
  "hardware": "gemini API, free tier",
  "scheme_version": "v1",
- "scored_at": "2026-12-23T08:31:11+00:00",
+ "scored_at": "2026-12-24T08:31:26+00:00",
  "llm": {
   "model": "gemini/gemini-3.1-flash-lite",
   "method": "few_shot",

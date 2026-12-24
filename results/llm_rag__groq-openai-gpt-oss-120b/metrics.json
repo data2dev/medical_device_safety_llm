@@ -134,7 +134,7 @@
  "cost_per_1000_usd": 0.0,
  "hardware": "groq API, free tier",
  "scheme_version": "v1",
- "scored_at": "2026-12-23T09:00:52+00:00",
+ "scored_at": "2026-12-24T08:31:30+00:00",
  "llm": {
   "model": "groq/openai/gpt-oss-120b",
   "method": "rag",
@@ -147,7 +147,7 @@
    "max_reports": 10
   },
   "requests": 96,
-  "cache_hits": 66,
+  "cache_hits": 96,
   "prompt_tokens": 443642,
   "completion_tokens": 32280,
   "api_seconds": 83.065,

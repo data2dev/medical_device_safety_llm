@@ -1,0 +1,169 @@
+{
+ "n": 300,
+ "macro_f1": 0.8634280865545167,
+ "macro_f1_ci95": [
+  0.8087877024965171,
+  0.9098863013944506
+ ],
+ "accuracy": 0.8966666666666666,
+ "accuracy_primary_or_secondary": 0.91,
+ "macro_f1_weighted": 0.875356339933692,
+ "accuracy_weighted": 0.9604689672972789,
+ "invalid_share": 0.0,
+ "per_class": [
+  {
+   "class": "battery_power",
+   "precision": 0.96,
+   "recall": 0.9795918367346939,
+   "f1": 0.9696969696969697,
+   "support": 49,
+   "predicted": 50
+  },
+  {
+   "class": "physical_damage",
+   "precision": 0.8983050847457628,
+   "recall": 1.0,
+   "f1": 0.9464285714285715,
+   "support": 53,
+   "predicted": 59
+  },
+  {
+   "class": "therapy_delivery",
+   "precision": 0.7727272727272727,
+   "recall": 0.85,
+   "f1": 0.8095238095238095,
+   "support": 20,
+   "predicted": 22
+  },
+  {
+   "class": "sensing_readings",
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "support": 14,
+   "predicted": 14
+  },
+  {
+   "class": "electrical_lead",
+   "precision": 0.9629629629629629,
+   "recall": 0.8666666666666667,
+   "f1": 0.912280701754386,
+   "support": 30,
+   "predicted": 27
+  },
+  {
+   "class": "wireless_comm",
+   "precision": 0.7857142857142857,
+   "recall": 0.9166666666666666,
+   "f1": 0.8461538461538461,
+   "support": 12,
+   "predicted": 14
+  },
+  {
+   "class": "software_interface",
+   "precision": 0.9411764705882353,
+   "recall": 0.6956521739130435,
+   "f1": 0.7999999999999999,
+   "support": 23,
+   "predicted": 17
+  },
+  {
+   "class": "alarm",
+   "precision": 0.6,
+   "recall": 1.0,
+   "f1": 0.7499999999999999,
+   "support": 3,
+   "predicted": 5
+  },
+  {
+   "class": "migration_position",
+   "precision": 0.8,
+   "recall": 1.0,
+   "f1": 0.888888888888889,
+   "support": 24,
+   "predicted": 30
+  },
+  {
+   "class": "use_error",
+   "precision": 0.9,
+   "recall": 0.6923076923076923,
+   "f1": 0.7826086956521738,
+   "support": 13,
+   "predicted": 10
+  },
+  {
+   "class": "patient_event",
+   "precision": 0.9459459459459459,
+   "recall": 0.9210526315789473,
+   "f1": 0.9333333333333332,
+   "support": 38,
+   "predicted": 37
+  },
+  {
+   "class": "other_unclear",
+   "precision": 0.8666666666666667,
+   "recall": 0.6190476190476191,
+   "f1": 0.7222222222222222,
+   "support": 21,
+   "predicted": 15
+  }
+ ],
+ "by_group": {
+  "abbott_scs": {
+   "n": 100,
+   "macro_f1": 0.8028780896522832,
+   "accuracy": 0.89
+  },
+  "bsc_pacemaker": {
+   "n": 100,
+   "macro_f1": 0.8934514696415596,
+   "accuracy": 0.92
+  },
+  "minimed600": {
+   "n": 100,
+   "macro_f1": 0.7941452991452992,
+   "accuracy": 0.88
+  }
+ },
+ "method": "llm_zero_shot__gemini-gemini-3.5-flash",
+ "description": "Zero-shot: labeling-guide rules and class definitions in the prompt. Model gemini/gemini-3.5-flash (gemini-3.5-flash), temperature 0, prompt v1, about 10.0 reports per request.",
+ "trained_on": "none (prompted)",
+ "cost_usd": 0.0,
+ "seconds": 735.145,
+ "seconds_per_1000": 2450.483333333333,
+ "cost_per_1000_usd": 0.0,
+ "hardware": "gemini API, free tier",
+ "scheme_version": "v1",
+ "scored_at": "2026-12-24T08:33:29+00:00",
+ "llm": {
+  "model": "gemini/gemini-3.5-flash",
+  "method": "zero_shot",
+  "prompt_version": "v1",
+  "params": {
+   "reasoning_effort": "low"
+  },
+  "batching": {
+   "budget_chars": 60000,
+   "max_reports": 10
+  },
+  "requests": 30,
+  "cache_hits": 26,
+  "prompt_tokens": 147244,
+  "completion_tokens": 17570,
+  "api_seconds": 735.145,
+  "mean_request_latency_s": 24.504833333333334,
+  "model_versions": [
+   "gemini-3.5-flash"
+  ],
+  "reports_per_request": 10.0,
+  "evidence_found_share": 0.9966666666666667,
+  "list_price_per_m": [
+   1.5,
+   9.0
+  ],
+  "list_price_source": "ai.google.dev/gemini-api/docs/pricing, paid tier, checked 2026-12-21",
+  "list_price_usd": 0.378996
+ },
+ "list_price_per_1000_usd": 1.26332,
+ "invalid_reasons": {}
+}
