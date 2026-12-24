@@ -95,14 +95,15 @@ Excerpts are shortened; report keys let you look up the full text.
   saves every final label. Suggestions are never written to `labels/annotations/`, and each
   saved row records the suggestion it was shown (`suggested`), so we can report how often
   the final label changed it. Review the reports flagged `unsure` first (sidebar filter).
-- Suggestions are hidden in the `relabel` and `second` tasks, so self-consistency and
-  inter-annotator agreement are measured without them.
+- Suggestions are hidden in the optional `relabel` and `second` tasks, so a repeat pass or a
+  second annotator would label without them.
 - First pass: all 300 reports (`gold` task in the app). Keep sessions short; quality
   drops after about an hour.
 - **Do not look at reporter problem codes or weak labels** while labeling; the app hides
   them, so the gold labels stay independent of the weak labels.
-- Relabel the 50 `relabel` reports at least 7 days later without looking at your first
-  labels, then run `make agreement`.
+- Labels were reviewed by one annotator with LLM assistance; no repeat-labeling pass was
+  done. The app still supports one: the `relabel` task, at least 7 days after the first pass,
+  then `make agreement`.
 - If the guide turns out to be unclear, write the case in a note, finish the pass, then
   change the guide and bump `SCHEME_VERSION`. Do not change the rules halfway through a
   pass.

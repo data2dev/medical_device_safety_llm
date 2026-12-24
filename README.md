@@ -1,18 +1,49 @@
-# medical_device_safety_llm
+# Medical device safety LLM
 
-Sorting FDA medical-device adverse-event reports (openFDA / MAUDE) into failure-mode
-categories, comparing keyword rules, classical models, zero-shot LLMs and RAG LLMs on a
-hand-labeled test set, then using the labels for similar-event search and trend monitoring.
+Sorts FDA medical-device adverse-event reports (openFDA / MAUDE) into 12 failure modes,
+comparing rules, classical models and LLMs (zero-shot, few-shot, RAG). It then uses the
+labels to search similar events, answer questions with cited quotes, and check whether a
+failure mode rose before a recall.
+
+**[Try the live demo](DEMO_URL)** (free, runs in your browser)
+
+![Share of insulin pump reports about physical damage, rising before the November 2019 recall](docs/images/early_warning.png)
+
+_Share of each month's reports labeled as physical damage by an LLM, with 95% intervals.
+Triangles are alarms from a rule fixed in advance. This is the one recall of three that the
+rule flagged early (113 days); it missed the other two. [Details](#trend-view)_
+
+| Method (300 test reports) | Macro-F1 (95% CI) | Accuracy | List price / 1k reports |
+|---|---|---|---|
+| Zero-shot, Gemini 3.5 Flash | **0.86** (0.81–0.91) | 0.90 | $1.26 |
+| Few-shot, Gemini 3.1 Flash-Lite | 0.86 (0.82–0.90) | 0.87 | $0.26 |
+| RAG, Gemini 3.1 Flash-Lite | 0.85 (0.79–0.89) | 0.86 | $0.37 |
+| RAG, gpt-oss-120b (open weights) | 0.81 (0.75–0.86) | 0.85 | $0.56 |
+| Keyword rules, the best method without an LLM | 0.72 (0.64–0.78) | 0.75 | – |
+| TF-IDF + logistic regression | 0.60 (0.54–0.66) | 0.65 | – |
+| DistilBERT, fine-tuned | 0.58 (0.51–0.63) | 0.62 | – |
+
+We paid $0: every run used a free tier. [All 12 methods](#llm-methods-phase-4). The test
+labels were made by one person reviewing LLM suggestions, which favours the LLM rows; see
+[Limitations](#limitations-of-the-gold-set).
+
+**Data and license:** 432,261 reports from the public [openFDA](https://open.fda.gov) API
+(public domain, CC0). Code is MIT licensed.
 
 > **Disclaimer:** this is a research and portfolio project. It is not for clinical,
 > regulatory or safety decisions. openFDA data is unvalidated and MAUDE reports alone
 > cannot establish that a device caused an event.
 
-**Status:** Phase 5 (similar-event search, cited Q&A and trend view). Prototype, nothing deployed yet.
+**Run the app** (only new questions need a key, a free Gemini one):
 
-**Data and license:** all data comes from the public [openFDA](https://open.fda.gov) API
-(public domain, CC0). Code is MIT licensed. The project uses only free tools: GitHub
-Actions, Hugging Face, Kaggle, and free LLM tiers (Groq, Gemini free tier, Ollama).
+```bash
+docker compose up --build    # then open http://localhost:8501
+```
+
+**Contents:** [Scope](#scope-phase-0) · [Data pipeline](#data-pipeline-phase-1) ·
+[Labels](#label-scheme-and-gold-set-phase-2) · [Baselines](#classical-baselines-phase-3) ·
+[LLM methods](#llm-methods-phase-4) · [Search and Q&A](#similar-event-search-and-qa-phase-5) ·
+[Trends](#trend-view) · [Demo, Docker and CI](#demo-docker-and-ci-phase-6) · [Setup](#setup)
 
 ## Scope (Phase 0)
 
@@ -152,8 +183,8 @@ and everything earlier is **train**:
 
 **Gold sample.** 300 test reports, 100 per device group, stratified by weak label (at
 least 5 per stratum where available, the rest proportional), no repeated narrative, with
-sampling weights to re-weight metrics to the test population. 50 are flagged for a relabel
-a week later and 100 for an optional second annotator. The labeler sees only the
+sampling weights to re-weight metrics to the test population. Subsets of 50 and 100
+are marked for an optional repeat pass and an optional second annotator. The labeler sees only the
 narrative and device details, never the problem codes.
 Files: [`labels/gold_sample.csv`](labels/gold_sample.csv) (what you label) and
 `labels/gold_sample_meta.csv` (strata, weights, codes).
@@ -180,15 +211,15 @@ Pick your name and a task (`gold`, `relabel`, `second`). Each save writes
 too: fill the `label` column of a copy of `gold_sample.csv` and save it as
 `labels/annotations/amit_gold.csv`.
 
-When done: `make gold` builds `labels/gold.csv`; after the relabel, `make agreement`
+When done: `make gold` builds `labels/gold.csv`. To compare a repeat pass, `make agreement`
 writes `labels/agreement_relabel.md` (raw agreement, Cohen's kappa with a bootstrap
 interval, per-class agreement, confusion table). For a second annotator:
 `python -m maude_signal.labeling.agreement labels/annotations/amit_gold.csv labels/annotations/<name>_second.csv`.
 
 Agreement numbers: the final gold labels kept the LLM suggestion for 98.7% of reports
-(kappa 0.985, [`labels/agreement_prelabel.md`](labels/agreement_prelabel.md)). The
-self-consistency relabel is pending (due a week after the first pass). There is no
-second annotator for now (decided 2026-12-21); see [Limitations](#limitations-of-the-gold-set).
+(kappa 0.985, [`labels/agreement_prelabel.md`](labels/agreement_prelabel.md)). Labels
+were reviewed by one annotator with LLM assistance; no repeat-labeling pass was done. See
+[Limitations](#limitations-of-the-gold-set).
 
 ## Classical baselines (Phase 3)
 
@@ -403,8 +434,9 @@ first fix for a prompt v2.
 - **Some gold labels are probably wrong.** The error analysis found one clear case in 30
   sampled mistakes (moisture damage described late in a long report), and 5 cases where
   the guide itself does not decide.
-- The self-consistency relabel (50 reports, a week later) is still pending; until then
-  there is no measure of label stability at all. Rare classes have few gold reports
+- Labels were reviewed by one annotator with LLM assistance; no repeat-labeling pass was
+  done.
+- Rare classes have few gold reports
   (`alarm` has 3), so per-class F1 for them moves a lot with one report.
 
 What would fix it: a second annotator on the 100 flagged reports, labeling blind to the
@@ -528,6 +560,42 @@ month.
 
 `make trends` rebuilds the results from the committed labels (no key or dataset needed).
 
+## Demo, Docker and CI (Phase 6)
+
+**Demo.** [The live page](DEMO_URL) is a free static Hugging Face Space, so nothing has to
+keep running and it costs nothing. It differs from the full app in two ways:
+
+- Search covers the 14,335 reports of the monthly sample, not all 432,261. It runs in the
+  visitor's browser with the same two models (compressed), and re-orders the 50 closest
+  reports instead of 200. In Python, on this sample, both settings score the same on the 12
+  test descriptions (72% of the top 10 match).
+- Cited answers are the 22 fixed check questions, precomputed. New questions need the app.
+
+`demo/build.py` builds the page from files in the repo. The **demo** workflow tests it in a
+browser, publishes it (repo secret `HF_TOKEN`) and tests the published page. Locally:
+`pip install -e ".[app]"`, then `make demo`.
+
+**Docker.** `docker compose up --build` starts the FastAPI backend (port 8000) and the
+Streamlit app (port 8501) from one image. The image carries an index over the same
+14,335-report sample, so it needs no download. Set `GEMINI_API_KEY` (free) to ask new
+questions. For all reports, build the data first with `make data search-index`, then add
+`-f docker-compose.yml -f docker-compose.full.yml`. The **docker** workflow builds the image
+and checks the API and the app on pull requests that touch them.
+
+**LLM regression test.** CI scores 30 fixed gold reports, covering all 12 classes, for
+zero-shot, few-shot and RAG on Gemini 3.1 Flash-Lite. It uses cached responses, so it needs
+no key and takes seconds ([`llm/regression.py`](src/maude_signal/llm/regression.py)).
+
+- Responses are cached under a hash of the whole request. Editing a prompt, an example, the
+  batching or a model setting makes the test fail until the model has been asked again: 3
+  free requests per method, with `make llm-regression-refresh` or the **llm-regression**
+  workflow.
+- The new answers fail the test if a method gets 3 or more fewer reports right than its
+  baseline (25, 26 and 25 of 30), returns an invalid output, or quotes text that is not in the
+  report for more than 10% of reports.
+- 30 reports catch a large drop, not a small one. Run `make llm` on all 300 before adopting a
+  new prompt.
+
 ## Repo layout
 
 ```
@@ -537,9 +605,10 @@ src/maude_signal/   package code (openFDA client, scoping, Phase 1 pipeline, SQL
                     llm/: Phase 4 prompts, client, RAG retrieval, LLM methods;
                     search/ and api.py: Phase 5 search, cited Q&A, backend;
                     trends/: Phase 5 monthly sample and its labels)
-llm_runs/           run plan, cached LLM responses, RAG neighbours, run progress
+llm_runs/           run plan, cached LLM responses, RAG neighbours, regression cases
 results/            per-method predictions and metrics, RESULTS.md table
-apps/               Streamlit apps: labeling, similar-event search
+apps/               Streamlit apps: labeling, similar-event search, trends
+demo/               static demo page and its build script (Phase 6)
 labels/             labeling guide, code map, frozen split, gold sample, annotations
 scripts/            command-line entry points
 tests/              pytest unit tests (run in GitHub Actions)
@@ -572,6 +641,6 @@ the **scope-devices** workflow from the Actions tab.
 1. Data pipeline: openFDA → Parquet + DuckDB, de-duplication, data-quality checks (done)
 2. Label scheme and hand-labeled gold test set (done)
 3. Classical baselines (rules, TF-IDF + logistic regression, small transformer) (done)
-4. LLM methods (zero-shot, few-shot, RAG) with cost and latency (done; two comparison runs finishing)
-5. Similar-event search and Q&A (done), trend view (built, labels still coming in)
-6. Ship: Docker, CI regression test, free demo
+4. LLM methods (zero-shot, few-shot, RAG) with cost and latency (done)
+5. Similar-event search, cited Q&A and trend view (done)
+6. Docker, LLM regression test in CI, free demo (done)
