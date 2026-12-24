@@ -26,8 +26,8 @@ comes in August 2019, 82 days before the recall. [Details](#does-the-minimed-war
 | DistilBERT, fine-tuned | 0.58 (0.51–0.63) | 0.62 | – |
 
 We paid $0: every run used a free tier. [All 12 methods](#llm-methods-phase-4). The test
-labels were made by one person reviewing LLM suggestions, which favours the LLM rows; see
-[Limitations](#limitations-of-the-gold-set).
+labels were suggested by an LLM, then reviewed and finalized by one person. This may favor the
+LLM rows; see [Limitations](#limitations-of-the-gold-set).
 
 **Data and license:** 432,261 reports from the public [openFDA](https://open.fda.gov) API
 (public domain, CC0). Code is MIT licensed.
