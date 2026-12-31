@@ -25,7 +25,13 @@ comes in August 2019, 82 days before the recall. [Details](#does-the-minimed-war
 | TF-IDF + logistic regression | 0.60 (0.54–0.66) | 0.65 | – |
 | DistilBERT, fine-tuned | 0.58 (0.51–0.63) | 0.62 | – |
 
-We paid $0: every run used a free tier. [All 12 methods](#llm-methods-phase-4). The test
+We paid $0: every run used a free tier.
+
+**How to read this:** macro-F1 is the average F1 score over the 12 failure modes, so rare ones
+count as much as common ones. The top three methods are too close to rank on 300 reports: their
+95% intervals overlap almost completely.
+
+[All 12 methods](#llm-methods-phase-4). The test
 labels were suggested by an LLM, then reviewed and finalized by one person. This may favor the
 LLM rows; see [Limitations](#limitations-of-the-gold-set).
 
@@ -408,10 +414,6 @@ Results table v2 (300 gold reports; run status in `llm_runs/progress/`; full per
 | Zero-shot, gemma3:4b (Ollama, CPU runner) | 0.35 (0.30–0.41) | 0.44 | 0.35 | 9% | $0 (runner time) | 27,816 |
 
 We paid $0 for every row.
-
-**How to read this:** macro-F1 is the average F1 score over the 12 failure modes, so rare ones
-count as much as common ones. The top three methods are too close to rank on 300 reports: their
-95% intervals overlap almost completely.
 
 **What the numbers say so far.**
 
