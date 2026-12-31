@@ -6,7 +6,7 @@ name: llm-regression
 on:
   workflow_dispatch:
   push:
-    branches: ["claude/**"]
+    branches-ignore: [main]
     paths: ["src/maude_signal/llm/prompts/system_v*.md", "src/maude_signal/llm/prompts/few_shot_v*.json", src/maude_signal/llm/prompts.py]
 
 permissions:

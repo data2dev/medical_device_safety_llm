@@ -4,7 +4,7 @@
 #   re-run only calls the API for what is missing and costs nothing.
 # - Free tiers have daily limits; when one runs out the run stops cleanly, commits what it
 #   has, and the next run resumes (run it again the next day).
-# - Runs on manual dispatch, and on a push to a claude/** branch that changes the plan.
+# - Runs on manual dispatch, and on a push to any branch except main that changes the plan.
 name: llm-runs
 
 on:
@@ -15,8 +15,8 @@ on:
         type: boolean
         default: true
   push:
-    branches: ["claude/**"]
-    paths: ["llm_runs/plan.json", "llm_runs/trigger", ".github/workflows/llm.yml"]
+    branches-ignore: [main]
+    paths: ["llm_runs/plan.json", "llm_runs/trigger"]
 
 permissions:
   contents: write

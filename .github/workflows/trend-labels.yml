@@ -15,7 +15,7 @@ on:
         type: boolean
         default: false
   push:
-    branches: ["claude/**"]
+    branches-ignore: [main]
     paths: ["llm_runs/trend/trigger", "llm_runs/trend/asof/trigger"]
 
 permissions:

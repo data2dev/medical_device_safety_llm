@@ -5,7 +5,7 @@ name: qa-check
 on:
   workflow_dispatch:
   push:
-    branches: ["claude/**"]
+    branches-ignore: [main]
     paths:
       - llm_runs/qa/retrieved_v1.jsonl
       - src/maude_signal/llm/prompts/qa_v*.md

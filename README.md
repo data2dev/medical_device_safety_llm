@@ -383,8 +383,8 @@ tokens would cost on each provider's paid tier (prices in `llm_runs/plan.json`, 
 2026-12-21). Seconds per 1,000 reports is API time; because a request carries several
 reports, that is the time per report in a batch, not the wait for one report alone.
 
-**Run it on GitHub.** The **llm-runs** workflow (Actions tab, or a push to a `claude/**`
-branch that changes `llm_runs/plan.json`) runs the plan with the repo secrets
+**Run it on GitHub.** The **llm-runs** workflow (Actions tab, or a push to any
+branch except `main` that changes `llm_runs/plan.json`) runs the plan with the repo secrets
 `GROQ_API_KEY` and `GEMINI_API_KEY`, then commits the new cached responses and results back
 to the branch. The Ollama model runs in a second job beside it, 150 minutes at a time.
 Locally: put the keys in `.env` (git-ignored), `pip install -e ".[rag]"`, then
