@@ -409,6 +409,10 @@ Results table v2 (300 gold reports; run status in `llm_runs/progress/`; full per
 
 We paid $0 for every row.
 
+**How to read this:** macro-F1 is the average F1 score over the 12 failure modes, so rare ones
+count as much as common ones. The top three methods are too close to rank on 300 reports: their
+95% intervals overlap almost completely.
+
 **What the numbers say so far.**
 
 - **Every Gemini Flash-Lite method beats the best non-LLM baseline.** Few-shot reaches
